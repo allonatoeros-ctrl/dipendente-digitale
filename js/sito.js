@@ -153,12 +153,59 @@
   var azioni = document.querySelector('.eroe__azioni');
   var demoSez = document.getElementById('demo');
   if (barra && 'IntersectionObserver' in window) {
-    var vedoAzioni = !!azioni, vedoDemo = false;
-    var aggiorna = function () { barra.classList.toggle('su', !vedoAzioni && !vedoDemo); };
+    var vedoAzioni = !!azioni, vedoDemo = false, vedoFilm = false;
+    var filmSez = document.getElementById('film'), testata = document.querySelector('.testata');
+    var aggiorna = function () {
+      barra.classList.toggle('su', !vedoAzioni && !vedoDemo && !vedoFilm);
+      if (testata) testata.classList.toggle('testata--scura', vedoFilm);
+    };
+    if (filmSez) new IntersectionObserver(function (v) { vedoFilm = v[0].isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -88% 0px' }).observe(filmSez);
     if (azioni) new IntersectionObserver(function (v) { vedoAzioni = v[0].isIntersecting; aggiorna(); }).observe(azioni);
     if (demoSez) new IntersectionObserver(function (v) { vedoDemo = v[0].isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -30% 0px' }).observe(demoSez);
     aggiorna();
   } else if (barra) barra.classList.add('su');
+
+  // ---- Film a scorrimento: lo scroll decide il punto del video ----
+  (function () {
+    var sez = document.getElementById('film');
+    if (!sez) return;
+    var caps = sez.querySelectorAll('.film__cap');
+    if ('IntersectionObserver' in window) {
+      var oc = new IntersectionObserver(function (v) { v.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('dentro'); }); }, { threshold: .35 });
+      caps.forEach(function (c) { oc.observe(c); });
+    } else caps.forEach(function (c) { c.classList.add('dentro'); });
+    var video = sez.querySelector('.film__video');
+    var mobile = window.matchMedia('(max-width: 760px)').matches;
+    if (mobile && video.dataset.posterMobile) video.poster = video.dataset.posterMobile;
+    if (lento) return; // con "riduci movimento" resta il fermo immagine
+    var src = mobile ? video.dataset.srcMobile : video.dataset.src;
+    var pronto = false, voluto = 0, inCorso = false;
+    // Scarico tutto il video in memoria: così andare avanti e indietro è fluido
+    fetch(src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+      video.src = URL.createObjectURL(b);
+      video.addEventListener('loadedmetadata', function () { pronto = true; segui(); }, { once: true });
+      video.load();
+    }).catch(function () { video.src = src; video.addEventListener('loadedmetadata', function () { pronto = true; segui(); }, { once: true }); });
+    // iPhone: il primo tocco "sblocca" il video
+    window.addEventListener('touchstart', function () { var p = video.play(); if (p && p.then) p.then(function () { video.pause(); }).catch(function () {}); }, { once: true, passive: true });
+    function avanzamento() {
+      var r = sez.getBoundingClientRect();
+      var corsa = sez.offsetHeight - window.innerHeight;
+      return Math.min(1, Math.max(0, -r.top / Math.max(1, corsa)));
+    }
+    function cerca() {
+      if (!pronto || inCorso) return;
+      var t = voluto * (video.duration - 0.05);
+      if (Math.abs(video.currentTime - t) < 0.02) return;
+      inCorso = true;
+      video.currentTime = t;
+    }
+    video.addEventListener('seeked', function () { inCorso = false; cerca(); });
+    var tick = false;
+    function segui() { voluto = avanzamento(); cerca(); }
+    window.addEventListener('scroll', function () { if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; segui(); }); }, { passive: true });
+    window.addEventListener('resize', segui);
+  })();
 
   // Modulo: apre WhatsApp con la richiesta già scritta
   var form = document.getElementById('modulo-demo');

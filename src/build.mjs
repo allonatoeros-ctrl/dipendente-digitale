@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
-const V = '2'; // cambia per svuotare la cache di css/js
+const V = '3'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
 const ZONA_NOMI = ['Trezzano sul Naviglio', 'Corsico', 'Buccinasco', 'Cesano Boscone', 'Gaggiano', 'Cusago', 'Assago', 'Milano'];
@@ -105,6 +105,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="icon" href="/img/icona-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="stylesheet" href="/css/stile.css?v=${V}">
+<script>document.documentElement.classList.add('js')</script>
 ${grafo.length ? ld(grafo) : ''}
 </head>
 <body>
@@ -291,13 +292,13 @@ function modulo(attivo) {
 </section>`;
 }
 
-function hero({ titolo, sottotitolo, attivo, occhiello, conChips }) {
+function hero({ titolo, sottotitolo, attivo, occhiello, conChips, livello = 'h1' }) {
   const s = SETTORI.find((x) => x.slug === attivo) || SETTORI[0];
   return `<section class="eroe">
   <div class="wrap eroe__in">
     <div class="eroe__testo">
       <p class="occhiello">${esc(occhiello)}</p>
-      <h1>${esc(titolo)}</h1>
+      <${livello}>${esc(titolo)}</${livello}>
       <p class="eroe__sotto">${esc(sottotitolo)}</p>
       <div class="eroe__azioni">
         <a class="btn btn--grande" href="#demo">Preparami la demo gratis</a>
@@ -307,7 +308,7 @@ function hero({ titolo, sottotitolo, attivo, occhiello, conChips }) {
       ${conChips ? chips(attivo) : ''}
     </div>
     <div class="eroe__demo" id="prova">
-      <p class="eroe__prova">Provalo adesso: prenota come farebbe un tuo cliente</p>
+      ${livello === 'h1' ? '<p class="eroe__prova">Provalo adesso: prenota come farebbe un tuo cliente</p>' : ''}
       ${telefono(s)}
       <p class="eroe__nota">Demo di esempio, con un’attività inventata. La tua avrà il tuo nome.</p>
     </div>
@@ -329,6 +330,37 @@ function altriMestieri(escludi) {
 </section>`;
 }
 
+// Film a scorrimento (solo home): il video avanza e torna indietro con la rotella.
+// I testi sono HTML veri sopra il video; senza JS o con "riduci movimento" resta il fermo immagine.
+const CAPITOLI = [
+  { h: 'Sono le nove di sera. Hai chiuso.', p: 'I clienti però ti cercano ancora: dal divano, dal telefono, quando tu non puoi rispondere.' },
+  { h: 'Qualcuno vuole prenotare.', p: 'Sceglie giorno e ora tra quelli liberi. Nessuna telefonata, nessun messaggio a cui rispondere domattina.' },
+  { h: 'Il tuo sito risponde e lo segna.', p: 'L’appuntamento finisce in agenda. Il giorno prima parte il promemoria, e dopo qualche settimana il messaggio a chi non è tornato.' },
+];
+function film() {
+  return `<section class="film" id="film" aria-label="Come lavora mentre sei chiuso">
+  <div class="film__palco" aria-hidden="true">
+    <video class="film__video" muted playsinline preload="auto" poster="/video/film-poster.jpg"
+      data-src="/video/film.mp4" data-src-mobile="/video/film-mobile.mp4" data-poster-mobile="/video/film-mobile-poster.jpg"></video>
+    <div class="film__velo"></div>
+  </div>
+  <div class="film__capitoli">
+    <article class="film__cap film__cap--primo">
+      <p class="occhiello">Il Dipendente Digitale · Eros, Trezzano</p>
+      <h1>Mentre lavori, o hai già chiuso, il tuo sito prende gli appuntamenti.</h1>
+      <p class="film__sotto">Per officine, studi, saloni, palestre e professionisti di Milano sud-ovest.</p>
+      <p class="film__scorri">Scorri</p>
+    </article>
+    ${CAPITOLI.map((c) => `<article class="film__cap"><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></article>`).join('')}
+    <article class="film__cap film__cap--fine">
+      <h2>Domattina trovi l’agenda piena.</h2>
+      <p>Te lo preparo io, con il nome della tua attività. Gratis, e paghi solo se ti piace.</p>
+      <p class="film__azioni"><a class="btn btn--grande" href="#demo">Preparami la demo gratis</a> <a class="btn btn--vetro" href="#prova">Provalo adesso</a></p>
+    </article>
+  </div>
+</section>`;
+}
+
 function home() {
   const s = SETTORI[0];
   return head({
@@ -337,12 +369,13 @@ function home() {
     descrizione: 'Siti che rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Per attività di Trezzano e Milano sud-ovest. Demo gratis.',
     path: '/',
     grafo: [SITO, ATTIVITA, EROS, faqLd(FAQ)],
-  }) + hero({
-    occhiello: 'Per chi lavora con i clienti',
-    titolo: 'Mentre lavori, il tuo sito risponde ai clienti e prende gli appuntamenti.',
-    sottotitolo: 'Il giorno prima manda il promemoria. Dopo qualche settimana scrive a chi non è tornato.',
+  }) + film() + hero({
+    occhiello: 'Provalo adesso',
+    titolo: 'Prenota come farebbe un tuo cliente.',
+    sottotitolo: 'Scegli il tuo lavoro e prova la demo nel telefono. Il giorno prima parte il promemoria, dopo qualche settimana il messaggio a chi non è tornato.',
     attivo: s.slug,
     conChips: true,
+    livello: 'h2',
   }) + sezioniComuni(s) + altriMestieri(null) + modulo(null) + faq() + piede();
 }
 

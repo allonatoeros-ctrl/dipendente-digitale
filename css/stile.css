@@ -292,3 +292,4 @@ a.lavoro__foto:hover img { transform: scale(1.03); }
 .lavoro h3 a { text-decoration: none; color: #fff; }
 .lavoro h3 a::after { content: " ↗"; color: var(--corallo); font-size: .8em; }
 .lavoro p:last-child { color: var(--tenue); margin: 0; }
+.lavori__sotto { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 72px; }

@@ -16,7 +16,7 @@ const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
 const V = '6'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
-// Eros è di Vizzolo Predabissi (MI) e lavora in tutta Italia.
+// Eros lavora da Milano con attività di tutta Italia.
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (testo) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`;
@@ -56,7 +56,7 @@ const ZONA = { '@type': 'Country', name: 'Italia' };
 const ATTIVITA = {
   '@type': 'ProfessionalService', '@id': `${SITE}/#attivita`, name: 'Il Dipendente Digitale',
   url: `${SITE}/`, image: `${SITE}/img/og.jpg`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
-  address: { '@type': 'PostalAddress', addressLocality: 'Vizzolo Predabissi', postalCode: '20070', addressRegion: 'MI', addressCountry: 'IT' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: ZONA, founder: { '@id': `${SITE}/#eros` },
 };
 const EROS = {
@@ -116,7 +116,7 @@ ${grafo.length ? ld(grafo) : ''}
   <div class="wrap testata__in">
     <a class="marchio" href="/">
       <span class="marchio__segno" aria-hidden="true">D</span>
-      <span class="marchio__nome">Il Dipendente Digitale<small>di Eros · tutta Italia</small></span>
+      <span class="marchio__nome">Il Dipendente Digitale<small>di Eros · Milano e tutta Italia</small></span>
     </a>
     <nav class="menu" aria-label="Menu">
       <a href="/#lavori">Lavori</a>
@@ -137,7 +137,7 @@ function piede({ settori = true } = {}) {
     <div>
       <strong>Il Dipendente Digitale</strong><br>
       Siti che prendono gli appuntamenti per piccole attività e professionisti.<br>
-      Eros · Vizzolo Predabissi (MI) · lavoro in tutta Italia
+      Eros · Milano · lavoro in tutta Italia
     </div>
     <div class="piede__contatti">
       <a href="${wa('Ciao Eros, ho una domanda sul Dipendente Digitale')}" rel="noopener">WhatsApp ${TELEFONO}</a>
@@ -147,7 +147,7 @@ function piede({ settori = true } = {}) {
       ${SETTORI.map((s) => `<a href="/${s.slug}/">${esc(s.chip)}</a>`).join('')}
     </nav>
   </div>
-  <div class="wrap piede__zona">Lavoro con attività in tutta Italia, in videochiamata. In Lombardia passo anche da te: basta un messaggio.</div>
+  <div class="wrap piede__zona">Lavoro con attività in tutta Italia, in videochiamata. Se sei a Milano o in Lombardia passo anche da te: basta un messaggio.</div>
 </footer>
 <div class="barra" aria-label="Contatti rapidi">
   <a class="barra__wa" href="${wa('Ciao Eros, vorrei sapere di più sul Dipendente Digitale')}" rel="noopener">WhatsApp</a>
@@ -182,14 +182,16 @@ function telefono(s) {
 }
 
 
-// ---- Lavori veri di Eros (da confermare con lui nomi e permessi dei clienti) ----
+// ---- Lavori veri di Eros, più demo per mestiere con nomi e foto inventati ----
 const LAVORI = [
   { img: 'selva', nome: 'Selva Academy', cosa: 'Sito animato per un’accademia tra sartoria e industria, Milano.', link: 'https://www.selva-academy.com', stato: 'Online' },
   { img: 'walrus', nome: 'The Walrus Pub', cosa: 'Piattaforma per ordinare dal telefono, usata ogni giorno nel locale. Più la cura della scheda Google Business.', link: 'https://walrus.walbox.app', stato: 'Online' },
   { img: 'oniro', nome: 'Oniro Eventi', cosa: 'Agenzia eventi di Milano e Roma: richieste di preventivo e WhatsApp in un clic.', link: 'https://oniro-demo-preview.vercel.app', stato: 'Online' },
-  { img: 'lcm', nome: 'L.C.M., autofficina', cosa: 'Il cliente racconta il guasto anche di sera, l’officina trova la richiesta pronta.', stato: 'Bozza per il cliente' },
-  { img: 'valentina', nome: 'Valentina, fisioterapista', cosa: 'Prima visita prenotata online, promemoria e area per i pazienti.', stato: 'Bozza per il cliente' },
-  { img: 'gaia', nome: 'G.A.I.A., studio pilates', cosa: 'Calendario delle lezioni, prima lezione di prova e area per le clienti.', stato: 'Bozza per il cliente' },
+];
+const DEMO_MESTIERE = [
+  { img: 'demo-officina', nome: 'Officina', cosa: 'Il cliente racconta il guasto anche di sera e prenota il tagliando. L’officina trova la richiesta pronta.' },
+  { img: 'demo-fisioterapista', nome: 'Fisioterapista', cosa: 'Prima visita prenotata online, promemoria e area per i pazienti.' },
+  { img: 'demo-pilates', nome: 'Studio pilates', cosa: 'Calendario delle lezioni, prima lezione di prova e area per le clienti.' },
 ];
 
 function lavoriFatti() {
@@ -198,7 +200,7 @@ function lavoriFatti() {
   <div class="wrap">
     <p class="occhiello">Lavori veri, non esempi</p>
     <h2>Siti che ho già fatto</h2>
-    <p class="lavori__intro">Alcuni sono online, altri sono bozze preparate per il cliente, come quella che preparo a te.</p>
+    <p class="lavori__intro">Sono online: puoi aprirli e guardarli come farebbe un cliente.</p>
     <div class="lavori">
       ${LAVORI.map((l) => {
         const foto = `<img src="/img/lavori/${l.img}-640.webp" srcset="/img/lavori/${l.img}-640.webp 640w, /img/lavori/${l.img}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 33vw" width="640" height="397" alt="${esc(l.nome)}: la pagina iniziale" loading="lazy">`;
@@ -209,6 +211,16 @@ function lavoriFatti() {
         <p>${esc(l.cosa)}</p>
       </article>`;
       }).join('')}
+    </div>
+    <h3 class="lavori__sotto">Demo già pronte, mestiere per mestiere</h3>
+    <p class="lavori__intro">Sono siti veri che ho costruito, con nomi e foto di esempio. La tua sarà così, con il tuo nome.</p>
+    <div class="lavori">
+      ${DEMO_MESTIERE.map((l) => `<article class="lavoro">
+        <div class="lavoro__foto"><img src="/img/lavori/${l.img}-640.webp" srcset="/img/lavori/${l.img}-640.webp 640w, /img/lavori/${l.img}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 33vw" width="640" height="397" alt="Demo per ${esc(l.nome.toLowerCase())}: la pagina iniziale" loading="lazy"></div>
+        <p class="lavoro__stato">Demo con nomi di esempio</p>
+        <h3>${esc(l.nome)}</h3>
+        <p>${esc(l.cosa)}</p>
+      </article>`).join('')}
     </div>
   </div>
 </section>`;
@@ -245,7 +257,7 @@ function sezioniComuni(s) {
     <h2>Cosa succede dopo che mi scrivi</h2>
     <ol class="passi">
       <li><strong>Mi scrivi</strong><span>Dal modulo qui sotto o su WhatsApp. Ti rispondo io, di persona.</span></li>
-      <li><strong>Mi racconti il tuo lavoro</strong><span>Dieci minuti, al telefono, in videochiamata o, se sei in Lombardia, di persona.</span></li>
+      <li><strong>Mi racconti il tuo lavoro</strong><span>Dieci minuti, al telefono, in videochiamata o, se sei a Milano o in Lombardia, di persona.</span></li>
       <li><strong>Ti preparo la tua demo</strong><span>Con il tuo nome, i tuoi servizi e i tuoi orari. Gratis.</span></li>
       <li><strong>La provi sul telefono</strong><span>Prenoti, scrivi, guardi cosa ti arriva. Se ti convince parliamo del prezzo, se no finisce lì.</span></li>
     </ol>
@@ -260,7 +272,7 @@ function sezioniComuni(s) {
       <h2>Ciao, sono Eros</h2>
       <p>Costruisco siti che prendono gli appuntamenti per piccole attività e professionisti di tutta Italia: officine, studi, palestre, saloni.</p>
       <p>Prima di prepararti la demo mi faccio raccontare come lavori e dove ti scappano i clienti. Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io.</p>
-      <p>Ti faccio vedere tutto in videochiamata, sul tuo telefono. Se sei in Lombardia passo anche da te.</p>
+      <p>Ti faccio vedere tutto in videochiamata, sul tuo telefono. Se sei a Milano o in Lombardia passo anche da te.</p>
       <p class="chi__contatti"><a class="btn btn--wa" href="${wa('Ciao Eros, vorrei parlarti del mio lavoro')}" rel="noopener">Scrivimi su WhatsApp</a> <a class="link" href="tel:+${WHATSAPP}">o chiama ${TELEFONO}</a></p>
     </div>
   </div>

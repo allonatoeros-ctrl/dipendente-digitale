@@ -17,10 +17,10 @@
     var out = [], d = new Date(), passi = 0;
     while (out.length < 3 && passi < 10) {
       d.setDate(d.getDate() + 1); passi++;
-      if (d.getDay() === 0) continue;
+      if ((s.chiuso || [0]).indexOf(d.getDay()) >= 0) continue;
       out.push(passi === 1 ? 'domani' : nomi[d.getDay()]);
     }
-    return [out[0] + ' alle 9:00', out[1] + ' alle 15:30', out[2] + ' alle 18:00'];
+    return [out[0] + ' alle 9:00', out[1] + ' alle 15:30', out[2] + ' alle 17:00'];
   }
   var maiusc = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
 
@@ -42,6 +42,7 @@
       if (b.f) el.addEventListener('click', b.f);
       scelte.appendChild(el);
     });
+    if (chat) chat.scrollTop = chat.scrollHeight;
   }
   // L'assistente "scrive" un attimo e poi risponde
   function risponde(htmls, poi) {
@@ -55,7 +56,7 @@
       var tipo = 'lui';
       if (typeof h === 'object') { tipo = h.tipo; h = h.html; }
       if (lento) { msg(tipo, h); return prossimo(); }
-      var sta = msg('lui msg--scrive', 'sta scrivendo…');
+      var sta = msg('lui msg--scrive', 'sta scrivendo…'); sta.setAttribute('aria-hidden', 'true');
       setTimeout(function () { if (mio !== giro) return; sta.remove(); msg(tipo, h); setTimeout(prossimo, 250); }, tipo === 'avviso' ? 900 : 650);
     })();
   }
@@ -80,11 +81,13 @@
     }));
   }
   function nome(sv, g) {
-    bottoni([{ t: 'Marco Rossi', f: function () {
-      scrivi('Marco Rossi');
+    var cl = s.cliente || 'Marco Rossi';
+    var promemoria = g.indexOf('domani') === 0 ? 'Stasera ti arriva un promemoria.' : 'Il giorno prima ti arriva un promemoria.';
+    bottoni([{ t: cl, f: function () {
+      scrivi(cl);
       risponde([
-        'Fatto ✓ Ti aspetto <b>' + esc(g) + '</b> per <b>' + esc(sv.toLowerCase()) + '</b>. Il giorno prima ti mando un promemoria su WhatsApp.',
-        { tipo: 'avviso', html: '<b>Intanto, al titolare arriva</b>Nuovo appuntamento: Marco Rossi · ' + esc(sv) + ' · ' + esc(g) },
+        'Fatto ✓ Ti aspettiamo <b>' + esc(g) + '</b>. Appuntamento: <b>' + esc(sv) + '</b>. ' + promemoria,
+        { tipo: 'avviso', html: '<b>Intanto, al titolare arriva</b>Nuovo appuntamento: ' + esc(cl) + ' · ' + esc(sv) + ' · ' + esc(g) },
         { tipo: 'avviso', html: '<b>E più avanti parte da solo</b>' + esc(s.richiamo[1]) },
       ], fine);
     } }]);
@@ -95,18 +98,20 @@
       { t: 'Ricomincia', secondario: true, f: avvia },
     ]);
   }
-  function avvia() {
+  function avvia(subito) {
     giro++;
     if (!chat) return;
-    chat.innerHTML = '';
     if (bizEl) bizEl.textContent = s.biz;
-    risponde(['Ciao! Sono l’assistente di <b>' + esc(s.biz) + '</b>. Come posso aiutarti?'], menu);
+    var saluto = 'Ciao! Sono l’assistente di <b>' + esc(s.biz) + '</b>. Come posso aiutarti?';
+    chat.innerHTML = '';
+    if (subito) { msg('lui', saluto); menu(); return; }
+    risponde([saluto], menu);
   }
 
   // Cambio mestiere: cambia demo, problemi ed esempio di richiamo
   function scegli(slug) {
     s = trova(slug);
-    document.querySelectorAll('.chip').forEach(function (c) { c.setAttribute('aria-checked', String(c.dataset.settore === slug)); });
+    document.querySelectorAll('.chip').forEach(function (c) { var on = c.dataset.settore === slug; c.setAttribute('aria-checked', String(on)); c.tabIndex = on ? 0 : -1; });
     var pb = document.querySelector('[data-problemi]');
     if (pb) pb.innerHTML = s.problemi.map(function (p) { return '<article class="carta"><h3>' + esc(p[0]) + '</h3><p>' + esc(p[1]) + '</p></article>'; }).join('');
     var rq = document.querySelector('[data-richiamo-quando]'); if (rq) rq.textContent = s.richiamo[0];
@@ -115,8 +120,13 @@
     if (sel && !sel.dataset.toccato) sel.value = slug;
     avvia();
   }
+  // Sul telefono, dopo la scelta, porta alla demo così si vede che è cambiata
+  var prova = document.getElementById('prova');
   document.querySelectorAll('.chip').forEach(function (c) {
-    c.addEventListener('click', function () { scegli(c.dataset.settore); });
+    c.addEventListener('click', function (e) {
+      scegli(c.dataset.settore);
+      if (e.detail && prova && window.innerWidth < 900) prova.scrollIntoView({ behavior: lento ? 'auto' : 'smooth', block: 'start' });
+    });
   });
   // frecce per muoversi tra i mestieri (gruppo di scelta)
   var gruppo = document.querySelector('.chips');
@@ -132,10 +142,23 @@
   // Avvia la demo quando il telefono è visibile
   if (chat) {
     if ('IntersectionObserver' in window) {
-      var oss = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { oss.disconnect(); avvia(); } }, { threshold: .3 });
+      var oss = new IntersectionObserver(function (v) { if (v[0].isIntersecting) { oss.disconnect(); avvia(true); } }, { threshold: .3 });
       oss.observe(chat);
-    } else avvia();
+    } else avvia(true);
   }
+
+  // Barra in basso (telefono): compare solo quando i bottoni in alto non si vedono
+  // più, e sparisce sul modulo, dove coprirebbe il bottone di invio.
+  var barra = document.querySelector('.barra');
+  var azioni = document.querySelector('.eroe__azioni');
+  var demoSez = document.getElementById('demo');
+  if (barra && 'IntersectionObserver' in window) {
+    var vedoAzioni = !!azioni, vedoDemo = false;
+    var aggiorna = function () { barra.classList.toggle('su', !vedoAzioni && !vedoDemo); };
+    if (azioni) new IntersectionObserver(function (v) { vedoAzioni = v[0].isIntersecting; aggiorna(); }).observe(azioni);
+    if (demoSez) new IntersectionObserver(function (v) { vedoDemo = v[0].isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -30% 0px' }).observe(demoSez);
+    aggiorna();
+  } else if (barra) barra.classList.add('su');
 
   // Modulo: apre WhatsApp con la richiesta già scritta
   var form = document.getElementById('modulo-demo');
@@ -146,13 +169,19 @@
       e.preventDefault();
       var err = form.querySelector('.modulo__errore');
       var mancano = [];
+      var nomi = { attivita: 'il nome dell’attività', lavoro: 'che lavoro fai', citta: 'la città', telefono: 'il numero WhatsApp' };
       ['attivita', 'lavoro', 'citta', 'telefono'].forEach(function (n) {
         var el = form.elements[n];
         var ok = el.value.trim() !== '' && (n !== 'telefono' || el.value.replace(/\D/g, '').length >= 8);
         el.setAttribute('aria-invalid', String(!ok));
-        if (!ok) mancano.push(el);
+        if (!ok) mancano.push(n);
       });
-      if (mancano.length) { err.hidden = false; err.textContent = 'Manca qualcosa: controlla i campi in rosso.'; mancano[0].focus(); return; }
+      if (mancano.length) {
+        err.hidden = false;
+        err.textContent = 'Manca ' + mancano.map(function (n) { return nomi[n]; }).join(', ') + (mancano.indexOf('telefono') >= 0 && form.elements.telefono.value.trim() ? ' (controlla le cifre)' : '') + '.';
+        form.elements[mancano[0]].focus();
+        return;
+      }
       err.hidden = true;
       var lavoro = sel.value === 'altro' ? 'Altro' : (sel.options[sel.selectedIndex] || {}).text;
       var t = 'Ciao Eros, vorrei la demo gratis del Dipendente Digitale.\n\n' +

@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
-const V = '3'; // cambia per svuotare la cache di css/js
+const V = '4'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
 const ZONA_NOMI = ['Trezzano sul Naviglio', 'Corsico', 'Buccinasco', 'Cesano Boscone', 'Gaggiano', 'Cusago', 'Assago', 'Milano'];
@@ -100,10 +100,12 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Eros, Il Dipendente Digitale: siti che prendono gli appuntamenti al posto tuo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14213d">
+<meta name="theme-color" content="#0d1320">
 <link rel="icon" href="/img/icona.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icona-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/stile.css?v=${V}">
 <script>document.documentElement.classList.add('js')</script>
 ${grafo.length ? ld(grafo) : ''}
@@ -192,10 +194,9 @@ function sezioniComuni(s) {
 
 <section class="sezione" id="cosa-fa">
   <div class="wrap">
-    <p class="occhiello">Cosa fa</p>
     <h2>Le cose che oggi fai tu la sera, o che restano indietro</h2>
     <div class="griglia3 griglia3--servizi">
-      ${COSA_FA.map(([k, t, d]) => `<article class="servizio">${icona(k)}<div><h3>${esc(t)}</h3><p>${esc(d)}</p></div></article>`).join('')}
+      ${COSA_FA.map(([, t, d]) => `<article class="servizio"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}
     </div>
     <div class="richiamo">
       <p class="richiamo__quando">Esempio di richiamo · <span data-richiamo-quando>${esc(s.richiamo[0])}</span></p>
@@ -207,7 +208,6 @@ function sezioniComuni(s) {
 
 <section class="sezione sezione--chiara" id="come-funziona">
   <div class="wrap">
-    <p class="occhiello">Come funziona</p>
     <h2>Cosa succede dopo che mi scrivi</h2>
     <ol class="passi">
       <li><strong>Mi scrivi</strong><span>Dal modulo qui sotto o su WhatsApp. Ti rispondo io, di persona.</span></li>
@@ -223,7 +223,6 @@ function sezioniComuni(s) {
   <div class="wrap chi">
     <div class="chi__cornice"><img class="chi__foto" src="/img/eros.jpg" width="400" height="400" alt="Eros" loading="lazy"></div>
     <div>
-      <p class="occhiello">Chi sono</p>
       <h2>Ciao, sono Eros</h2>
       <p>Costruisco siti che prendono gli appuntamenti per piccole attività e professionisti di Trezzano e di Milano sud-ovest: officine, studi, palestre, saloni.</p>
       <p>Prima di prepararti la demo vengo a vedere come lavori e dove ti scappano i clienti. Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io.</p>
@@ -238,7 +237,6 @@ function faq(extra = []) {
   const tutte = [...extra, ...FAQ];
   return `<section class="sezione sezione--chiara" id="domande">
   <div class="wrap wrap--stretto">
-    <p class="occhiello">Domande</p>
     <h2>Le domande che mi fanno tutti</h2>
     ${tutte.map(([q, r]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}
     <div class="ultimo">
@@ -432,6 +430,7 @@ scrivi('vercel.json', JSON.stringify({
   headers: [
     { source: '/(.*)', headers: intestazioni },
     { source: '/(css|js)/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    { source: '/fonts/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
     { source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
   ],
 }, null, 2) + '\n');

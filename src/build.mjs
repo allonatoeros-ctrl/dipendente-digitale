@@ -12,7 +12,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   console.error('INDICIZZA=1 richiede SITE_URL (il dominio vero). Mi fermo.');
   process.exit(1);
 }
-const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
+const SITE = process.env.SITE_URL || 'https://dipendente-digitale-nine.vercel.app';
 const V = '7'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 

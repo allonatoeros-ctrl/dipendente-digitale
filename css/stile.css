@@ -293,3 +293,21 @@ a.lavoro__foto:hover img { transform: scale(1.03); }
 .lavoro h3 a::after { content: " ↗"; color: var(--corallo); font-size: .8em; }
 .lavoro p:last-child { color: var(--tenue); margin: 0; }
 .lavori__sotto { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 72px; }
+.lavori--due { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) { .lavori--due { grid-template-columns: 1fr; } }
+.caso { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; margin: 40px 0 56px; }
+@media (max-width: 860px) { .caso { grid-template-columns: 1fr; } }
+.caso__foto { display: block; border-radius: var(--raggio); overflow: hidden; border: 1px solid var(--riga); aspect-ratio: 640 / 397; }
+.caso__foto img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.caso h3 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+.caso p { color: var(--tenue); }
+.caso__numeri { list-style: none; padding: 0; margin: 22px 0 10px; display: grid; gap: 14px; }
+.caso__numeri li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 14px; align-items: baseline; border-top: 1px solid var(--riga); padding-top: 12px; }
+.caso__numeri strong { font-family: var(--titoli); font-stretch: 112%; font-size: 2rem; color: var(--corallo); line-height: 1; }
+.caso__nota { font-size: .85rem; }
+.chi__percorso { list-style: none; padding: 0; margin: 20px 0; max-width: 62ch; }
+.chi__percorso li { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; border-top: 1px solid var(--riga); padding: 10px 0; }
+.chi__percorso strong { color: #fff; }
+.chi__percorso span { color: var(--tenue); }
+@media (max-width: 500px) { .chi__percorso li { grid-template-columns: 1fr; gap: 2px; } }
+.caso .lavoro__stato--online { color: var(--verde); }

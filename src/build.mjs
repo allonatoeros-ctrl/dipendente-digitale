@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
-const V = '6'; // cambia per svuotare la cache di css/js
+const V = '7'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
 // Eros lavora da Milano con attività di tutta Italia.
@@ -60,8 +60,9 @@ const ATTIVITA = {
   areaServed: ZONA, founder: { '@id': `${SITE}/#eros` },
 };
 const EROS = {
-  '@type': 'Person', '@id': `${SITE}/#eros`, name: 'Eros', image: `${SITE}/img/eros.jpg`,
-  jobTitle: 'Crea siti con prenotazioni online per piccole attività', worksFor: { '@id': `${SITE}/#attivita` },
+  '@type': 'Person', '@id': `${SITE}/#eros`, name: 'Eros Allonato', image: `${SITE}/img/eros.jpg`,
+  jobTitle: 'Crea siti con prenotazioni online per piccole attività',
+  knowsAbout: ['Gestione operativa', 'Logistica', 'Assistenza clienti', 'Siti web', 'Google Business Profile'], worksFor: { '@id': `${SITE}/#attivita` },
 };
 const SITO = { '@type': 'WebSite', '@id': `${SITE}/#sito`, name: 'Il Dipendente Digitale', url: `${SITE}/`, inLanguage: 'it-IT' };
 const faqLd = (lista) => ({ '@type': 'FAQPage', mainEntity: lista.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) });
@@ -137,7 +138,7 @@ function piede({ settori = true } = {}) {
     <div>
       <strong>Il Dipendente Digitale</strong><br>
       Siti che prendono gli appuntamenti per piccole attività e professionisti.<br>
-      Eros · Milano · lavoro in tutta Italia
+      Eros Allonato · Milano · lavoro in tutta Italia
     </div>
     <div class="piede__contatti">
       <a href="${wa('Ciao Eros, ho una domanda sul Dipendente Digitale')}" rel="noopener">WhatsApp ${TELEFONO}</a>
@@ -185,7 +186,6 @@ function telefono(s) {
 // ---- Lavori veri di Eros, più demo per mestiere con nomi e foto inventati ----
 const LAVORI = [
   { img: 'selva', nome: 'Selva Academy', cosa: 'Sito animato per un’accademia tra sartoria e industria, Milano.', link: 'https://www.selva-academy.com', stato: 'Online' },
-  { img: 'walrus', nome: 'The Walrus Pub', cosa: 'Piattaforma per ordinare dal telefono, usata ogni giorno nel locale. Più la cura della scheda Google Business.', link: 'https://walrus.walbox.app', stato: 'Online' },
   { img: 'oniro', nome: 'Oniro Eventi', cosa: 'Agenzia eventi di Milano e Roma: richieste di preventivo e WhatsApp in un clic.', link: 'https://oniro-demo-preview.vercel.app', stato: 'Online' },
 ];
 const DEMO_MESTIERE = [
@@ -200,8 +200,20 @@ function lavoriFatti() {
   <div class="wrap">
     <p class="occhiello">Lavori veri, non esempi</p>
     <h2>Siti che ho già fatto</h2>
-    <p class="lavori__intro">Sono online: puoi aprirli e guardarli come farebbe un cliente.</p>
-    <div class="lavori">
+    <article class="caso">
+      <a class="caso__foto" href="https://walrus.walbox.app" target="_blank" rel="noopener"><img src="/img/lavori/walrus-640.webp" srcset="/img/lavori/walrus-640.webp 640w, /img/lavori/walrus-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="640" height="397" alt="The Walrus Pub: il menu per ordinare dal telefono" loading="lazy"></a>
+      <div>
+        <p class="lavoro__stato lavoro__stato--online">In uso ogni giorno da settembre 2026</p>
+        <h3>The Walrus Pub, Melegnano</h3>
+        <p>I clienti ordinano e pagano dal telefono, la cucina riceve le comande su uno schermo. Poi il sito del locale, il menu digitale, il negozio di Natale e la cura della scheda Google: foto, orari, post, descrizione.</p>
+        <ul class="caso__numeri">
+          <li><strong>+62%</strong><span>visualizzazioni settimanali della scheda Google in un mese (da 464 a 754)</span></li>
+          <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano” (rilevato il 30 novembre)</span></li>
+        </ul>
+        <p class="caso__nota">Numeri dalla scheda Google del locale. Non sono tutti merito mio, ma si vede la direzione.</p>
+      </div>
+    </article>
+    <div class="lavori lavori--due">
       ${LAVORI.map((l) => {
         const foto = `<img src="/img/lavori/${l.img}-640.webp" srcset="/img/lavori/${l.img}-640.webp 640w, /img/lavori/${l.img}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 33vw" width="640" height="397" alt="${esc(l.nome)}: la pagina iniziale" loading="lazy">`;
         return `<article class="lavoro">
@@ -267,12 +279,18 @@ function sezioniComuni(s) {
 
 <section class="sezione" id="chi-sono">
   <div class="wrap chi">
-    <div class="chi__cornice"><img class="chi__foto" src="/img/eros.jpg" width="400" height="400" alt="Eros" loading="lazy"></div>
+    <div class="chi__cornice"><img class="chi__foto" src="/img/eros.jpg" width="400" height="400" alt="Eros Allonato" loading="lazy"></div>
     <div>
-      <h2>Ciao, sono Eros</h2>
-      <p>Costruisco siti che prendono gli appuntamenti per piccole attività e professionisti di tutta Italia: officine, studi, palestre, saloni.</p>
-      <p>Prima di prepararti la demo mi faccio raccontare come lavori e dove ti scappano i clienti. Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io.</p>
-      <p>Ti faccio vedere tutto in videochiamata, sul tuo telefono. Se sei a Milano o in Lombardia passo anche da te.</p>
+      <h2>Ciao, sono Eros Allonato</h2>
+      <p>Per più di dieci anni ho lavorato dentro le aziende, non davanti a un computer: magazzini, consegne, squadre da coordinare, clienti da seguire, problemi da risolvere entro sera.</p>
+      <p>Oggi uso la tecnologia per sistemare proprio quei problemi nelle piccole attività: le richieste perse, gli appuntamenti dimenticati, i clienti che non tornano. Prima capisco come lavori, poi costruisco.</p>
+      <ul class="chi__percorso">
+        <li><strong>Logistica</strong><span>DHL, Amazon, Sielte: ordini, consegne, pianificazione</span></li>
+        <li><strong>Gestione</strong><span>Manager di deposito da Mondo Convenienza, poi responsabile di commessa in Coopservice: persone, clienti, cantieri</span></li>
+        <li><strong>Assistenza</strong><span>In Expedia ho aiutato hotel e strutture a usare prenotazioni e programmi</span></li>
+        <li><strong>Oggi</strong><span>Siti, prenotazioni e Google per attività e professionisti, da Milano in tutta Italia</span></li>
+      </ul>
+      <p>Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io. Ti faccio vedere tutto in videochiamata e, se sei a Milano o in Lombardia, passo da te.</p>
       <p class="chi__contatti"><a class="btn btn--wa" href="${wa('Ciao Eros, vorrei parlarti del mio lavoro')}" rel="noopener">Scrivimi su WhatsApp</a> <a class="link" href="tel:+${WHATSAPP}">o chiama ${TELEFONO}</a></p>
     </div>
   </div>

@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
-const V = '5'; // cambia per svuotare la cache di css/js
+const V = '6'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
 // Eros è di Vizzolo Predabissi (MI) e lavora in tutta Italia.
@@ -119,6 +119,7 @@ ${grafo.length ? ld(grafo) : ''}
       <span class="marchio__nome">Il Dipendente Digitale<small>di Eros · tutta Italia</small></span>
     </a>
     <nav class="menu" aria-label="Menu">
+      <a href="/#lavori">Lavori</a>
       <a href="${ancora('cosa-fa')}">Cosa fa</a>
       <a href="${ancora('come-funziona')}">Come funziona</a>
       <a href="${ancora('chi-sono')}">Chi sono</a>
@@ -180,6 +181,39 @@ function telefono(s) {
   </figure>`;
 }
 
+
+// ---- Lavori veri di Eros (da confermare con lui nomi e permessi dei clienti) ----
+const LAVORI = [
+  { img: 'selva', nome: 'Selva Academy', cosa: 'Sito animato per un’accademia tra sartoria e industria, Milano.', link: 'https://www.selva-academy.com', stato: 'Online' },
+  { img: 'walrus', nome: 'The Walrus Pub', cosa: 'Piattaforma per ordinare dal telefono, usata ogni giorno nel locale. Più la cura della scheda Google Business.', link: 'https://walrus.walbox.app', stato: 'Online' },
+  { img: 'oniro', nome: 'Oniro Eventi', cosa: 'Agenzia eventi di Milano e Roma: richieste di preventivo e WhatsApp in un clic.', link: 'https://oniro-demo-preview.vercel.app', stato: 'Online' },
+  { img: 'lcm', nome: 'L.C.M., autofficina', cosa: 'Il cliente racconta il guasto anche di sera, l’officina trova la richiesta pronta.', stato: 'Bozza per il cliente' },
+  { img: 'valentina', nome: 'Valentina, fisioterapista', cosa: 'Prima visita prenotata online, promemoria e area per i pazienti.', stato: 'Bozza per il cliente' },
+  { img: 'gaia', nome: 'G.A.I.A., studio pilates', cosa: 'Calendario delle lezioni, prima lezione di prova e area per le clienti.', stato: 'Bozza per il cliente' },
+];
+
+function lavoriFatti() {
+  return `
+<section class="sezione" id="lavori">
+  <div class="wrap">
+    <p class="occhiello">Lavori veri, non esempi</p>
+    <h2>Siti che ho già fatto</h2>
+    <p class="lavori__intro">Alcuni sono online, altri sono bozze preparate per il cliente, come quella che preparo a te.</p>
+    <div class="lavori">
+      ${LAVORI.map((l) => {
+        const foto = `<img src="/img/lavori/${l.img}-640.webp" srcset="/img/lavori/${l.img}-640.webp 640w, /img/lavori/${l.img}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 33vw" width="640" height="397" alt="${esc(l.nome)}: la pagina iniziale" loading="lazy">`;
+        return `<article class="lavoro">
+        ${l.link ? `<a class="lavoro__foto" href="${l.link}" target="_blank" rel="noopener">${foto}</a>` : `<div class="lavoro__foto">${foto}</div>`}
+        <p class="lavoro__stato${l.link ? ' lavoro__stato--online' : ''}">${esc(l.stato)}</p>
+        <h3>${l.link ? `<a href="${l.link}" target="_blank" rel="noopener">${esc(l.nome)}</a>` : esc(l.nome)}</h3>
+        <p>${esc(l.cosa)}</p>
+      </article>`;
+      }).join('')}
+    </div>
+  </div>
+</section>`;
+}
+
 function sezioniComuni(s) {
   return `
 <section class="sezione sezione--chiara" id="problemi">
@@ -211,7 +245,7 @@ function sezioniComuni(s) {
     <h2>Cosa succede dopo che mi scrivi</h2>
     <ol class="passi">
       <li><strong>Mi scrivi</strong><span>Dal modulo qui sotto o su WhatsApp. Ti rispondo io, di persona.</span></li>
-      <li><strong>Mi racconti il tuo lavoro</strong><span>Dieci minuti, al telefono, su WhatsApp o passo da te.</span></li>
+      <li><strong>Mi racconti il tuo lavoro</strong><span>Dieci minuti, al telefono, in videochiamata o, se sei in Lombardia, di persona.</span></li>
       <li><strong>Ti preparo la tua demo</strong><span>Con il tuo nome, i tuoi servizi e i tuoi orari. Gratis.</span></li>
       <li><strong>La provi sul telefono</strong><span>Prenoti, scrivi, guardi cosa ti arriva. Se ti convince parliamo del prezzo, se no finisce lì.</span></li>
     </ol>
@@ -225,7 +259,7 @@ function sezioniComuni(s) {
     <div>
       <h2>Ciao, sono Eros</h2>
       <p>Costruisco siti che prendono gli appuntamenti per piccole attività e professionisti di tutta Italia: officine, studi, palestre, saloni.</p>
-      <p>Prima di prepararti la demo vengo a vedere come lavori e dove ti scappano i clienti. Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io.</p>
+      <p>Prima di prepararti la demo mi faccio raccontare come lavori e dove ti scappano i clienti. Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io.</p>
       <p>Ti faccio vedere tutto in videochiamata, sul tuo telefono. Se sei in Lombardia passo anche da te.</p>
       <p class="chi__contatti"><a class="btn btn--wa" href="${wa('Ciao Eros, vorrei parlarti del mio lavoro')}" rel="noopener">Scrivimi su WhatsApp</a> <a class="link" href="tel:+${WHATSAPP}">o chiama ${TELEFONO}</a></p>
     </div>
@@ -375,7 +409,7 @@ function home() {
     attivo: s.slug,
     conChips: true,
     livello: 'h2',
-  }) + sezioniComuni(s) + altriMestieri(null) + modulo(null) + faq() + piede();
+  }) + lavoriFatti() + sezioniComuni(s) + altriMestieri(null) + modulo(null) + faq() + piede();
 }
 
 function paginaSettore(s) {

@@ -16,7 +16,7 @@ const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
 const V = '5'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
-const ZONA_NOMI = ['Trezzano sul Naviglio', 'Corsico', 'Buccinasco', 'Cesano Boscone', 'Gaggiano', 'Cusago', 'Assago', 'Milano'];
+// Eros è di Vizzolo Predabissi (MI) e lavora in tutta Italia.
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (testo) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`;
@@ -52,11 +52,11 @@ const FAQ = [
 ];
 
 // ---- Dati strutturati per Google ----
-const ZONA = ZONA_NOMI.map((name) => ({ '@type': 'City', name }));
+const ZONA = { '@type': 'Country', name: 'Italia' };
 const ATTIVITA = {
   '@type': 'ProfessionalService', '@id': `${SITE}/#attivita`, name: 'Il Dipendente Digitale',
   url: `${SITE}/`, image: `${SITE}/img/og.jpg`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
-  address: { '@type': 'PostalAddress', addressLocality: 'Trezzano sul Naviglio', postalCode: '20090', addressRegion: 'MI', addressCountry: 'IT' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Vizzolo Predabissi', postalCode: '20070', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: ZONA, founder: { '@id': `${SITE}/#eros` },
 };
 const EROS = {
@@ -116,7 +116,7 @@ ${grafo.length ? ld(grafo) : ''}
   <div class="wrap testata__in">
     <a class="marchio" href="/">
       <span class="marchio__segno" aria-hidden="true">D</span>
-      <span class="marchio__nome">Il Dipendente Digitale<small>di Eros · Milano sud-ovest</small></span>
+      <span class="marchio__nome">Il Dipendente Digitale<small>di Eros · tutta Italia</small></span>
     </a>
     <nav class="menu" aria-label="Menu">
       <a href="${ancora('cosa-fa')}">Cosa fa</a>
@@ -136,7 +136,7 @@ function piede({ settori = true } = {}) {
     <div>
       <strong>Il Dipendente Digitale</strong><br>
       Siti che prendono gli appuntamenti per piccole attività e professionisti.<br>
-      Eros · Trezzano sul Naviglio (MI)
+      Eros · Vizzolo Predabissi (MI) · lavoro in tutta Italia
     </div>
     <div class="piede__contatti">
       <a href="${wa('Ciao Eros, ho una domanda sul Dipendente Digitale')}" rel="noopener">WhatsApp ${TELEFONO}</a>
@@ -146,7 +146,7 @@ function piede({ settori = true } = {}) {
       ${SETTORI.map((s) => `<a href="/${s.slug}/">${esc(s.chip)}</a>`).join('')}
     </nav>
   </div>
-  <div class="wrap piede__zona">Lavoro a ${ZONA_NOMI.slice(0, -1).join(', ')} e ${ZONA_NOMI.at(-1)}. Per vederci di persona basta un messaggio.</div>
+  <div class="wrap piede__zona">Lavoro con attività in tutta Italia, in videochiamata. In Lombardia passo anche da te: basta un messaggio.</div>
 </footer>
 <div class="barra" aria-label="Contatti rapidi">
   <a class="barra__wa" href="${wa('Ciao Eros, vorrei sapere di più sul Dipendente Digitale')}" rel="noopener">WhatsApp</a>
@@ -224,9 +224,9 @@ function sezioniComuni(s) {
     <div class="chi__cornice"><img class="chi__foto" src="/img/eros.jpg" width="400" height="400" alt="Eros" loading="lazy"></div>
     <div>
       <h2>Ciao, sono Eros</h2>
-      <p>Costruisco siti che prendono gli appuntamenti per piccole attività e professionisti di Trezzano e di Milano sud-ovest: officine, studi, palestre, saloni.</p>
+      <p>Costruisco siti che prendono gli appuntamenti per piccole attività e professionisti di tutta Italia: officine, studi, palestre, saloni.</p>
       <p>Prima di prepararti la demo vengo a vedere come lavori e dove ti scappano i clienti. Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io.</p>
-      <p>Se sei in zona passo da te e te lo faccio vedere sul tuo telefono.</p>
+      <p>Ti faccio vedere tutto in videochiamata, sul tuo telefono. Se sei in Lombardia passo anche da te.</p>
       <p class="chi__contatti"><a class="btn btn--wa" href="${wa('Ciao Eros, vorrei parlarti del mio lavoro')}" rel="noopener">Scrivimi su WhatsApp</a> <a class="link" href="tel:+${WHATSAPP}">o chiama ${TELEFONO}</a></p>
     </div>
   </div>
@@ -273,7 +273,7 @@ function modulo(attivo) {
         </select>
       </label>
       <label>In che città?
-        <input name="citta" autocomplete="address-level2" required placeholder="Es. Trezzano sul Naviglio">
+        <input name="citta" autocomplete="address-level2" required placeholder="Es. Milano">
       </label>
       <label>Il tuo numero WhatsApp
         <input name="telefono" type="tel" autocomplete="tel" inputmode="tel" required placeholder="Es. 333 123 4567">
@@ -302,7 +302,7 @@ function hero({ titolo, sottotitolo, attivo, occhiello, conChips, livello = 'h1'
         <a class="btn btn--grande" href="#demo">Preparami la demo gratis</a>
         <a class="btn btn--wa btn--secondario" href="${wa('Ciao Eros, vorrei sapere di più sul Dipendente Digitale')}" rel="noopener">Scrivimi su WhatsApp</a>
       </div>
-      <p class="eroe__firma"><img src="/img/eros.jpg" width="44" height="44" alt=""><span>Te la preparo io, <strong>Eros</strong>, da Trezzano. Gratis, e paghi solo se ti piace.</span></p>
+      <p class="eroe__firma"><img src="/img/eros.jpg" width="44" height="44" alt=""><span>Te la preparo io, <strong>Eros</strong>. Gratis, e paghi solo se ti piace.</span></p>
       ${conChips ? chips(attivo) : ''}
     </div>
     <div class="eroe__demo" id="prova">
@@ -345,9 +345,9 @@ function film() {
   </div>
   <div class="film__capitoli">
     <article class="film__cap film__cap--primo">
-      <p class="occhiello">Il Dipendente Digitale · Eros, Trezzano</p>
+      <p class="occhiello">Il Dipendente Digitale · di Eros</p>
       <h1>Mentre lavori, o hai già chiuso, il tuo sito prende gli appuntamenti.</h1>
-      <p class="film__sotto">Per officine, studi, saloni, palestre e professionisti di Milano sud-ovest.</p>
+      <p class="film__sotto">Per officine, studi, saloni, palestre e professionisti, in tutta Italia.</p>
       <p class="film__scorri">Scorri</p>
     </article>
     ${CAPITOLI.map((c) => `<article class="film__cap"><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></article>`).join('')}
@@ -363,9 +363,9 @@ function film() {
 function home() {
   const s = SETTORI[0];
   return head({
-    titolo: 'Sito con prenotazioni online per attività · Milano sud-ovest',
+    titolo: 'Sito con prenotazioni online per attività e professionisti',
     ogTitolo: 'Il Dipendente Digitale · Il sito che prende gli appuntamenti mentre lavori',
-    descrizione: 'Siti che rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Per attività di Trezzano e Milano sud-ovest. Demo gratis.',
+    descrizione: 'Siti che rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Per attività e professionisti in tutta Italia. Demo gratis.',
     path: '/',
     grafo: [SITO, ATTIVITA, EROS, faqLd(FAQ)],
   }) + film() + hero({

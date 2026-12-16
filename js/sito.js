@@ -153,15 +153,23 @@
   var azioni = document.querySelector('.eroe__azioni');
   var demoSez = document.getElementById('demo');
   if (barra && 'IntersectionObserver' in window) {
-    var vedoAzioni = !!azioni, vedoDemo = false, vedoFilm = false;
+    var vedoAzioni = !!azioni, vedoDemo = false, vedoFilm = false, vedoAltro = 0;
     var filmSez = document.getElementById('film'), testata = document.querySelector('.testata');
     var aggiorna = function () {
-      barra.classList.toggle('su', !vedoAzioni && !vedoDemo && !vedoFilm);
+      barra.classList.toggle('su', !vedoAzioni && !vedoDemo && !vedoFilm && !vedoAltro);
       if (testata) testata.classList.toggle('testata--scura', vedoFilm);
     };
     if (filmSez) new IntersectionObserver(function (v) { vedoFilm = v[0].isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -88% 0px' }).observe(filmSez);
     if (azioni) new IntersectionObserver(function (v) { vedoAzioni = v[0].isIntersecting; aggiorna(); }).observe(azioni);
     if (demoSez) new IntersectionObserver(function (v) { vedoDemo = v[0].isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -30% 0px' }).observe(demoSez);
+    // Si toglie anche quando coprirebbe i bottoni della demo nel telefono
+    // o quando sullo schermo ci sono già gli stessi bottoni (fine film, ultime domande)
+    var dentro = new Set();
+    var ossAltro = new IntersectionObserver(function (v) {
+      v.forEach(function (e) { if (e.isIntersecting) dentro.add(e.target); else dentro.delete(e.target); });
+      vedoAltro = dentro.size; aggiorna();
+    });
+    document.querySelectorAll('.chat__scelte, .film__azioni, .ultimo__azioni').forEach(function (el) { ossAltro.observe(el); });
     aggiorna();
   } else if (barra) barra.classList.add('su');
 
@@ -175,17 +183,25 @@
       caps.forEach(function (c) { oc.observe(c); });
     } else caps.forEach(function (c) { c.classList.add('dentro'); });
     var video = sez.querySelector('.film__video');
-    var mobile = window.matchMedia('(max-width: 760px)').matches;
-    if (mobile && video.dataset.posterMobile) video.poster = video.dataset.posterMobile;
+    var mobile = window.matchMedia('(max-width: 760px), (max-width: 1200px) and (orientation: portrait)').matches;
     if (lento) return; // con "riduci movimento" resta il fermo immagine
+    // Rete lenta o "risparmio dati": resta il fermo immagine, il sito va veloce lo stesso
+    var rete = navigator.connection || {};
+    if (rete.saveData || /(^|-)2g$/.test(rete.effectiveType || '')) return;
     var src = mobile ? video.dataset.srcMobile : video.dataset.src;
     var pronto = false, voluto = 0, inCorso = false;
-    // Scarico tutto il video in memoria: così andare avanti e indietro è fluido
-    fetch(src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
-      video.src = URL.createObjectURL(b);
-      video.addEventListener('loadedmetadata', function () { pronto = true; segui(); }, { once: true });
-      video.load();
-    }).catch(function () { video.src = src; video.addEventListener('loadedmetadata', function () { pronto = true; segui(); }, { once: true }); });
+    var mostra = function () { pronto = true; video.classList.add('pronto'); segui(); };
+    // Scarico tutto il video in memoria (così avanti e indietro è fluido),
+    // ma solo dopo che la pagina è pronta: prima testi, foto e bottoni.
+    function scarica() {
+      fetch(src).then(function (r) { if (!r.ok) throw 0; return r.blob(); }).then(function (b) {
+        video.src = URL.createObjectURL(b);
+        video.addEventListener('loadeddata', mostra, { once: true });
+        video.load();
+      }).catch(function () { video.src = src; video.preload = 'auto'; video.addEventListener('loadeddata', mostra, { once: true }); });
+    }
+    if (document.readyState === 'complete') setTimeout(scarica, 100);
+    else window.addEventListener('load', function () { setTimeout(scarica, 100); }, { once: true });
     // iPhone: il primo tocco "sblocca" il video
     window.addEventListener('touchstart', function () { var p = video.play(); if (p && p.then) p.then(function () { video.pause(); }).catch(function () {}); }, { once: true, passive: true });
     function avanzamento() {

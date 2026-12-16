@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale.vercel.app';
-const V = '4'; // cambia per svuotare la cache di css/js
+const V = '5'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
 const ZONA_NOMI = ['Trezzano sul Naviglio', 'Corsico', 'Buccinasco', 'Cesano Boscone', 'Gaggiano', 'Cusago', 'Assago', 'Milano'];
@@ -338,8 +338,9 @@ const CAPITOLI = [
 function film() {
   return `<section class="film" id="film" aria-label="Come lavora mentre sei chiuso">
   <div class="film__palco" aria-hidden="true">
-    <video class="film__video" muted playsinline preload="auto" poster="/video/film-poster.jpg"
-      data-src="/video/film.mp4" data-src-mobile="/video/film-mobile.mp4" data-poster-mobile="/video/film-mobile-poster.jpg"></video>
+    <picture class="film__poster"><source media="(max-width: 760px), (max-width: 1200px) and (orientation: portrait)" srcset="/video/film-mobile-poster.jpg"><img src="/video/film-poster.jpg" alt="" fetchpriority="high" decoding="async"></picture>
+    <video class="film__video" muted playsinline preload="none"
+      data-src="/video/film.mp4" data-src-mobile="/video/film-mobile.mp4"></video>
     <div class="film__velo"></div>
   </div>
   <div class="film__capitoli">

@@ -9,7 +9,7 @@ export const SETTORI = [
     seoDesc: 'Sito per officine e autofficine: i clienti prenotano il tagliando, e revisione e cambio gomme si ricordano da soli. Demo gratis.',
     chip: 'Officina',
     chi: 'officine e autofficine',
-    titolo: 'Mentre sei sotto una macchina, i clienti prenotano il tagliando da soli.',
+    titolo: 'Sei sotto una macchina? I clienti prenotano il tagliando da soli.',
     sottotitolo: 'I clienti scelgono giorno e ora dal telefono, e a te arriva l’appuntamento già segnato. Per revisione e gomme il messaggio parte da solo.',
     problemi: [
       ['Il telefono squilla mentre hai le mani sporche', 'Il cliente non richiama: chiama l’officina dopo.'],

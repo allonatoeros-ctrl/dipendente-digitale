@@ -9,7 +9,8 @@
   var scelte = document.querySelector('.chat__scelte');
   var bizEl = document.querySelector('[data-biz]');
   var attivo = (document.querySelector('.chip[aria-checked="true"]') || {}).dataset;
-  var s = trova(attivo && attivo.settore);
+  var selPag = document.querySelector('#modulo-demo select[name="lavoro"]');
+  var s = trova((attivo && attivo.settore) || (selPag && selPag.value));
   var giro = 0; // annulla i messaggi in coda quando si cambia mestiere
 
   function giorni() {
@@ -102,7 +103,7 @@
     giro++;
     if (!chat) return;
     if (bizEl) bizEl.textContent = s.biz;
-    var saluto = 'Ciao! Sono l’assistente di <b>' + esc(s.biz) + '</b>. Come posso aiutarti?';
+    var saluto = 'Ciao! Sono l’assistente automatico di <b>' + esc(s.biz) + '</b>. Come posso aiutarti?';
     chat.innerHTML = '';
     if (subito) { msg('lui', saluto); menu(); return; }
     risponde([saluto], menu);
@@ -187,7 +188,7 @@
     if (lento) return; // con "riduci movimento" resta il fermo immagine
     // Rete lenta o "risparmio dati": resta il fermo immagine, il sito va veloce lo stesso
     var rete = navigator.connection || {};
-    if (rete.saveData || /(^|-)2g$/.test(rete.effectiveType || '')) return;
+    if (rete.saveData || /(^|-)(2g|3g)$/.test(rete.effectiveType || '')) return;
     var src = mobile ? video.dataset.srcMobile : video.dataset.src;
     var pronto = false, voluto = 0, inCorso = false;
     var mostra = function () { pronto = true; video.classList.add('pronto'); segui(); };
@@ -235,13 +236,15 @@
       var nomi = { attivita: 'il nome dell’attività', lavoro: 'che lavoro fai', citta: 'la città', telefono: 'il numero WhatsApp' };
       ['attivita', 'lavoro', 'citta', 'telefono'].forEach(function (n) {
         var el = form.elements[n];
-        var ok = el.value.trim() !== '' && (n !== 'telefono' || el.value.replace(/\D/g, '').length >= 8);
+        var cifre = el.value.replace(/\D/g, '').length;
+        var ok = el.value.trim() !== '' && (n !== 'telefono' || (/^[\d\s+\-.()\/]+$/.test(el.value.trim()) && cifre >= 8 && cifre <= 15));
         el.setAttribute('aria-invalid', String(!ok));
         if (!ok) mancano.push(n);
       });
       if (mancano.length) {
         err.hidden = false;
-        err.textContent = 'Manca ' + mancano.map(function (n) { return nomi[n]; }).join(', ') + (mancano.indexOf('telefono') >= 0 && form.elements.telefono.value.trim() ? ' (controlla le cifre)' : '') + '.';
+        var soloTel = mancano.length === 1 && mancano[0] === 'telefono' && form.elements.telefono.value.trim();
+        err.textContent = soloTel ? 'Il numero non sembra giusto: scrivi solo le cifre, per esempio 333 123 4567.' : 'Manca ' + mancano.map(function (n) { return nomi[n]; }).join(', ') + (mancano.indexOf('telefono') >= 0 && form.elements.telefono.value.trim() ? ' (controlla le cifre)' : '') + '.';
         form.elements[mancano[0]].focus();
         return;
       }

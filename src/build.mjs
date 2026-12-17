@@ -96,7 +96,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="${SITE}/img/og.jpg">
+<meta property="og:image" content="${SITE}/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Eros, Il Dipendente Digitale: siti che prendono gli appuntamenti al posto tuo">

@@ -311,3 +311,18 @@ a.lavoro__foto:hover img { transform: scale(1.03); }
 .chi__percorso span { color: var(--tenue); }
 @media (max-width: 500px) { .chi__percorso li { grid-template-columns: 1fr; gap: 2px; } }
 .caso .lavoro__stato--online { color: var(--verde); }
+.offerta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(28px, 5vw, 72px); align-items: start; }
+@media (max-width: 900px) { .offerta { grid-template-columns: 1fr; } }
+.offerta__passi { list-style: none; padding: 0; margin: 28px 0 0; counter-reset: p; }
+.offerta__passi li { display: grid; gap: 4px; padding: 16px 0; border-top: 1px solid var(--riga); }
+.offerta__passi strong { color: #fff; font-size: 1.15rem; }
+.offerta__passi span { color: var(--tenue); }
+.offerta__box { background: var(--notte-2); border: 1px solid var(--riga); border-radius: var(--raggio); padding: clamp(22px, 3vw, 34px); }
+.offerta__prezzo { margin: 0 0 18px; color: var(--tenue); }
+.offerta__prezzo strong { font-family: var(--titoli); font-stretch: 112%; font-size: 3.4rem; color: var(--corallo); line-height: 1; margin-right: 6px; }
+.offerta__prezzo span { font-size: .95rem; }
+.offerta__box ul { list-style: none; padding: 0; margin: 0 0 18px; }
+.offerta__box li { padding: 9px 0 9px 26px; border-top: 1px solid var(--riga); position: relative; }
+.offerta__box li::before { content: "✓"; position: absolute; left: 0; color: var(--corallo); }
+.offerta__bonus { font-size: .95rem; color: var(--tenue); background: rgba(255, 122, 77, .08); border-radius: 8px; padding: 12px 14px; }
+.offerta__bonus strong { color: #fff; }

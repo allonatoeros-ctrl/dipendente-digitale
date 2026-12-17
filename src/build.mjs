@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale-nine.vercel.app';
-const V = '7'; // cambia per svuotare la cache di css/js
+const V = '8'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
 // Eros lavora da Milano con attività di tutta Italia.
@@ -41,14 +41,15 @@ const COSA_FA = [
 ];
 
 const FAQ = [
-  ['Quanto costa?', 'Dipende da cosa ti serve, e ne parliamo dopo che hai visto la tua demo. La demo è gratis, e il prezzo lo sai prima di decidere, senza sorprese.'],
+  ['Quanto costa?', '149 € al mese, tutto incluso. Niente costo di partenza e niente vincolo. La demo è gratis e anche il primo mese sul tuo lavoro vero è gratis: paghi solo dal secondo, se vuoi continuare.'],
+  ['C’è un contratto lungo?', 'No. Smetti quando vuoi, basta un messaggio. Il sito e l’elenco dei tuoi clienti restano tuoi.'],
   ['E se risponde male a un cliente?', 'Risponde solo con le informazioni che mi dai tu: orari, servizi, come lavori. Se un cliente chiede una cosa che non sa, non se la inventa: gli dice che lo richiami tu. E prima di partire le risposte le controlli tu, una per una.'],
   ['Dove finiscono i dati dei miei clienti?', 'Restano tuoi. Servono solo per i tuoi appuntamenti: non li vendo e non li passo a nessuno. Se un giorno smetti, ti do l’elenco dei tuoi clienti.'],
   ['Non sono uno da computer.', 'Non serve. Il lavoro me lo racconti a voce, il sito lo preparo io. Se cambi orari o servizi mi mandi un messaggio.'],
   ['Ho già Facebook o Instagram.', 'Bene, restano. Lì però i messaggi li leggi e rispondi tu. Il dipendente digitale risponde da solo e segna l’appuntamento. E il link lo metti nella bio.'],
   ['Me lo fa mio cugino.', 'Se te lo fa bene, meglio così. Di solito però un sito fa vedere chi sei e basta. Questo prende gli appuntamenti e scrive ai clienti al posto tuo.'],
   ['I miei clienti sono anziani.', 'Possono continuare a telefonarti. Il dipendente digitale si prende chi preferisce scrivere, e a te resta più tempo per gli altri.'],
-  ['E se poi non mi piace?', 'Non paghi. La demo è gratis e senza impegno. E se vai avanti, il sito e i dati dei tuoi clienti restano tuoi.'],
+  ['E se poi non mi piace?', 'Non paghi. La demo è gratis, il primo mese pure. Se dopo 30 giorni non ti convince, lo spengo e non mi devi niente.'],
 ];
 
 // ---- Dati strutturati per Google ----
@@ -271,9 +272,35 @@ function sezioniComuni(s) {
       <li><strong>Mi scrivi</strong><span>Dal modulo qui sotto o su WhatsApp. Ti rispondo io, di persona.</span></li>
       <li><strong>Mi racconti il tuo lavoro</strong><span>Dieci minuti, al telefono, in videochiamata o, se sei a Milano o in Lombardia, di persona.</span></li>
       <li><strong>Ti preparo la tua demo</strong><span>Con il tuo nome, i tuoi servizi e i tuoi orari. Gratis.</span></li>
-      <li><strong>La provi sul telefono</strong><span>Prenoti, scrivi, guardi cosa ti arriva. Se ti convince parliamo del prezzo, se no finisce lì.</span></li>
+      <li><strong>La provi sul telefono</strong><span>Prenoti, scrivi, guardi cosa ti arriva. Se ti convince lo accendiamo sul tuo lavoro vero, e il primo mese è gratis.</span></li>
     </ol>
     <p class="cta-riga"><a class="btn btn--grande" href="#demo">Preparami la demo gratis</a></p>
+  </div>
+</section>
+
+<section class="sezione" id="offerta">
+  <div class="wrap offerta">
+    <div>
+      <p class="occhiello">L’offerta</p>
+      <h2>Prima la vedi, poi la provi, poi paghi</h2>
+      <ol class="offerta__passi">
+        <li><strong>Demo gratis</strong><span>Con il nome della tua attività, pronta da provare sul telefono.</span></li>
+        <li><strong>Primo mese gratis</strong><span>Sul tuo lavoro vero, con i tuoi clienti. Se non ti convince lo spengo e non mi devi niente.</span></li>
+        <li><strong>Poi 149 € al mese</strong><span>Prezzo fisso, senza costo di partenza e senza vincolo: smetti quando vuoi con un messaggio.</span></li>
+      </ol>
+    </div>
+    <div class="offerta__box">
+      <p class="offerta__prezzo"><strong>149 €</strong> al mese<br><span>tutto incluso, dal secondo mese</span></p>
+      <ul>
+        <li>Il sito con il tuo nome, sul telefono e sul computer</li>
+        <li>Prenotazioni e risposte ai messaggi, giorno e notte</li>
+        <li>Promemoria, richiami a chi non torna, richiesta di recensione</li>
+        <li>Modifiche a orari e servizi: mi scrivi e le faccio io</li>
+        <li>Il sito e l’elenco dei tuoi clienti restano tuoi</li>
+      </ul>
+      <p class="offerta__bonus"><strong>Per i primi 10 clienti:</strong> prezzo bloccato per sempre e scheda Google sistemata, come ho fatto per il Walrus.</p>
+      <a class="btn btn--grande" href="#demo">Preparami la demo gratis</a>
+    </div>
   </div>
 </section>
 
@@ -319,7 +346,8 @@ function modulo(attivo) {
       <h2>Ti preparo la demo con il nome della tua attività</h2>
       <p>Rispondi a quattro domande: si apre WhatsApp con il messaggio già pronto. Lo mandi e ti rispondo io.</p>
       <ul class="garanzie">
-        <li><strong>Demo gratis</strong>Se non ti serve, finisce lì e non paghi niente.</li>
+        <li><strong>Demo e primo mese gratis</strong>Poi 149 € al mese. Se non ti serve, finisce lì e non paghi niente.</li>
+        <li><strong>Nessun vincolo</strong>Smetti quando vuoi, con un messaggio.</li>
         <li><strong>Tutto resta tuo</strong>Il sito e i contatti dei tuoi clienti sono tuoi.</li>
         <li><strong>Una persona vera</strong>Mi trovi su WhatsApp, e se serve passo da te.</li>
       </ul>

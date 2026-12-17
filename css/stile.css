@@ -37,6 +37,7 @@ p { margin: 0 0 1em; }
 .salta:focus { left: 10px; top: 10px; }
 :focus-visible { outline: 2px solid var(--corallo); outline-offset: 3px; }
 section[id] { scroll-margin-top: 72px; }
+#prova, #modulo-demo { scroll-margin-top: 84px; }
 
 /* Etichetta sopra i titoli: frase normale, niente maiuscole spaziate */
 .occhiello { font-size: 1rem; font-weight: 600; color: var(--corallo); margin-bottom: .7em; }
@@ -93,7 +94,7 @@ section[id] { scroll-margin-top: 72px; }
 .film__azioni { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .film__cap > * { transition: opacity .7s ease, transform .7s ease; }
 .js .film__cap:not(.dentro) > * { opacity: 0; transform: translateY(24px); }
-.js .film__cap--primo > * { opacity: 1; transform: none; }
+.js .film__cap.film__cap--primo > * { opacity: 1; transform: none; }
 
 /* Prova (demo nel telefono) e testata delle pagine mestiere */
 .eroe { padding: clamp(56px, 8vw, 110px) 0; background: radial-gradient(900px 520px at 78% 30%, rgba(255, 122, 77, .13), transparent 65%), var(--notte); border-bottom: 1px solid var(--riga); }
@@ -118,7 +119,7 @@ section[id] { scroll-margin-top: 72px; }
 /* Telefono con la demo: è uno schermo, resta chiaro */
 .telefono { width: min(370px, 100%); margin: 0 auto; background: #fff; border-radius: 36px; box-shadow: 0 40px 80px rgba(0,0,0,.5), 0 0 0 9px #222b3f, 0 0 0 10px rgba(255,255,255,.12); overflow: hidden; display: flex; flex-direction: column; height: 560px; color: #1d2433; }
 .telefono__barra { display: flex; align-items: center; gap: 10px; padding: 18px 20px 14px; background: #f3f1ec; color: #1d2433; font-weight: 700; border-bottom: 1px solid #e4e0d8; }
-.telefono__barra small { margin-left: auto; font-weight: 500; color: #6b7280; font-size: .78rem; }
+.telefono__barra small { margin-left: auto; font-weight: 500; color: #5b6270; font-size: .78rem; }
 .telefono__punto { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; }
 .telefono__nojs { padding: 12px 16px; margin: 0; font-size: .9rem; background: #fff; }
 .telefono__nojs a { color: #1d2433; }
@@ -134,7 +135,8 @@ section[id] { scroll-margin-top: 72px; }
 .chat__scelte button { font: inherit; font-size: .92rem; font-weight: 600; padding: 9px 14px; border-radius: 8px; border: 1px solid #1d2433; background: #fff; color: #1d2433; cursor: pointer; min-height: 44px; }
 .chat__scelte button:hover { background: #1d2433; color: #fff; }
 .chat__scelte button:disabled { cursor: default; opacity: .55; }
-.chat__scelte button.secondario { border-color: #d6d1c7; color: #6b7280; }
+.chat__scelte button.secondario { border-color: #d6d1c7; color: #5b6270; }
+.chat__scelte button.secondario:hover { color: #fff; }
 .chat__scelte a.btn { color: #1b0d06 !important; }
 
 /* Sezioni */
@@ -326,3 +328,24 @@ a.lavoro__foto:hover img { transform: scale(1.03); }
 .offerta__box li::before { content: "✓"; position: absolute; left: 0; color: var(--corallo); }
 .offerta__bonus { font-size: .95rem; color: var(--tenue); background: rgba(255, 122, 77, .08); border-radius: 8px; padding: 12px 14px; }
 .offerta__bonus strong { color: #fff; }
+
+/* Senza JavaScript il modulo non può comporre il messaggio: resta solo il link WhatsApp */
+html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display: none; }
+
+/* 17/12: bottone già nel primo schermo della home, riga "in breve", intro modulo, lavoro vero sulle pagine mestiere */
+.film__azioni--subito { margin-top: 20px; }
+@media (max-width: 760px) { .film__azioni--subito .btn--vetro { display: none; } }
+.in-breve { max-width: 760px; margin: 0 0 28px; color: var(--tenue); }
+.in-breve strong { color: #fff; }
+.modulo__intro { margin: 0; font-weight: 600; color: #fff; }
+.caso--breve { margin: 16px 0 0; }
+.caso--breve h2 { margin-top: 0; }
+.piede__contatti { gap: 10px; }
+.piede__contatti a { display: inline-flex; align-items: center; min-height: 44px; }
+.piede a { color: inherit; }
+.testo-lungo h2 { font-size: 1.15rem; margin: 28px 0 6px; }
+.testo-lungo p { color: var(--tenue); }
+.nota-data { font-size: .85rem; margin-top: 28px; }
+.visita__mestieri { display: grid; gap: 10px; margin: 20px 0 40px; }
+.visita__qr { display: block; width: 220px; height: 220px; border-radius: 12px; margin: 16px 0 24px; }
+.visita__azioni .btn { width: 100%; }

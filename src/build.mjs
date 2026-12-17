@@ -55,7 +55,7 @@ const FAQ = [
 const ZONA = { '@type': 'Country', name: 'Italia' };
 const ATTIVITA = {
   '@type': 'ProfessionalService', '@id': `${SITE}/#attivita`, name: 'Il Dipendente Digitale',
-  url: `${SITE}/`, image: `${SITE}/img/og.jpg`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
+  url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=2`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
   address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: ZONA, founder: { '@id': `${SITE}/#eros` },
 };

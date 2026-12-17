@@ -41,7 +41,7 @@ const COSA_FA = [
 ];
 
 const FAQ = [
-  ['Quanto costa?', '149 € al mese, tutto incluso. Niente costo di partenza e niente vincolo. La demo è gratis e anche il primo mese sul tuo lavoro vero è gratis: paghi solo dal secondo, se vuoi continuare.'],
+  ['Quanto costa?', 'Dipende da cosa ti serve, e te lo dico dopo che hai visto la tua demo: un prezzo fisso al mese, tutto incluso, senza sorprese. La demo è gratis e anche il primo mese sul tuo lavoro vero è gratis: paghi solo dal secondo, se vuoi continuare.'],
   ['C’è un contratto lungo?', 'No. Smetti quando vuoi, basta un messaggio. Il sito e l’elenco dei tuoi clienti restano tuoi.'],
   ['E se risponde male a un cliente?', 'Risponde solo con le informazioni che mi dai tu: orari, servizi, come lavori. Se un cliente chiede una cosa che non sa, non se la inventa: gli dice che lo richiami tu. E prima di partire le risposte le controlli tu, una per una.'],
   ['Dove finiscono i dati dei miei clienti?', 'Restano tuoi. Servono solo per i tuoi appuntamenti: non li vendo e non li passo a nessuno. Se un giorno smetti, ti do l’elenco dei tuoi clienti.'],
@@ -286,11 +286,11 @@ function sezioniComuni(s) {
       <ol class="offerta__passi">
         <li><strong>Demo gratis</strong><span>Con il nome della tua attività, pronta da provare sul telefono.</span></li>
         <li><strong>Primo mese gratis</strong><span>Sul tuo lavoro vero, con i tuoi clienti. Se non ti convince lo spengo e non mi devi niente.</span></li>
-        <li><strong>Poi 149 € al mese</strong><span>Prezzo fisso, senza costo di partenza e senza vincolo: smetti quando vuoi con un messaggio.</span></li>
+        <li><strong>Poi un canone fisso al mese</strong><span>Tutto incluso, senza vincolo: smetti quando vuoi con un messaggio. Il prezzo lo sai prima di partire.</span></li>
       </ol>
     </div>
     <div class="offerta__box">
-      <p class="offerta__prezzo"><strong>149 €</strong> al mese<br><span>tutto incluso, dal secondo mese</span></p>
+      <p class="offerta__prezzo"><strong>0 €</strong> per partire<br><span>demo e primo mese gratis, poi un canone fisso tutto incluso</span></p>
       <ul>
         <li>Il sito con il tuo nome, sul telefono e sul computer</li>
         <li>Prenotazioni e risposte ai messaggi, giorno e notte</li>
@@ -346,7 +346,7 @@ function modulo(attivo) {
       <h2>Ti preparo la demo con il nome della tua attività</h2>
       <p>Rispondi a quattro domande: si apre WhatsApp con il messaggio già pronto. Lo mandi e ti rispondo io.</p>
       <ul class="garanzie">
-        <li><strong>Demo e primo mese gratis</strong>Poi 149 € al mese. Se non ti serve, finisce lì e non paghi niente.</li>
+        <li><strong>Demo e primo mese gratis</strong>Se non ti serve, finisce lì e non paghi niente.</li>
         <li><strong>Nessun vincolo</strong>Smetti quando vuoi, con un messaggio.</li>
         <li><strong>Tutto resta tuo</strong>Il sito e i contatti dei tuoi clienti sono tuoi.</li>
         <li><strong>Una persona vera</strong>Mi trovi su WhatsApp, e se serve passo da te.</li>

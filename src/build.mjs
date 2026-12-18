@@ -1,18 +1,33 @@
 // Genera il sito statico: index.html + una pagina per mestiere + 404.
 // Uso: node src/build.mjs   (scrive nella cartella principale del progetto)
-// Per andare su Google: INDICIZZA=1 SITE_URL=https://ildominio.it node src/build.mjs
+// P.IVA, email, LinkedIn e dominio si cambiano solo in src/dati.mjs.
+// Per andare su Google: INDICIZZA=1 node src/build.mjs (con DOMINIO compilato in src/dati.mjs)
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import QRCode from 'qrcode';
 import { SETTORI, WHATSAPP, TELEFONO } from './settori.mjs';
+import { PIVA, EMAIL, LINKEDIN, DOMINIO } from './dati.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-const NOINDEX = process.env.INDICIZZA !== '1'; // finché il dominio è provvisorio, niente Google
-if (!NOINDEX && !process.env.SITE_URL) {
-  console.error('INDICIZZA=1 richiede SITE_URL (il dominio vero). Mi fermo.');
+// Controllo i dati di src/dati.mjs: meglio fermarsi che pubblicare un dato scritto male.
+const errori = [];
+if (PIVA && !/^\d{11}$/.test(PIVA)) errori.push('PIVA deve avere 11 cifre, senza spazi né "IT".');
+if (EMAIL && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(EMAIL)) errori.push('EMAIL non sembra un indirizzo email.');
+if (LINKEDIN && !/^https:\/\/([a-z]+\.)?linkedin\.com\//.test(LINKEDIN)) errori.push('LINKEDIN deve iniziare con https://www.linkedin.com/');
+if (DOMINIO && !/^https:\/\/[^/\s]+$/.test(DOMINIO)) errori.push('DOMINIO deve essere tipo https://ildominio.it (senza / finale).');
+if (errori.length) {
+  console.error('Correggi src/dati.mjs:\n- ' + errori.join('\n- '));
   process.exit(1);
 }
-const SITE = process.env.SITE_URL || 'https://dipendente-digitale-nine.vercel.app';
+
+const NOINDEX = process.env.INDICIZZA !== '1'; // finché il dominio è provvisorio, niente Google
+const SITE = process.env.SITE_URL || DOMINIO || 'https://dipendente-digitale-nine.vercel.app';
+if (!NOINDEX && SITE.endsWith('.vercel.app')) {
+  console.error('INDICIZZA=1 richiede il dominio vero: compila DOMINIO in src/dati.mjs. Mi fermo.');
+  process.exit(1);
+}
+if (!NOINDEX && (!PIVA || !EMAIL)) console.warn('Attenzione: il sito va su Google ma in fondo mancano ancora P.IVA o email (src/dati.mjs).');
 const V = '9'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 
@@ -63,11 +78,13 @@ const ATTIVITA = {
   url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=2`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
   address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: ZONA, founder: { '@id': `${SITE}/#eros` },
+  ...(EMAIL && { email: EMAIL }), ...(PIVA && { vatID: `IT${PIVA}` }),
 };
 const EROS = {
   '@type': 'Person', '@id': `${SITE}/#eros`, name: 'Eros Allonato', image: `${SITE}/img/eros.jpg`,
   jobTitle: 'Crea siti con prenotazioni online per piccole attività',
   knowsAbout: ['Siti web con prenotazioni online', 'Assistenti automatici per piccole attività', 'Google Business Profile', 'Gestione operativa', 'Assistenza clienti'], worksFor: { '@id': `${SITE}/#attivita` },
+  ...(LINKEDIN && { sameAs: [LINKEDIN] }),
 };
 const SITO = { '@type': 'WebSite', '@id': `${SITE}/#sito`, name: 'Il Dipendente Digitale', url: `${SITE}/`, inLanguage: 'it-IT' };
 const faqLd = (lista) => ({ '@type': 'FAQPage', mainEntity: lista.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) });
@@ -144,11 +161,11 @@ function piede({ settori = true } = {}) {
       <strong>Il Dipendente Digitale</strong><br>
       Siti che prendono gli appuntamenti per piccole attività e professionisti.<br>
       Eros Allonato · Milano · lavoro in tutta Italia<br>
-      <a href="/privacy/">Privacy</a> · Questo sito non usa cookie di profilazione né statistiche.
+      ${PIVA ? `P.IVA ${esc(PIVA)}<br>\n      ` : ''}<a href="/privacy/">Privacy</a> · Questo sito non usa cookie di profilazione né statistiche.
     </div>
     <div class="piede__contatti">
       <a href="${wa('Ciao Eros, ho una domanda sul Dipendente Digitale')}" rel="noopener">WhatsApp ${TELEFONO}</a>
-      <a href="tel:+${WHATSAPP}">Chiama ${TELEFONO}</a>
+      <a href="tel:+${WHATSAPP}">Chiama ${TELEFONO}</a>${EMAIL ? `\n      <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>` : ''}${LINKEDIN ? `\n      <a href="${esc(LINKEDIN)}" target="_blank" rel="noopener">LinkedIn</a>` : ''}
     </div>
     <nav class="piede__mestieri" aria-label="Per mestiere">
       ${SETTORI.map((s) => `<a href="/${s.slug}/">${esc(s.chip)}</a>`).join('')}
@@ -511,7 +528,7 @@ function paginaPrivacy() {
     <p class="occhiello">Privacy, in breve</p>
     <h1>Come uso i tuoi dati</h1>
     <h2>Chi li tratta</h2>
-    <p>Eros Allonato, Il Dipendente Digitale, Milano. Mi trovi su WhatsApp o al telefono al ${TELEFONO}.</p>
+    <p>Eros Allonato, Il Dipendente Digitale, Milano${PIVA ? `, P.IVA ${esc(PIVA)}` : ''}. Mi trovi su WhatsApp o al telefono al ${TELEFONO}${EMAIL ? `, oppure via email a <a href="mailto:${esc(EMAIL)}">${esc(EMAIL)}</a>` : ''}.</p>
     <h2>Quali dati</h2>
     <p>Quelli che mi mandi tu dal modulo, su WhatsApp o al telefono: nome dell’attività, mestiere, città, numero e, se vuoi, il link alla tua pagina. Il sito non li salva: il modulo apre WhatsApp con il messaggio già scritto, e sei tu a inviarlo. In più il server che ospita il sito registra in automatico alcuni dati tecnici delle visite (indirizzo IP, pagina, ora).</p>
     <h2>Perché</h2>
@@ -523,7 +540,7 @@ function paginaPrivacy() {
     <h2>Cookie</h2>
     <p>Questo sito non usa cookie di profilazione né statistiche, per questo non trovi il banner.</p>
     <h2>I tuoi diritti</h2>
-    <p>Puoi chiedermi di vedere, correggere o cancellare i tuoi dati, o di non usarli più, scrivendomi su WhatsApp. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
+    <p>Puoi chiedermi di vedere, correggere o cancellare i tuoi dati, o di non usarli più, scrivendomi su WhatsApp${EMAIL ? ' o via email' : ''}. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
     <p class="nota-data">Aggiornata il 17 dicembre 2026.</p>
   </div>
 </section>` + piede({ settori: false });
@@ -552,6 +569,9 @@ function scrivi(rel, html) {
   writeFileSync(p, html);
 }
 
+// QR della pagina /visita/: punta sempre all'indirizzo del sito (SITE), così cambia da solo col dominio.
+scrivi('img/qr-sito.svg', await QRCode.toString(`${SITE}/`, { type: 'svg', errorCorrectionLevel: 'M', margin: 4, color: { dark: '#0d1320', light: '#ffffff' } }));
+
 scrivi('index.html', home());
 for (const s of SETTORI) scrivi(`${s.slug}/index.html`, paginaSettore(s));
 scrivi('404.html', pagina404());
@@ -576,4 +596,4 @@ scrivi('vercel.json', JSON.stringify({
     { source: '/img/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800' }] },
   ],
 }, null, 2) + '\n');
-console.log(`Fatto: home + ${SETTORI.length} pagine + 404. noindex=${NOINDEX}`);
+console.log(`Fatto: home + ${SETTORI.length} pagine + 404. Indirizzo: ${SITE} · noindex=${NOINDEX}`);

@@ -13,8 +13,11 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale-nine.vercel.app';
-const V = '9'; // cambia per svuotare la cache di css/js
+const V = '10'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
+// Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
+// La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.
+const RICHIESTE = { url: 'https://cfopunsfxxjwoqxiodil.supabase.co', chiave: 'sb_publishable_CP1lzyOz3PyjfX4dPKM1tg_rei-oNbz' };
 
 // Eros lavora da Milano con attività di tutta Italia.
 
@@ -160,7 +163,7 @@ function piede({ settori = true } = {}) {
   <a class="barra__wa" href="${wa('Ciao Eros, vorrei sapere di più sul Dipendente Digitale')}" rel="noopener">WhatsApp</a>
   <a class="barra__demo" href="${settori ? '' : '/'}#modulo-demo">Preparami la demo</a>
 </div>
-${settori ? `<script>window.SETTORI=${JSON.stringify(SETTORI.map(({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso }) => ({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso })))};window.WA='${WHATSAPP}';</script>` : ''}
+${settori ? `<script>window.SETTORI=${JSON.stringify(SETTORI.map(({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso }) => ({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso })))};window.WA='${WHATSAPP}';window.RICHIESTE=${JSON.stringify(RICHIESTE)};</script>` : ''}
 <script src="/js/sito.js?v=${V}" defer></script>
 </body>
 </html>`;
@@ -347,7 +350,7 @@ function modulo(attivo) {
     <div>
       <p class="occhiello">Demo gratis</p>
       <h2>Ti preparo la demo con il nome della tua attività</h2>
-      <p>Rispondi a quattro domande: si apre WhatsApp con il messaggio già pronto. Lo mandi e ti rispondo io.</p>
+      <p>Rispondi a quattro domande: la richiesta mi arriva subito e si apre WhatsApp con il messaggio già pronto. Ti rispondo io, in giornata.</p>
       <ul class="garanzie">
         <li><strong>Demo gratis</strong>Se non ti serve, finisce lì e non paghi niente.</li>
         <li><strong>Tutto resta tuo</strong>Il sito e i contatti dei tuoi clienti sono tuoi.</li>
@@ -376,10 +379,13 @@ function modulo(attivo) {
       <label class="modulo__facoltativo">Hai già una pagina Google, Instagram o un sito? <span>(facoltativo)</span>
         <input name="link" type="url" inputmode="url" maxlength="300" placeholder="Incolla il link">
       </label>
+      <label class="modulo__trappola" aria-hidden="true">Non compilare questo campo
+        <input name="sito_web" tabindex="-1" autocomplete="off">
+      </label>
       <p class="modulo__errore" role="alert" hidden></p>
       <button class="btn btn--grande" type="submit">Preparami la demo gratis</button>
       <noscript><p class="modulo__nojs">Il modulo ha bisogno di JavaScript. <a href="${wa('Ciao Eros, vorrei la demo gratis del Dipendente Digitale')}">Scrivimi direttamente su WhatsApp</a>.</p></noscript>
-      <p class="modulo__privacy">Si apre WhatsApp con la richiesta già scritta: la invii tu. Uso il tuo numero solo per risponderti. <a href="/privacy/">Privacy</a></p>
+      <p class="modulo__privacy">La richiesta mi arriva anche se poi non invii il WhatsApp. Uso i tuoi dati solo per risponderti. <a href="/privacy/">Privacy</a></p>
     </form>
   </div>
 </section>`;
@@ -513,18 +519,18 @@ function paginaPrivacy() {
     <h2>Chi li tratta</h2>
     <p>Eros Allonato, Il Dipendente Digitale, Milano. Mi trovi su WhatsApp o al telefono al ${TELEFONO}.</p>
     <h2>Quali dati</h2>
-    <p>Quelli che mi mandi tu dal modulo, su WhatsApp o al telefono: nome dell’attività, mestiere, città, numero e, se vuoi, il link alla tua pagina. Il sito non li salva: il modulo apre WhatsApp con il messaggio già scritto, e sei tu a inviarlo. In più il server che ospita il sito registra in automatico alcuni dati tecnici delle visite (indirizzo IP, pagina, ora).</p>
+    <p>Quelli che mi mandi tu dal modulo, su WhatsApp o al telefono: nome dell’attività, mestiere, città, numero e, se vuoi, il link alla tua pagina. Quando premi il bottone del modulo, la richiesta viene salvata in un archivio riservato che vedo solo io, anche se poi non invii il messaggio su WhatsApp. In più il server che ospita il sito registra in automatico alcuni dati tecnici delle visite (indirizzo IP, pagina, ora).</p>
     <h2>Perché</h2>
     <p>Per risponderti e prepararti la demo che mi chiedi: è la tua richiesta a permettermelo (art. 6.1.b GDPR). I dati tecnici servono a far funzionare e proteggere il sito (legittimo interesse, art. 6.1.f GDPR).</p>
     <h2>Chi li vede</h2>
-    <p>Solo io. Il sito è ospitato da Vercel Inc. e i messaggi passano da WhatsApp (Meta Platforms Ireland). Questi fornitori possono trasferire dati fuori dall’Unione europea con le garanzie previste dal GDPR. Non vendo e non cedo i tuoi dati a nessuno.</p>
+    <p>Solo io. Le richieste del modulo sono conservate da Supabase su server a Francoforte, in Germania (Unione europea). Il sito è ospitato da Vercel Inc. e i messaggi passano da WhatsApp (Meta Platforms Ireland): questi due fornitori possono trasferire dati fuori dall’Unione europea con le garanzie previste dal GDPR. Non vendo e non cedo i tuoi dati a nessuno.</p>
     <h2>Per quanto</h2>
-    <p>Se non diventi cliente, cancello la conversazione entro 12 mesi dall’ultimo messaggio. Se diventi cliente, i dati restano per la durata del lavoro e per gli obblighi fiscali.</p>
+    <p>Le richieste del modulo si cancellano da sole dopo 12 mesi. Se non diventi cliente, cancello anche la conversazione entro 12 mesi dall’ultimo messaggio. Se diventi cliente, i dati restano per la durata del lavoro e per gli obblighi fiscali.</p>
     <h2>Cookie</h2>
     <p>Questo sito non usa cookie di profilazione né statistiche, per questo non trovi il banner.</p>
     <h2>I tuoi diritti</h2>
     <p>Puoi chiedermi di vedere, correggere o cancellare i tuoi dati, o di non usarli più, scrivendomi su WhatsApp. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
-    <p class="nota-data">Aggiornata il 17 dicembre 2026.</p>
+    <p class="nota-data">Aggiornata il 18 dicembre 2026.</p>
   </div>
 </section>` + piede({ settori: false });
 }

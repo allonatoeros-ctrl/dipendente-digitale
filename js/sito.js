@@ -225,6 +225,21 @@
   })();
 
   // Modulo: apre WhatsApp con la richiesta già scritta
+  // Salva la richiesta (database in UE) prima di aprire WhatsApp: così non si perde
+  // anche se il cliente poi non preme Invia. Se il salvataggio non va, WhatsApp si apre lo stesso.
+  function salva(dati, poi) {
+    var R = window.RICHIESTE, fatto = false;
+    var avanti = function () { if (!fatto) { fatto = true; poi(); } };
+    if (!R || !window.fetch || (form.elements.sito_web && form.elements.sito_web.value)) return avanti();
+    setTimeout(avanti, 1500);
+    try {
+      fetch(R.url + '/rest/v1/rpc/salva_richiesta', {
+        method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', apikey: R.chiave },
+        body: JSON.stringify(dati)
+      }).then(avanti, avanti);
+    } catch (e) { avanti(); }
+  }
   var form = document.getElementById('modulo-demo');
   if (form) {
     var sel = form.querySelector('select[name="lavoro"]');
@@ -256,7 +271,15 @@
         'Città: ' + form.elements.citta.value.trim() + '\n' +
         'WhatsApp: ' + form.elements.telefono.value.trim() +
         (form.elements.link.value.trim() ? '\nLink: ' + form.elements.link.value.trim() : '');
-      window.location.href = 'https://wa.me/' + window.WA + '?text=' + encodeURIComponent(t);
+      var vai = function () { window.location.href = 'https://wa.me/' + window.WA + '?text=' + encodeURIComponent(t); };
+      salva({
+        p_attivita: form.elements.attivita.value.trim(),
+        p_lavoro: lavoro,
+        p_citta: form.elements.citta.value.trim(),
+        p_telefono: form.elements.telefono.value.trim(),
+        p_link: form.elements.link.value.trim() || null,
+        p_pagina: window.location.pathname
+      }, vai);
     });
   }
 })();

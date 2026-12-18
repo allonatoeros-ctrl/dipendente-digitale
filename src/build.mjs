@@ -1,6 +1,7 @@
 // Genera il sito statico: index.html + una pagina per mestiere + 404.
 // Uso: node src/build.mjs   (scrive nella cartella principale del progetto)
 // Per andare su Google: INDICIZZA=1 SITE_URL=https://ildominio.it node src/build.mjs
+// Dopo ogni build: node src/controlla.mjs (titoli, descrizioni, anteprime, regole del sito)
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,19 +58,25 @@ const FAQ = [
 ];
 
 // ---- Dati strutturati per Google ----
-const ZONA = { '@type': 'Country', name: 'Italia' };
+// Zona come sul sito: "Milano e tutta Italia". Solo la città, nessun indirizzo.
+const ZONA = [
+  { '@type': 'City', name: 'Milano' },
+  { '@type': 'Country', name: 'Italia' },
+];
+const DESCRIZIONE = 'Siti con prenotazioni online e assistenti automatici per piccole attività e professionisti: rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Milano e tutta Italia.';
 const ATTIVITA = {
   '@type': 'ProfessionalService', '@id': `${SITE}/#attivita`, name: 'Il Dipendente Digitale',
-  url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=2`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
+  description: DESCRIZIONE, url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=2`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
   address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
-  areaServed: ZONA, founder: { '@id': `${SITE}/#eros` },
+  areaServed: ZONA, knowsLanguage: 'it', founder: { '@id': `${SITE}/#eros` },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: TELEFONO, url: `https://wa.me/${WHATSAPP}`, availableLanguage: 'Italian', areaServed: 'IT' },
 };
 const EROS = {
   '@type': 'Person', '@id': `${SITE}/#eros`, name: 'Eros Allonato', image: `${SITE}/img/eros.jpg`,
   jobTitle: 'Crea siti con prenotazioni online per piccole attività',
   knowsAbout: ['Siti web con prenotazioni online', 'Assistenti automatici per piccole attività', 'Google Business Profile', 'Gestione operativa', 'Assistenza clienti'], worksFor: { '@id': `${SITE}/#attivita` },
 };
-const SITO = { '@type': 'WebSite', '@id': `${SITE}/#sito`, name: 'Il Dipendente Digitale', url: `${SITE}/`, inLanguage: 'it-IT' };
+const SITO = { '@type': 'WebSite', '@id': `${SITE}/#sito`, name: 'Il Dipendente Digitale', alternateName: 'Dipendente Digitale', url: `${SITE}/`, inLanguage: 'it-IT', publisher: { '@id': `${SITE}/#attivita` } };
 const faqLd = (lista) => ({ '@type': 'FAQPage', mainEntity: lista.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) });
 const servizioLd = (s) => ({
   '@type': 'Service', name: s.seoTitolo, serviceType: 'Sito con prenotazioni online', url: `${SITE}/${s.slug}/`,
@@ -104,8 +111,12 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:image" content="${SITE}/img/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:alt" content="Eros, Il Dipendente Digitale: siti che prendono gli appuntamenti al posto tuo">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(ogTitolo || titolo)}">
+<meta name="twitter:description" content="${esc(descrizione)}">
+<meta name="twitter:image" content="${SITE}/img/og.jpg?v=2">
 <meta name="theme-color" content="#0d1320">
 <link rel="icon" href="/img/icona.svg" type="image/svg+xml">
 <link rel="icon" href="/img/icona-192.png" type="image/png" sizes="192x192">
@@ -459,9 +470,9 @@ function film() {
 function home() {
   const s = SETTORI[0];
   return head({
-    titolo: 'Sito con prenotazioni online per attività e professionisti',
+    titolo: 'Il Dipendente Digitale · Siti con prenotazioni online',
     ogTitolo: 'Il Dipendente Digitale · Il sito che prende gli appuntamenti mentre lavori',
-    descrizione: 'Siti che rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Per attività e professionisti in tutta Italia. Demo gratis.',
+    descrizione: 'Siti che rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Per attività e professionisti, Milano e tutta Italia. Demo gratis.',
     path: '/',
     grafo: [SITO, ATTIVITA, EROS, faqLd(FAQ)],
   }) + film() + hero({
@@ -566,9 +577,16 @@ const intestazioni = [
   { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
   ...(NOINDEX ? [{ key: 'X-Robots-Tag', value: 'noindex' }] : []),
 ];
+// Con il dominio vero, l'indirizzo provvisorio di Vercel rimanda al dominio:
+// così Google non trova due copie dello stesso sito.
+const PROVVISORIO = 'dipendente-digitale-nine.vercel.app';
+const rimandi = !NOINDEX && !SITE.includes(PROVVISORIO)
+  ? [{ source: '/:path*', has: [{ type: 'host', value: PROVVISORIO }], destination: `${SITE}/:path*`, permanent: true }]
+  : [];
 scrivi('vercel.json', JSON.stringify({
   cleanUrls: true,
   trailingSlash: true,
+  ...(rimandi.length ? { redirects: rimandi } : {}),
   headers: [
     { source: '/(.*)', headers: intestazioni },
     { source: '/(css|js)/(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },

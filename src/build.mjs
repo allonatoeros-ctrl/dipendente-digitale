@@ -31,7 +31,7 @@ if (!NOINDEX && SITE.endsWith('.vercel.app')) {
   process.exit(1);
 }
 if (!NOINDEX && (!PIVA || !EMAIL)) console.warn('Attenzione: il sito va su Google ma in fondo mancano ancora P.IVA o email (src/dati.mjs).');
-const V = '16'; // cambia per svuotare la cache di css/js
+const V = '17'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 // Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
 // La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.

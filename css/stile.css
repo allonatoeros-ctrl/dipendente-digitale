@@ -47,7 +47,6 @@ section[id] { scroll-margin-top: 72px; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; min-height: 50px; border-radius: 8px; border: 0; background: var(--corallo); color: #1b0d06; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; transition: background .15s, transform .15s; }
 a, button, summary, input, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 @media (hover: hover) { .btn:hover { background: #ff946e; color: #1b0d06; } }
-.btn:active, .barra a:active, .chat__scelte button:active, .chip:active, .menu-tel summary:active, .apri:active { transform: scale(.97); }
 .btn:active, .barra__demo:active { background: #e8683d; }
 .btn--wa:active, .btn--secondario:active, .btn--vetro:active, .barra__wa:active, .apri:active { background: rgba(255, 255, 255, .14); }
 .btn--grande { padding: 16px 26px; font-size: 1.05rem; }
@@ -416,7 +415,8 @@ html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display
   .film { overflow: hidden; }
   .film__palco { position: absolute; inset: 0; height: auto; }
   .film__capitoli { margin-top: 0; }
-  .film__cap { min-height: calc(100vh - 65px); min-height: calc(100svh - 65px); }
+  /* --alto si misura all'apertura (vedi head in build.mjs) e resta fissa: svh dentro Instagram cambia mentre si scorre */
+  .film__cap { min-height: calc(100vh - 65px); min-height: calc(var(--alto, 100svh) - 65px); }
   .film__cap:not(.film__cap--primo) { display: none; }
   .film__cap > * { transition: none; }
   .film__scorri { display: none; }
@@ -434,6 +434,7 @@ html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display
 }
 @media (max-width: 760px) {
   .barra { visibility: hidden; transition: transform .25s ease-out, visibility 0s .25s; }
+  .in-app .barra:not(.su) { transition: none; }
   .barra.su { visibility: visible; transition: transform .25s ease-out; }
   .btn { min-height: 52px; }
   .cta-riga .btn, .chi__contatti .btn { width: 100%; }
@@ -513,3 +514,6 @@ html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display
   .offro__voce p { font-size: 1rem; }
   .offro__altro { margin-top: 24px; }
 }
+
+/* Dentro Instagram: niente rimbalzo in cima, che scopre una striscia bianca sopra la testata */
+.in-app { overscroll-behavior-y: none; }

@@ -31,7 +31,7 @@ if (!NOINDEX && SITE.endsWith('.vercel.app')) {
   process.exit(1);
 }
 if (!NOINDEX && (!PIVA || !EMAIL)) console.warn('Attenzione: il sito va su Google ma in fondo mancano ancora P.IVA o email (src/dati.mjs).');
-const V = '17'; // cambia per svuotare la cache di css/js
+const V = '18'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 // Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
 // La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.
@@ -165,7 +165,10 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/stile.css?v=${V}">
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(d,w){d.classList.add('js');
+/* Dentro Instagram, Facebook e simili la pagina cambia altezza mentre si scorre: misuro l'apertura una volta sola */
+if(/Instagram|Barcelona|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|LinkedInApp/.test(navigator.userAgent))d.classList.add('in-app');
+var l=0;function m(){if(w.innerWidth!==l&&w.innerHeight>300){l=w.innerWidth;d.style.setProperty('--alto',w.innerHeight+'px')}}m();w.addEventListener('resize',m)})(document.documentElement,window)</script>
 ${grafo.length ? ld(grafo) : ''}
 </head>
 <body>

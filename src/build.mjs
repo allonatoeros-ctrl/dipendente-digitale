@@ -766,7 +766,7 @@ const intestazioni = [
 // così Google non trova due copie dello stesso sito.
 const PROVVISORIO = 'dipendente-digitale-nine.vercel.app';
 const rimandi = !NOINDEX && !SITE.includes(PROVVISORIO)
-  ? [{ source: '/:path*', has: [{ type: 'host', value: PROVVISORIO }], destination: `${SITE}/:path*`, permanent: true }]
+  ? [{ source: '/(.*)', has: [{ type: 'host', value: PROVVISORIO }], destination: `${SITE}/$1`, permanent: true }]
   : [];
 scrivi('vercel.json', JSON.stringify({
   cleanUrls: true,

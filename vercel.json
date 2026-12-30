@@ -3,14 +3,14 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "dipendente-digitale-nine.vercel.app"
         }
       ],
-      "destination": "https://ildipendentedigitale.com/:path*",
+      "destination": "https://ildipendentedigitale.com/$1",
       "permanent": true
     }
   ],

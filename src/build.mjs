@@ -31,7 +31,7 @@ if (!NOINDEX && SITE.endsWith('.vercel.app')) {
   process.exit(1);
 }
 if (!NOINDEX && (!PIVA || !EMAIL)) console.warn('Attenzione: il sito va su Google ma in fondo mancano ancora P.IVA o email (src/dati.mjs).');
-const V = '15'; // cambia per svuotare la cache di css/js
+const V = '16'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 // Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
 // La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.
@@ -42,28 +42,38 @@ const RICHIESTE = { url: 'https://cfopunsfxxjwoqxiodil.supabase.co', chiave: 'sb
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (testo) => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(testo)}`;
 
-const ICONE = {
-  risponde: '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>',
-  prenota: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
-  ricorda: '<path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
-  richiama: '<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
-  recensioni: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
-  cruscotto: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 15v-3M12 15V9M17 15v-5"/>',
-};
-const icona = (k) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONE[k]}</svg>`;
-
-const COSA_FA = [
-  ['risponde', 'Risponde', 'Ai messaggi e alle domande di sempre, giorno e notte: orari, servizi, dove sei, cosa portare.'],
-  ['prenota', 'Prenota', 'Il cliente sceglie il giorno e l’ora liberi. A te arriva l’appuntamento già fatto.'],
-  ['ricorda', 'Ricorda', 'Un messaggio il giorno prima. Meno appuntamenti saltati, meno buchi in agenda.'],
-  ['richiama', 'Richiama', 'Scrive a chi non torna da un po’, al momento giusto, con le tue parole.'],
-  ['recensioni', 'Chiede la recensione', 'Dopo il lavoro, con il link già pronto. Così su Google si vede come lavori.'],
-  ['cruscotto', 'Ti tiene aggiornato', 'Una pagina solo tua: richieste di oggi, appuntamenti, chi richiamare.'],
+// Le quattro cose che offre, dalla più richiesta alla più su misura.
+// Regola: "prova" solo se il lavoro esiste davvero. I messaggi automatici si attivano con il cliente: mai dirli già in uso.
+const SERVIZI = [
+  { titolo: 'Ti fa trovare', testo: 'Un sito con il tuo nome, fatto per trasformare chi guarda in un cliente. E la scheda Google curata: foto, orari, post, descrizione.', prova: 'Al Walrus Pub: +62% di visualizzazioni su Google in un mese', link: '/walrus/', invito: 'Guarda il lavoro' },
+  { titolo: 'Risponde e prende le richieste', testo: 'Appuntamenti, tavoli, preventivi. Il cliente scrive o prenota quando vuole, anche di sera, e tu trovi tutto già segnato.', prova: 'Qui sotto c’è una demo che puoi usare subito', link: '#prova', invito: 'Provala' },
+  { titolo: 'Fa tornare i clienti', testo: 'Il promemoria il giorno prima, un messaggio a chi non si vede da un po’, la richiesta di recensione dopo il lavoro.', prova: 'Lo prepariamo insieme, con le tue parole, quando il sito è partito' },
+  { titolo: 'Ti organizza il lavoro', testo: 'Quando il sito non basta, un’applicazione su misura: ordini, pagamenti, lavori in corso, schede dei clienti. Quello che oggi tieni su carta o a memoria.', prova: 'Al Walrus Pub: Walbox, in uso ogni giorno in cucina', link: '/applicazioni/', invito: 'Guarda come funziona' },
+];
+function cosaPuoFare() {
+  return `
+<section class="sezione" id="cosa-fa">
+  <div class="wrap">
+    <h2>Quattro cose che può fare per te</h2>
+    <p class="in-breve">Puoi partire da una sola e aggiungere le altre quando ti servono.</p>
+    <div class="offro">
+      ${SERVIZI.map((x) => `<article class="offro__voce"><h3>${esc(x.titolo)}</h3><p>${esc(x.testo)}</p><p class="offro__prova">${esc(x.prova)}${x.link ? `<a class="link" href="${x.link}">${esc(x.invito)} →</a>` : ''}</p></article>`).join('')}
+    </div>
+    <p class="offro__altro"><strong>Hai un’azienda, o un lavoro ripetitivo da automatizzare?</strong> È la parte che sto costruendo adesso. <a href="${wa('Ciao Eros, vorrei capire se si può automatizzare una parte del mio lavoro')}" rel="noopener">Raccontamelo</a>: ti dico con sincerità se posso farlo.</p>
+  </div>
+</section>`;
+}
+// Il lavoro del Walrus riportato sulle altre attività
+const TRASFERIBILE = [
+  ['Il sito', 'Cocktail bar, cucina e il tavolo che si prenota su WhatsApp', 'I tuoi servizi, i tuoi lavori e la richiesta che parte in un tocco'],
+  ['La scheda Google', 'Foto, orari, post e descrizione sempre curati', 'Lo stesso: vale per l’officina, lo studio, il salone, il negozio'],
+  ['L’applicazione', 'Ordini dal telefono e comande su uno schermo in cucina', 'Le riparazioni in corso, le schede dei clienti, le lezioni: dipende da come lavori'],
 ];
 
 const FAQ = [
+  ['Fa solo appuntamenti?', 'No. Gli appuntamenti sono una parte. Faccio siti, curo la scheda Google e costruisco applicazioni su misura, per esempio per gestire ordini e pagamenti. Si parte da quello che ti serve di più e il resto si aggiunge dopo.'],
   ['Quanto costa?', 'Si paga ogni mese. La cifra dipende da cosa ti serve: scrivimi e te la dico dopo la demo, senza sorprese. La demo intanto è gratis.'],
-  ['Quanto ci vuole?', 'La demo con il tuo nome te la preparo prima, gratis. Se mi dici di sì, il sito è pronto in 7 giorni. I promemoria e i messaggi automatici li prepariamo insieme subito dopo, sul tuo modo di lavorare.'],
+  ['Quanto ci vuole?', 'La demo con il tuo nome te la preparo prima, gratis. Se mi dici di sì, il sito è pronto in 7 giorni. Per un’applicazione su misura i tempi dipendono da cosa deve fare: te li dico prima di cominciare. I promemoria e i messaggi automatici li prepariamo insieme subito dopo, sul tuo modo di lavorare.'],
   ['Risponde anche alle telefonate?', 'No. Il dipendente digitale lavora per scritto: sul sito e sui messaggi, per esempio WhatsApp. Chi preferisce chiamare continua a chiamare te, e chi trova occupato può prenotare da solo.'],
   ['E se risponde male a un cliente?', 'Risponde solo con le informazioni che mi dai tu: orari, servizi, come lavori. Si presenta sempre come assistente automatico, così il cliente sa che non sta parlando con te. Se gli chiedono una cosa che non sa, non se la inventa: dice che richiami tu. E prima di partire le risposte le controlli tu, una per una.'],
   ['Dove finiscono i dati dei miei clienti?', 'Restano tuoi e stanno su server in Europa. Servono solo per i tuoi appuntamenti: non li vendo e non li uso per altro.'],
@@ -73,7 +83,7 @@ const FAQ = [
   ['Sono lontano da Milano. Funziona lo stesso?', 'Sì. Lavoro con attività di tutta Italia: ci sentiamo in videochiamata e su WhatsApp, e il sito funziona uguale ovunque. Se sei a Milano o in Lombardia passo anche di persona.'],
   ['Non sono uno da computer.', 'Non serve. Il lavoro me lo racconti a voce, il sito lo preparo io. Se cambi orari o servizi mi mandi un messaggio.'],
   ['Ho già Facebook o Instagram.', 'Bene, restano. Lì però i messaggi li leggi e rispondi tu. Il dipendente digitale risponde da solo e segna l’appuntamento. E il link lo metti nella bio.'],
-  ['Me lo fa mio cugino.', 'Se te lo fa bene, meglio così. Di solito però un sito fa vedere chi sei e basta. Questo prende gli appuntamenti e scrive ai clienti al posto tuo.'],
+  ['Me lo fa mio cugino.', 'Se te lo fa bene, meglio così. Di solito però un sito fa vedere chi sei e basta. Questo ti fa trovare, risponde e prende le richieste al posto tuo.'],
   ['I miei clienti sono anziani.', 'Possono continuare a telefonarti. Il dipendente digitale si prende chi preferisce scrivere, e a te resta più tempo per gli altri.'],
   ['E se poi non mi piace?', 'Non paghi. La demo è gratis e senza impegno.'],
 ];
@@ -87,10 +97,10 @@ const ZONA = [
   { '@type': 'City', name: 'Milano' },
   { '@type': 'Country', name: 'Italia' },
 ];
-const DESCRIZIONE = 'Siti con prenotazioni online e assistenti automatici per piccole attività e professionisti: rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Milano e tutta Italia.';
+const DESCRIZIONE = 'Siti che portano clienti, prenotazioni online, cura della scheda Google e applicazioni su misura per piccole attività e professionisti. Milano e tutta Italia.';
 const ATTIVITA = {
   '@type': 'ProfessionalService', '@id': `${SITE}/#attivita`, name: 'Il Dipendente Digitale',
-  description: DESCRIZIONE, url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=3`, logo: `${SITE}/img/icona-512.png?v=2`, telephone: TELEFONO,
+  description: DESCRIZIONE, url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=4`, logo: `${SITE}/img/icona-512.png?v=2`, telephone: TELEFONO,
   address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: ZONA, knowsLanguage: 'it', founder: { '@id': `${SITE}/#eros` },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: TELEFONO, url: `https://wa.me/${WHATSAPP}`, availableLanguage: 'Italian', areaServed: 'IT' },
@@ -98,8 +108,8 @@ const ATTIVITA = {
 };
 const EROS = {
   '@type': 'Person', '@id': `${SITE}/#eros`, name: 'Eros Allonato', image: `${SITE}/img/eros.jpg`,
-  jobTitle: 'Crea siti con prenotazioni online per piccole attività',
-  knowsAbout: ['Siti web con prenotazioni online', 'Assistenti automatici per piccole attività', 'Google Business Profile', 'Gestione operativa', 'Assistenza clienti'], worksFor: { '@id': `${SITE}/#attivita` },
+  jobTitle: 'Crea siti e applicazioni per piccole attività',
+  knowsAbout: ['Siti web con prenotazioni online', 'Applicazioni su misura', 'Assistenti automatici per piccole attività', 'Google Business Profile', 'Gestione operativa', 'Assistenza clienti'], worksFor: { '@id': `${SITE}/#attivita` },
   ...(LINKEDIN && { sameAs: [LINKEDIN] }),
 };
 const SITO = { '@type': 'WebSite', '@id': `${SITE}/#sito`, name: 'Il Dipendente Digitale', alternateName: 'Dipendente Digitale', url: `${SITE}/`, inLanguage: 'it-IT', publisher: { '@id': `${SITE}/#attivita` } };
@@ -137,15 +147,15 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="${SITE}/img/og.jpg?v=3">
+<meta property="og:image" content="${SITE}/img/og.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:alt" content="Eros, Il Dipendente Digitale: siti che prendono gli appuntamenti al posto tuo">
+<meta property="og:image:alt" content="Eros, Il Dipendente Digitale: ti fa trovare, risponde ai clienti, ti organizza il lavoro">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(ogTitolo || titolo)}">
 <meta name="twitter:description" content="${esc(descrizione)}">
-<meta name="twitter:image" content="${SITE}/img/og.jpg?v=3">
+<meta name="twitter:image" content="${SITE}/img/og.jpg?v=4">
 <meta name="theme-color" content="#0d1320">
 <meta name="color-scheme" content="dark">
 <style>html{background:#0d1320}</style>
@@ -185,7 +195,7 @@ function piede({ settori = true } = {}) {
   <div class="wrap piede__in">
     <div>
       <strong>Il Dipendente Digitale</strong><br>
-      Siti che prendono gli appuntamenti per piccole attività e professionisti.<br>
+      Siti, prenotazioni e applicazioni per piccole attività e professionisti.<br>
       Eros Allonato · Milano · lavoro in tutta Italia<br>
       ${PIVA ? `P.IVA ${esc(PIVA)}<br>\n      ` : ''}<a href="/privacy/">Privacy</a> · Questo sito non usa cookie di profilazione.
     </div>
@@ -251,7 +261,7 @@ const fotoLavoro = (img, alt, altro = ' loading="lazy"') => `<img src="/img/lavo
 
 function lavoriFatti() {
   return `
-<section class="sezione" id="lavori">
+<section class="sezione sezione--chiara" id="lavori">
   <div class="wrap">
     <p class="occhiello">Lavori veri, non esempi</p>
     <h2>Siti che ho già fatto</h2>
@@ -290,6 +300,10 @@ function lavoriFatti() {
       </div>
       <a class="caso__foto" href="/applicazioni/">${fotoLavoro('walbox-cucina', 'Walbox: lo schermo della cucina con gli ordini')}</a>
     </article>
+    <h3 class="lavori__sotto">Lo stesso lavoro, sulla tua attività</h3>
+    <div class="uguale">
+      ${TRASFERIBILE.map(([cosa, la, te]) => `<article class="uguale__riga"><h4>${esc(cosa)}</h4><p><strong>Al Walrus</strong>${esc(la)}</p><p class="uguale__te"><strong>Da te può essere</strong>${esc(te)}</p></article>`).join('')}
+    </div>
     <h3 class="lavori__sotto">Demo già pronte, mestiere per mestiere</h3>
     <p class="lavori__intro">Sono siti veri che ho costruito, con nomi e foto di esempio. La tua sarà così, con il tuo nome.</p>
     <div class="lavori lavori--fila" tabindex="0" role="region" aria-label="Demo per mestiere">
@@ -355,6 +369,7 @@ const cosaFaBreve = (s) => `
     <div class="griglia3 griglia3--servizi">
       ${MESTIERI[s.slug].fa.map(([t, d]) => `<article class="servizio"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}
     </div>
+    <p class="offro__altro"><strong>Ti serve altro?</strong> Curo anche la scheda Google e costruisco <a href="/applicazioni/">applicazioni su misura</a> per organizzare il lavoro.</p>
   </div>
 </section>`;
 const passiBrevi = (s) => `
@@ -396,29 +411,14 @@ function sezioniComuni(s) {
 <section class="sezione sezione--chiara" id="problemi">
   <div class="wrap">
     <p class="occhiello">Ti suona familiare?</p>
-    <h2>${s.slug && s.inPagina ? `Quello che oggi fa perdere ${esc(s.gente)} a ${esc(s.chi)}` : 'Quello che oggi ti fa perdere clienti'}</h2>
+    <h2>Quello che oggi ti fa perdere clienti</h2>
     <div class="griglia3" data-problemi>
       ${s.problemi.map(([t, d]) => `<article class="carta"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}
     </div>
   </div>
 </section>
 
-<section class="sezione" id="cosa-fa">
-  <div class="wrap">
-    <h2>${s.inPagina ? `Cosa fa il dipendente digitale per ${esc(s.chi)}` : 'Le cose che oggi fai tu la sera, o che restano indietro'}</h2>
-    ${s.inPagina ? `<p class="in-breve"><strong>In breve:</strong> un sito con prenotazioni online per ${esc(s.chi)}, che fa da segretaria digitale. Risponde ai messaggi, prende gli appuntamenti, manda i promemoria e scrive a chi non torna. Lo preparo io, da Milano, per attività in tutta Italia.</p>` : ''}
-    <div class="griglia3 griglia3--servizi">
-      ${COSA_FA.map(([, t, d]) => `<article class="servizio"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}
-    </div>
-    <div class="richiamo">
-      <p class="richiamo__quando">Esempio di richiamo · <span data-richiamo-quando>${esc(s.richiamo[0])}</span></p>
-      <p class="richiamo__msg" data-richiamo-msg>${esc(s.richiamo[1])}</p>
-      <p class="richiamo__nota">Parte da solo. Tu non devi ricordarti niente.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sezione sezione--chiara" id="come-funziona">
+<section class="sezione" id="come-funziona">
   <div class="wrap">
     <h2>Cosa succede dopo che mi scrivi</h2>
     <ol class="passi">
@@ -426,13 +426,13 @@ function sezioniComuni(s) {
       <li><strong>Mi racconti il tuo lavoro</strong><span>Dieci minuti, al telefono, in videochiamata o, se sei a Milano o in Lombardia, di persona.</span></li>
       <li><strong>Ti preparo la tua demo</strong><span>Con il tuo nome, i tuoi servizi e i tuoi orari. Gratis.</span></li>
       <li><strong>La provi sul telefono</strong><span>Prenoti, scrivi, guardi cosa ti arriva. Se ti convince parliamo del prezzo, se no finisce lì.</span></li>
-      <li><strong>In 7 giorni è online</strong><span>Dopo il tuo sì preparo il sito vero. Prima di partire le risposte le controlli tu. Subito dopo attiviamo promemoria e messaggi automatici.</span></li>
+      <li><strong>In 7 giorni il sito è online</strong><span>Dopo il tuo sì preparo il sito vero. Prima di partire le risposte le controlli tu. Subito dopo attiviamo promemoria e messaggi automatici.</span></li>
     </ol>
     <p class="cta-riga"><a class="btn btn--grande" href="#modulo-demo">Preparami la demo gratis</a></p>
   </div>
 </section>
 
-<section class="sezione" id="chi-sono">
+<section class="sezione sezione--chiara" id="chi-sono">
   <div class="wrap chi">
     <div class="chi__cornice"><img class="chi__foto" src="/img/eros.jpg" width="400" height="400" alt="Eros Allonato" loading="lazy"></div>
     <div>
@@ -443,7 +443,7 @@ function sezioniComuni(s) {
         <li><strong>Logistica</strong><span>DHL, Amazon, Sielte: ordini, consegne, pianificazione</span></li>
         <li><strong>Gestione</strong><span>Manager di deposito da Mondo Convenienza, poi responsabile di commessa in Coopservice: persone, clienti, cantieri</span></li>
         <li><strong>Assistenza</strong><span>In Expedia ho aiutato hotel e strutture a usare prenotazioni e programmi</span></li>
-        <li><strong>Oggi</strong><span>Siti, prenotazioni e Google per attività e professionisti, da Milano in tutta Italia</span></li>
+        <li><strong>Oggi</strong><span>Siti, applicazioni e Google per attività e professionisti, da Milano in tutta Italia</span></li>
       </ul>
       <button class="apri" type="button" aria-controls="percorso" aria-expanded="false">Dove ho lavorato prima</button>
       <p>Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io. Ti faccio vedere tutto in videochiamata e, se sei a Milano o in Lombardia, passo da te.</p>
@@ -554,7 +554,7 @@ function altriMestieri(escludi) {
     <div class="mestieri">
       ${altri.map((x) => `<a class="mestiere" href="/${x.slug}/"><strong>Sito per ${esc(x.chi)}</strong><span>${esc(x.titolo)}</span></a>`).join('')}
     </div>
-    <p class="mestieri__altro">Fai un altro lavoro? Se hai clienti e appuntamenti, fa anche per te. <a href="#modulo-demo">Raccontamelo</a>.</p>
+    <p class="mestieri__altro">Fai un altro lavoro? Se hai dei clienti, fa anche per te. <a href="#modulo-demo">Raccontamelo</a>.</p>
   </div>
 </section>`;
 }
@@ -562,9 +562,9 @@ function altriMestieri(escludi) {
 // Film a scorrimento (solo home): il video avanza e torna indietro con la rotella.
 // I testi sono HTML veri sopra il video; senza JS o con "riduci movimento" resta il fermo immagine.
 const CAPITOLI = [
-  { h: 'Sono le nove di sera. Hai chiuso.', p: 'I clienti però ti cercano ancora: dal divano, dal telefono, quando tu non puoi rispondere.' },
-  { h: 'Qualcuno vuole prenotare.', p: 'Sceglie giorno e ora tra quelli liberi. Nessuna telefonata, nessun messaggio a cui rispondere domattina.' },
-  { h: 'Il tuo sito risponde e lo segna.', p: 'L’appuntamento finisce in agenda. Il giorno prima parte il promemoria, e dopo qualche settimana il messaggio a chi non è tornato.' },
+  { h: 'Sono le nove di sera. Hai chiuso.', p: 'Qualcuno però sta cercando su Google proprio quello che fai tu.' },
+  { h: 'Trova te.', p: 'Vede il tuo sito, i tuoi lavori, le recensioni, gli orari. In un minuto capisce se fai per lui.' },
+  { h: 'Chiede, prenota, ordina.', p: 'Il tuo sito risponde e segna tutto. Nessuna telefonata, nessun messaggio a cui rispondere domattina.' },
 ];
 function film() {
   return `<section class="film" id="film" aria-label="Come lavora mentre sei chiuso">
@@ -577,15 +577,15 @@ function film() {
   <div class="film__capitoli">
     <article class="film__cap film__cap--primo">
       <p class="occhiello">Il Dipendente Digitale · di Eros</p>
-      <h1>Mentre lavori, o hai già chiuso, il tuo sito prende gli appuntamenti.</h1>
-      <p class="film__sotto">Per officine, studi, saloni, palestre e professionisti, in tutta Italia. Ti preparo la demo con il nome della tua attività: gratis, e paghi solo se ti piace.</p>
-      <p class="film__azioni film__azioni--subito"><a class="btn" href="#modulo-demo">Preparami la demo gratis</a> <a class="btn btn--vetro" href="#prova">Provalo adesso</a></p>
+      <h1>Ti fa trovare, risponde ai clienti, ti organizza il lavoro.</h1>
+      <p class="film__sotto">Siti che portano clienti, prenotazioni online e applicazioni fatte sul tuo modo di lavorare. Per attività e professionisti, in tutta Italia. La demo del sito è gratis.</p>
+      <p class="film__azioni film__azioni--subito"><a class="btn" href="#modulo-demo">Preparami la demo gratis</a> <a class="btn btn--vetro" href="#cosa-fa">Guarda cosa può fare</a></p>
       <p class="film__scorri">Scorri</p>
     </article>
     ${CAPITOLI.map((c) => `<article class="film__cap"><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></article>`).join('')}
     <article class="film__cap film__cap--fine">
-      <h2>Domattina trovi gli appuntamenti già segnati.</h2>
-      <p>Te lo preparo io, con il nome della tua attività. Gratis, e paghi solo se ti piace.</p>
+      <h2>Domattina il lavoro è già in ordine.</h2>
+      <p>Ti preparo io la demo del sito, con il nome della tua attività. Gratis, e paghi solo se ti piace.</p>
       <p class="film__azioni"><a class="btn btn--grande" href="#modulo-demo">Preparami la demo gratis</a> <a class="btn btn--vetro" href="#prova">Provalo adesso</a></p>
     </article>
   </div>
@@ -595,19 +595,19 @@ function film() {
 function home() {
   const s = SETTORI[0];
   return head({
-    titolo: 'Il Dipendente Digitale · Siti con prenotazioni online',
-    ogTitolo: 'Il Dipendente Digitale · Il sito che prende gli appuntamenti mentre lavori',
-    descrizione: 'Siti che rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Per attività e professionisti, Milano e tutta Italia. Demo gratis.',
+    titolo: 'Il Dipendente Digitale · Siti e applicazioni per attività',
+    ogTitolo: 'Il Dipendente Digitale · Ti fa trovare, risponde ai clienti, ti organizza il lavoro',
+    descrizione: 'Siti che portano clienti, prenotazioni online, scheda Google e applicazioni su misura. Per attività e professionisti, Milano e tutta Italia. Demo gratis.',
     path: '/',
     grafo: [SITO, ATTIVITA, EROS, faqLd(FAQ)],
-  }) + film() + hero({
+  }) + film() + cosaPuoFare() + lavoriFatti() + hero({
     occhiello: 'Provalo adesso',
     titolo: 'Prenota come farebbe un tuo cliente.',
-    sottotitolo: 'Scegli il tuo lavoro e prova la demo nel telefono. Il giorno prima parte il promemoria, dopo qualche settimana il messaggio a chi non è tornato.',
+    sottotitolo: 'Le prenotazioni sono una delle cose che fa, e questa la puoi provare subito. Scegli il tuo lavoro e usa la demo nel telefono.',
     attivo: s.slug,
     conChips: true,
     livello: 'h2',
-  }) + lavoriFatti() + sezioniComuni(s) + altriMestieri(null) + modulo(null) + faq() + piede();
+  }) + sezioniComuni(s) + altriMestieri(null) + modulo(null) + faq() + piede();
 }
 
 function paginaSettore(s) {

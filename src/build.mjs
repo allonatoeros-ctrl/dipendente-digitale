@@ -782,9 +782,9 @@ function paginaPrivacy() {
     <h2>Perché</h2>
     <p>Per risponderti e prepararti la demo che mi chiedi: è la tua richiesta a permettermelo (art. 6.1.b GDPR). I dati tecnici servono a far funzionare e proteggere il sito (legittimo interesse, art. 6.1.f GDPR).</p>
     <h2>Chi li vede</h2>
-    <p>Solo io. Le richieste del modulo sono conservate da Supabase su server a Francoforte, in Germania (Unione europea). Il sito è ospitato da Vercel Inc. e i messaggi passano da WhatsApp (Meta Platforms Ireland): questi due fornitori possono trasferire dati fuori dall’Unione europea con le garanzie previste dal GDPR. Non vendo e non cedo i tuoi dati a nessuno.</p>
+    <p>Solo io. Le richieste del modulo sono conservate da Supabase su server a Francoforte, in Germania (Unione europea). Una copia mi arriva via email: la spedisce Resend e la ricevo su Gmail (Google Ireland). Anche le email che mi scrivi arrivano su Gmail, inoltrate da ImprovMX. Il sito è ospitato da Vercel Inc. e i messaggi passano da WhatsApp (Meta Platforms Ireland). Questi fornitori possono trasferire dati fuori dall’Unione europea con le garanzie previste dal GDPR. Non vendo e non cedo i tuoi dati a nessuno.</p>
     <h2>Per quanto</h2>
-    <p>Le richieste del modulo si cancellano da sole dopo 12 mesi. Se non diventi cliente, cancello anche la conversazione entro 12 mesi dall’ultimo messaggio. Se diventi cliente, i dati restano per la durata del lavoro e per gli obblighi fiscali.</p>
+    <p>Le richieste del modulo si cancellano da sole dall’archivio dopo 12 mesi. Se non diventi cliente, cancello anche le email e la conversazione entro 12 mesi dall’ultimo messaggio. Se diventi cliente, i dati restano per la durata del lavoro e per gli obblighi fiscali.</p>
     <h2>Cookie</h2>
     <p>Questo sito non usa cookie di profilazione, per questo non trovi il banner. Conto le visite con Vercel Web Analytics, che non usa cookie: vedo solo numeri d’insieme (pagine viste, provenienza, tipo di dispositivo), non chi sei.</p>
     <h2>I tuoi diritti</h2>

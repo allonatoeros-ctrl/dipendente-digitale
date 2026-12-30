@@ -335,7 +335,6 @@ html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display
 
 /* 17/12: bottone già nel primo schermo della home, riga "in breve", intro modulo, lavoro vero sulle pagine mestiere */
 .film__azioni--subito { margin-top: 20px; }
-@media (max-width: 760px) { .film__azioni--subito .btn--vetro { display: none; } }
 .in-breve { max-width: 760px; margin: 0 0 28px; color: var(--tenue); }
 .in-breve strong { color: #fff; }
 .modulo__intro { margin: 0; font-weight: 600; color: #fff; }
@@ -356,3 +355,40 @@ html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display
 .caso h3 a { color: #fff; text-decoration: none; }
 .caso h3 a[target]::after { content: " ↗"; color: var(--corallo); font-size: .8em; }
 .caso .occhiello { color: var(--corallo); }
+
+/* 30/12: menu sul telefono, home più corta, pagine mestiere */
+.menu-tel { display: none; position: relative; }
+.menu-tel summary { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; padding: 0 14px; border-radius: 8px; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .38); color: #fff; font-weight: 600; font-size: .95rem; }
+.menu-tel summary::-webkit-details-marker { display: none; }
+.menu-tel nav { position: absolute; right: 0; top: calc(100% + 10px); width: min(260px, 80vw); background: var(--notte-2); border: 1px solid var(--riga); border-radius: var(--raggio); padding: 8px 18px; box-shadow: 0 20px 50px rgba(0, 0, 0, .5); }
+.menu-tel nav a { display: flex; align-items: center; min-height: 48px; color: #fff; text-decoration: none; font-weight: 600; border-top: 1px solid var(--riga); }
+.menu-tel nav a:first-child { border-top: 0; }
+.menu-tel nav a:last-child { color: var(--corallo); }
+@media (max-width: 860px) { .menu-tel { display: block; } .menu { display: none; } }
+.giornata { display: grid; gap: 0; margin-top: 36px; }
+.momento { display: grid; grid-template-columns: minmax(0, 15rem) repeat(2, minmax(0, 1fr)); gap: 8px 40px; padding: 24px 0; border-top: 1px solid var(--riga); }
+.momento h3, .momento p { margin: 0; }
+.momento p { color: var(--tenue); }
+.momento strong { display: block; font-size: .85rem; color: var(--tenue); margin-bottom: 4px; }
+.momento__dopo { border-left: 2px solid var(--corallo); padding-left: 18px; }
+.momento .momento__dopo, .momento__dopo strong { color: var(--testo); }
+.modulo__ok { margin: 0; font-weight: 600; color: #fff; }
+@media (max-width: 760px) {
+  .momento { grid-template-columns: 1fr; }
+  /* il film sul telefono: due schermate invece di cinque */
+  .film__cap:not(.film__cap--primo):not(.film__cap--fine) { display: none; }
+  .film__azioni { gap: 10px; }
+  .sezione { padding: 60px 0; }
+  .lavori--fila { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; margin-inline: -20px; padding: 0 20px 8px; scroll-padding-inline: 20px; }
+  .lavori--fila .lavoro { flex: 0 0 82%; scroll-snap-align: start; }
+  .mestiere { padding: 14px 0; }
+  .mestiere span { display: none; }
+  .mestiere::after { grid-row: 1; }
+}
+@media (max-width: 600px) {
+  .lavori--due { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .lavori--due .lavoro h3 { font-size: 1.05rem; }
+  .lavori--due .lavoro p:last-child { font-size: .9rem; }
+  .caso { margin: 28px 0 36px; }
+  .caso--app { margin-top: 44px; }
+}

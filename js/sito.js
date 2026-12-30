@@ -21,7 +21,8 @@
       if ((s.chiuso || [0]).indexOf(d.getDay()) >= 0) continue;
       out.push(passi === 1 ? 'domani' : nomi[d.getDay()]);
     }
-    return [out[0] + ' alle 9:00', out[1] + ' alle 15:30', out[2] + ' alle 17:00'];
+    var ore = s.ore || ['9:00', '15:30', '17:00'];
+    return out.map(function (g, i) { return g + ' alle ' + ore[i]; });
   }
   var maiusc = function (t) { return t.charAt(0).toUpperCase() + t.slice(1); };
 
@@ -140,6 +141,14 @@
     n.focus(); n.click();
   });
 
+  // Menu del telefono: si chiude dopo la scelta, con Esc o toccando fuori
+  var menuTel = document.querySelector('.menu-tel');
+  if (menuTel) {
+    menuTel.addEventListener('click', function (e) { if (e.target.closest('a')) menuTel.open = false; });
+    document.addEventListener('click', function (e) { if (!menuTel.contains(e.target)) menuTel.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuTel.open) { menuTel.open = false; menuTel.querySelector('summary').focus(); } });
+  }
+
   // Avvia la demo quando il telefono è visibile
   if (chat) {
     if ('IntersectionObserver' in window) {
@@ -229,15 +238,15 @@
   // anche se il cliente poi non preme Invia. Se il salvataggio non va, WhatsApp si apre lo stesso.
   function salva(dati, poi) {
     var R = window.RICHIESTE, fatto = false;
-    var avanti = function () { if (!fatto) { fatto = true; poi(); } };
+    var avanti = function (salvata) { if (!fatto) { fatto = true; poi(salvata === true); } };
     if (!R || !window.fetch || (form.elements.sito_web && form.elements.sito_web.value)) return avanti();
-    setTimeout(avanti, 1500);
+    setTimeout(function () { avanti(false); }, 1500);
     try {
       fetch(R.url + '/rest/v1/rpc/salva_richiesta', {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json', apikey: R.chiave },
         body: JSON.stringify(dati)
-      }).then(avanti, avanti);
+      }).then(function (r) { avanti(r.ok); }, function () { avanti(false); });
     } catch (e) { avanti(); }
   }
   var form = document.getElementById('modulo-demo');
@@ -274,7 +283,14 @@
       if (form.dataset.invio) return; // doppio clic: una richiesta sola
       form.dataset.invio = '1';
       setTimeout(function () { delete form.dataset.invio; }, 4000);
-      var vai = function () { window.location.href = 'https://wa.me/' + window.WA + '?text=' + encodeURIComponent(t); };
+      var link = 'https://wa.me/' + window.WA + '?text=' + encodeURIComponent(t);
+      var vai = function (salvata) {
+        var ok = form.querySelector('.modulo__ok');
+        ok.textContent = salvata ? 'Richiesta arrivata: ti scrivo io, in giornata. ' : 'Manca un passo: invia il messaggio su WhatsApp, così la richiesta mi arriva. ';
+        var a = document.createElement('a'); a.href = link; a.textContent = 'Apri WhatsApp';
+        ok.appendChild(a); ok.hidden = false;
+        window.location.href = link;
+      };
       salva({
         p_attivita: form.elements.attivita.value.trim(),
         p_lavoro: lavoro,

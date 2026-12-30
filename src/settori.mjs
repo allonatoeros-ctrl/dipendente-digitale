@@ -23,6 +23,14 @@ export const SETTORI = [
     orari: 'Siamo aperti dal lunedì al venerdì, 8–12.30 e 14–18.30. Il sabato su appuntamento.',
     obiezioni: [
       ['I miei clienti mi chiamano e basta.', 'Possono continuare a farlo. Chi trova occupato, o vuole prenotare la sera, lo fa dal sito senza aspettarti.'],
+      ['Posso decidere quante auto prendere al giorno?', 'Sì. Mi dici quanti posti hai e per quali lavori, e il sito mostra solo quelli liberi.'],
+      ['E se il cliente non sa cos’ha la macchina?', 'Descrive quello che vede o sente, con parole sue. Prenota un controllo, e la diagnosi la fai tu.'],
+      ['Il sito dà un preventivo da solo?', 'No. Raccoglie modello, problema e recapito, e il preventivo lo fai tu dopo aver visto l’auto.'],
+    ],
+    giornata: [
+      ['Ore 10, sei sotto una macchina', 'Il telefono squilla, rispondi con le mani sporche o lo lasci suonare.', 'Il cliente sceglie tagliando, giorno e ora dal sito. Tu lo leggi quando esci dalla buca.'],
+      ['Ore 19, officina chiusa', 'Si accende una spia. Il cliente cerca un’officina e chiama chi risponde domattina per primo.', 'Racconta il problema dal telefono e prenota il controllo. Domattina la richiesta è già lì.'],
+      ['Metà ottobre', 'Ti ricordi del cambio gomme quando arrivano tutti insieme.', 'I clienti ricevono un messaggio prima, e gli appuntamenti si distribuiscono.'],
     ],
   },
   {
@@ -47,6 +55,14 @@ export const SETTORI = [
     orari: 'Riceviamo dal lunedì al venerdì, 9–20. Su appuntamento.',
     obiezioni: [
       ['Uso già un’app o un gestionale.', 'Il gestionale resta. Il dipendente digitale risponde a chi ti cerca, prende le prime visite e scrive a chi si è perso. Come farli parlare tra loro lo vediamo insieme sul tuo caso.'],
+      ['Il sito dà consigli sul dolore?', 'No. Risponde su orari, trattamenti e come prepararsi. Per tutto quello che è clinico rimanda a te.'],
+      ['Posso tenere tempi diversi per visita e seduta?', 'Sì. Prima visita e seduta possono avere durate diverse, e il sito propone solo gli spazi che bastano.'],
+      ['Lavoro in due studi. Si può?', 'Sì. Il paziente sceglie prima la sede, poi vede i giorni in cui ci sei.'],
+    ],
+    giornata: [
+      ['Ore 11, sei in seduta', 'Il telefono vibra. Richiami a pranzo, e il paziente ha già trovato un altro studio.', 'Il paziente vede i posti liberi e fissa la prima visita. Tu non interrompi il trattamento.'],
+      ['La sera prima', 'Qualcuno si dimentica la seduta, e domattina hai un’ora vuota.', 'Arriva il promemoria. Se non può venire lo dice per tempo, e il posto si libera.'],
+      ['Tre settimane dopo', 'Il paziente ha smesso a metà percorso, e nessuno lo sente più.', 'Gli arriva un messaggio gentile per sapere come sta. Se vuole, riprende.'],
     ],
   },
   {
@@ -71,6 +87,14 @@ export const SETTORI = [
     orari: 'Lezioni dal lunedì al sabato, dalle 7.30 alle 21.',
     obiezioni: [
       ['Ho già un’app per le prenotazioni.', 'Tienila. Il dipendente digitale risponde a chi chiede informazioni, prenota le lezioni di prova e scrive a chi non rinnova.'],
+      ['Funziona con le lezioni di gruppo?', 'Sì. Per ogni lezione si indica quanti posti ci sono, e quando è piena non si può più prenotare.'],
+      ['Le clienti possono disdire da sole?', 'Sì, entro il limite che decidi tu, per esempio il giorno prima. Il posto torna libero per un’altra.'],
+      ['Va bene anche per yoga o una piccola palestra?', 'Sì. Cambiano i nomi delle lezioni e gli orari, il modo di prenotare è lo stesso.'],
+    ],
+    giornata: [
+      ['Ore 14, stai facendo lezione', 'Tre messaggi chiedono se c’è posto mercoledì sera.', 'Gli orari e i posti sono sul sito. Chi vuole provare prenota da solo.'],
+      ['Due giorni dopo la prova', 'La persona è stata bene, ma nessuno le scrive e lei rimanda.', 'Le arriva un messaggio per chiederle com’è andata e proporle la lezione successiva.'],
+      ['Fine mese', 'Scopri che un abbonamento è scaduto quando la persona non viene più.', 'Il messaggio parte qualche giorno prima, con il posto preferito ancora libero.'],
     ],
   },
   {
@@ -95,6 +119,14 @@ export const SETTORI = [
     orari: 'Dal martedì al sabato, 9–19. Il giovedì fino alle 21.',
     obiezioni: [
       ['Uso già un’app di prenotazione.', 'Va benissimo: il dipendente digitale porta le clienti sul tuo sito, non su un elenco pieno di concorrenti.'],
+      ['Posso avere più persone che lavorano?', 'Sì. La cliente sceglie con chi vuole l’appuntamento, oppure la prima persona libera.'],
+      ['Colore e piega occupano tempi diversi. Come fa?', 'Ogni servizio ha la sua durata, decisa da te. Il sito propone solo gli orari in cui ci sta tutto.'],
+      ['Posso bloccare un orario all’ultimo?', 'Sì. Chiudi l’orario e nessuno lo può più prenotare.'],
+    ],
+    giornata: [
+      ['Ore 16, hai le mani nel colore', 'Squilla il telefono. Rispondi e fai aspettare, o perdi l’appuntamento.', 'La cliente vede da sola i posti liberi e sceglie taglio, colore o trattamento.'],
+      ['Ore 22, negozio chiuso', 'Una cliente ti scrive su Instagram. Le rispondi domani, se te ne ricordi.', 'Prenota dal link nella tua bio, e l’appuntamento è già segnato.'],
+      ['Sei settimane dopo', 'Non sai chi manca da un po’, e non hai tempo di controllare.', 'A chi ha fatto il colore arriva un messaggio con una proposta di giorno.'],
     ],
   },
   {
@@ -119,6 +151,14 @@ export const SETTORI = [
     orari: 'Dal lunedì al venerdì, 9–13 e 14.30–19.',
     obiezioni: [
       ['E la privacy dei pazienti?', 'Al paziente chiede solo nome, telefono e quando vuole venire. Niente referti, niente diagnosi. I dati restano tuoi e servono solo per i tuoi appuntamenti.'],
+      ['Il sito risponde a domande mediche?', 'No. Dà informazioni su orari, sede e come prenotare. Le domande sulla salute le passa allo studio.'],
+      ['Può lavorare insieme alla segreteria?', 'Sì, è pensato per questo. La segreteria vede le richieste e decide se confermarle o spostarle.'],
+      ['E per un’urgenza?', 'Il sito lo dice chiaramente: per le urgenze si telefona, e mostra il numero da chiamare.'],
+    ],
+    giornata: [
+      ['Ore 9, la segreteria è al telefono', 'Chi chiama trova occupato, e dopo il secondo tentativo prova altrove.', 'La richiesta di visita arriva dal sito, con nome, recapito e orario preferito.'],
+      ['Il giorno prima', 'Qualcuno telefona a tutti i pazienti per confermare.', 'Il promemoria parte da solo, e la segreteria segue solo chi risponde che non può.'],
+      ['Sei mesi dopo l’igiene', 'Il richiamo dipende da chi ha tempo di scorrere le cartelle.', 'Al paziente arriva l’invito al controllo, con una proposta di giorno.'],
     ],
   },
   {
@@ -143,6 +183,14 @@ export const SETTORI = [
     orari: 'Dal lunedì al venerdì, 9–13 e 14–18. Su appuntamento.',
     obiezioni: [
       ['I miei clienti vogliono parlare con me.', 'E parleranno con te: il dipendente digitale fissa la chiamata e ti prepara le informazioni prima.'],
+      ['Il sito dà pareri legali o fiscali?', 'No. Spiega di cosa ti occupi e raccoglie la richiesta. Il parere lo dai tu.'],
+      ['Posso scegliere quali richieste accettare?', 'Sì. Il cliente descrive il caso, tu lo leggi e poi confermi o proponi un’altra strada.'],
+      ['Il colloquio può essere in videochiamata?', 'Sì. Il cliente sceglie se venire in studio o collegarsi, e tu lo vedi già nella richiesta.'],
+    ],
+    giornata: [
+      ['Ore 10, stai chiudendo una pratica', 'Il telefono ti interrompe per una domanda su orari e documenti.', 'La risposta è sul sito. Chi vuole parlarti fissa un colloquio nei tuoi orari.'],
+      ['Il giorno del colloquio', 'Il cliente arriva senza metà dei documenti, e serve un secondo incontro.', 'Ha ricevuto prima la lista di cosa portare.'],
+      ['Dieci giorni alla scadenza', 'Mandi a mano lo stesso promemoria a decine di persone.', 'Il promemoria parte per tutti, con l’elenco di quello che manca.'],
     ],
   },
   {
@@ -167,6 +215,47 @@ export const SETTORI = [
     orari: 'Rispondiamo dal lunedì al sabato. Sopralluoghi su appuntamento.',
     obiezioni: [
       ['Ogni evento è diverso.', 'Proprio per questo: il dipendente digitale raccoglie le informazioni giuste, e il preventivo lo fai tu.'],
+      ['Il sito manda il preventivo da solo?', 'No. Raccoglie quello che ti serve per farlo, e il preventivo resta tuo.'],
+      ['Posso mostrare foto e video dei miei eventi?', 'Sì, sono la parte più importante. Li ordiniamo per tipo: matrimoni, aziende, feste private.'],
+      ['Se la data è già occupata?', 'Il sito può dirlo subito, oppure raccogliere lo stesso la richiesta e lasciare decidere te.'],
+    ],
+    giornata: [
+      ['Sabato sera, sei a un matrimonio', 'Arriva una richiesta per giugno. La leggi domenica, e la coppia ha già scritto ad altri tre.', 'Il sito risponde subito, chiede data, luogo e ospiti, e fissa la prima chiamata.'],
+      ['Lunedì mattina', 'Fai venti messaggi per capire se quella data è libera e cosa serve.', 'Trovi una scheda per ogni richiesta, con le informazioni già in ordine.'],
+      ['Due giorni dopo l’evento', 'Sono tutti contenti, ma la recensione non la chiede nessuno.', 'Parte il ringraziamento, con il link per lasciare due righe.'],
+    ],
+  },
+  {
+    slug: 'ristoranti',
+    cliente: 'Luca Ferrari',
+    chiuso: [1],
+    ore: ['20:00', '20:30', '21:00'],
+    seoTitolo: 'Sito per ristoranti e pub con prenotazione tavoli',
+    seoDesc: 'Sito per ristoranti, pub e pizzerie: il tavolo si prenota dal telefono, il promemoria parte da solo. E, se serve, gli ordini dal tavolo. Demo gratis.',
+    chip: 'Ristorante e pub',
+    chi: 'ristoranti, pub e pizzerie',
+    titolo: 'Sala piena e telefono che squilla? Il tavolo si prenota dal sito.',
+    sottotitolo: 'Il cliente sceglie giorno, ora e quante persone. Il giorno prima riceve il promemoria, e tu sai chi arriva.',
+    problemi: [
+      ['Il telefono squilla nel pieno del servizio', 'O rispondi e lasci la sala, o perdi il tavolo.'],
+      ['Prenotano e non si presentano', 'Il tavolo resta vuoto, e hai mandato via altri clienti.'],
+      ['Il menu online è quello dell’anno scorso', 'Il cliente arriva e trova piatti e orari diversi.'],
+    ],
+    richiamo: ['Un mese dopo la cena', '“Ciao Luca, venerdì c’è musica dal vivo. Ti tengo un tavolo per quattro?”'],
+    biz: 'Trattoria del Ponte',
+    servizi: ['Tavolo per 2', 'Tavolo per 4', 'Tavolo per un gruppo'],
+    domanda: ['Avete piatti senza glutine?', 'Sì, sono segnati nel menu. Se hai un’allergia scrivilo nella prenotazione, così la cucina lo sa prima.'],
+    orari: 'Dal martedì alla domenica, dalle 19 alle 23.30. Il lunedì siamo chiusi.',
+    obiezioni: [
+      ['Uso già un portale per le prenotazioni.', 'Puoi tenerlo. Qui però il cliente prenota da te, sul tuo sito, senza vedere accanto gli altri locali.'],
+      ['Si può anche ordinare dal tavolo?', 'Sì, con un’applicazione su misura. L’ho fatta per The Walrus Pub: la vedi nella pagina Applicazioni.'],
+      ['Posso cambiare il menu da solo?', 'Se cambi un piatto mi mandi un messaggio e lo aggiorno io. Se il menu cambia ogni giorno, prevediamo una pagina da cui lo modifichi tu.'],
+      ['Come gestisce i gruppi grandi?', 'Oltre il numero di persone che decidi tu non conferma da solo: raccoglie la richiesta e la passa a te.'],
+    ],
+    giornata: [
+      ['Ore 20.30, la sala è piena', 'Il telefono squilla. Chi risponde lascia un tavolo ad aspettare.', 'Chi vuole prenotare vede i posti rimasti e sceglie da solo.'],
+      ['Il giorno prima', 'Non sai quanti dei prenotati verranno davvero.', 'Parte il promemoria. Chi non può venire lo dice, e il tavolo torna libero.'],
+      ['Un martedì tranquillo', 'La sala è mezza vuota, e nessuno sa della serata che hai organizzato.', 'Chi è già stato da te riceve un invito, con il link per prenotare.'],
     ],
   },
 ];

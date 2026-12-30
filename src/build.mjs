@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { SETTORI, WHATSAPP, TELEFONO } from './settori.mjs';
-import { PIVA, EMAIL, LINKEDIN, DOMINIO } from './dati.mjs';
+import { PIVA, EMAIL, LINKEDIN, DOMINIO, GOOGLE } from './dati.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 // Controllo i dati di src/dati.mjs: meglio fermarsi che pubblicare un dato scritto male.
@@ -22,7 +22,8 @@ if (errori.length) {
   process.exit(1);
 }
 
-const NOINDEX = process.env.INDICIZZA !== '1'; // finché il dominio è provvisorio, niente Google
+// Google vede solo il sito vero: si accende con GOOGLE in src/dati.mjs, e le anteprime restano sempre nascoste
+const NOINDEX = !(GOOGLE || process.env.INDICIZZA === '1') || process.env.VERCEL_ENV === 'preview';
 const SITE = process.env.SITE_URL || DOMINIO || 'https://dipendente-digitale-nine.vercel.app';
 if (!NOINDEX && SITE.endsWith('.vercel.app')) {
   console.error('INDICIZZA=1 richiede il dominio vero: compila DOMINIO in src/dati.mjs. Mi fermo.');
@@ -67,6 +68,7 @@ const FAQ = [
   ['Dove finiscono i dati dei miei clienti?', 'Restano tuoi e stanno su server in Europa. Servono solo per i tuoi appuntamenti: non li vendo e non li uso per altro.'],
   ['E se un giorno smetto?', 'Resta tutto a te: il sito, il dominio e l’elenco dei tuoi clienti. Te lo passo senza storie.'],
   ['Perché non un’app di prenotazione o un portale?', 'Sui portali i tuoi clienti ti trovano in un elenco accanto ai concorrenti, e il nome in vetrina è quello del portale. Qui il sito ha il tuo nome, i clienti restano tuoi e il messaggio a chi non torna parte da te. E non devi configurare niente: lo preparo io.'],
+  ['Perché non uso l’assistente di WhatsApp?', 'Puoi farlo: lo configuri tu e vive dentro WhatsApp. Qui preparo tutto io, le risposte le controlliamo insieme, e hai anche un sito con il tuo nome dove i clienti prenotano.'],
   ['Sono lontano da Milano. Funziona lo stesso?', 'Sì. Lavoro con attività di tutta Italia: ci sentiamo in videochiamata e su WhatsApp, e il sito funziona uguale ovunque. Se sei a Milano o in Lombardia passo anche di persona.'],
   ['Non sono uno da computer.', 'Non serve. Il lavoro me lo racconti a voce, il sito lo preparo io. Se cambi orari o servizi mi mandi un messaggio.'],
   ['Ho già Facebook o Instagram.', 'Bene, restano. Lì però i messaggi li leggi e rispondi tu. Il dipendente digitale risponde da solo e segna l’appuntamento. E il link lo metti nella bio.'],
@@ -74,6 +76,9 @@ const FAQ = [
   ['I miei clienti sono anziani.', 'Possono continuare a telefonarti. Il dipendente digitale si prende chi preferisce scrivere, e a te resta più tempo per gli altri.'],
   ['E se poi non mi piace?', 'Non paghi. La demo è gratis e senza impegno.'],
 ];
+
+// Sulle pagine mestiere bastano queste: le altre domande sono del mestiere
+const FAQ_BREVI = FAQ.filter(([q]) => ['Quanto costa?', 'E se risponde male a un cliente?', 'E se un giorno smetto?'].includes(q));
 
 // ---- Dati strutturati per Google ----
 // Zona come sul sito: "Milano e tutta Italia". Solo la città, nessun indirizzo.
@@ -114,6 +119,8 @@ function head({ titolo, descrizione, path, ogTitolo, grafo = [], noindex = NOIND
   // home e pagine mestiere hanno tutte le sezioni: le ancore restano sulla pagina
   const conSezioni = path === '/' || SETTORI.some((x) => path === `/${x.slug}/`);
   const ancora = (id) => (conSezioni ? `#${id}` : `/#${id}`);
+  const voci = [['/#lavori', 'Lavori'], ['/applicazioni/', 'Applicazioni'], [ancora('cosa-fa'), 'Cosa fa'], [ancora('come-funziona'), 'Come funziona'], [ancora('chi-sono'), 'Chi sono']]
+    .map(([u, v]) => `<a href="${u}">${v}</a>`).join('');
   return `<!DOCTYPE html>
 <html lang="it">
 <head>
@@ -156,12 +163,12 @@ ${grafo.length ? ld(grafo) : ''}
       <span class="marchio__segno" aria-hidden="true">D</span>
       <span class="marchio__nome">Il Dipendente Digitale<small>di Eros · Milano e tutta Italia</small></span>
     </a>
+    <details class="menu-tel">
+      <summary>Menu</summary>
+      <nav aria-label="Menu del telefono">${voci}<a href="${ancora('demo')}">Demo gratis</a></nav>
+    </details>
     <nav class="menu" aria-label="Menu">
-      <a href="/#lavori">Lavori</a>
-      <a href="/applicazioni/">Applicazioni</a>
-      <a href="${ancora('cosa-fa')}">Cosa fa</a>
-      <a href="${ancora('come-funziona')}">Come funziona</a>
-      <a href="${ancora('chi-sono')}">Chi sono</a>
+      ${voci}
       <a class="btn btn--piccolo" href="${ancora('demo')}">Demo gratis</a>
     </nav>
   </div>
@@ -177,7 +184,7 @@ function piede({ settori = true } = {}) {
       <strong>Il Dipendente Digitale</strong><br>
       Siti che prendono gli appuntamenti per piccole attività e professionisti.<br>
       Eros Allonato · Milano · lavoro in tutta Italia<br>
-      ${PIVA ? `P.IVA ${esc(PIVA)}<br>\n      ` : ''}<a href="/privacy/">Privacy</a> · Questo sito non usa cookie di profilazione né statistiche.
+      ${PIVA ? `P.IVA ${esc(PIVA)}<br>\n      ` : ''}<a href="/privacy/">Privacy</a> · Questo sito non usa cookie di profilazione.
     </div>
     <div class="piede__contatti">
       <a href="${wa('Ciao Eros, ho una domanda sul Dipendente Digitale')}" rel="noopener">WhatsApp ${TELEFONO}</a>
@@ -190,12 +197,13 @@ function piede({ settori = true } = {}) {
   </div>
   <div class="wrap piede__zona">Lavoro con attività in tutta Italia, in videochiamata. Se sei a Milano o in Lombardia passo anche da te: basta un messaggio.</div>
 </footer>
-<div class="barra" aria-label="Contatti rapidi">
+<nav class="barra" aria-label="Contatti rapidi">
   <a class="barra__wa" href="${wa('Ciao Eros, vorrei sapere di più sul Dipendente Digitale')}" rel="noopener">WhatsApp</a>
   <a class="barra__demo" href="${settori ? '' : '/'}#modulo-demo">Preparami la demo</a>
-</div>
-${settori ? `<script>window.SETTORI=${JSON.stringify(SETTORI.map(({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso }) => ({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso })))};window.WA='${WHATSAPP}';window.RICHIESTE=${JSON.stringify(RICHIESTE)};</script>` : ''}
+</nav>
+${settori ? `<script>window.SETTORI=${JSON.stringify(SETTORI.map(({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso, ore }) => ({ slug, chip, problemi, richiamo, biz, servizi, domanda, orari, cliente, chiuso, ore })))};window.WA='${WHATSAPP}';window.RICHIESTE=${JSON.stringify(RICHIESTE)};</script>` : ''}
 <script src="/js/sito.js?v=${V}" defer></script>
+${process.env.VERCEL ? '<script defer src="/_vercel/insights/script.js"></script>' : ''}
 </body>
 </html>`;
 }
@@ -226,12 +234,12 @@ function telefono(s) {
 // ---- Lavori veri di Eros, più demo per mestiere con nomi e foto inventati ----
 const LAVORI = [
   { img: 'selva', nome: 'Selva Academy', cosa: 'Sito animato per un’accademia tra sartoria e industria, Milano.', link: 'https://www.selva-academy.com', stato: 'Online' },
-  { img: 'oniro', nome: 'Oniro Eventi', cosa: 'Agenzia eventi di Milano e Roma: richieste di preventivo e WhatsApp in un clic.', link: 'https://oniro-demo-preview.vercel.app', stato: 'Online' },
+  { img: 'oniro', nome: 'Oniro Eventi', cosa: 'Agenzia eventi di Milano e Roma: richieste di preventivo e WhatsApp in un clic.', link: 'https://oniro-demo-preview.vercel.app', stato: 'Anteprima' },
 ];
 const DEMO_MESTIERE = [
-  { img: 'demo-officina', nome: 'Officina', cosa: 'Il cliente racconta il guasto anche di sera e prenota il tagliando. L’officina trova la richiesta pronta.' },
-  { img: 'demo-fisioterapista', nome: 'Fisioterapista', cosa: 'Prima visita prenotata online, promemoria e area per i pazienti.' },
-  { img: 'demo-pilates', nome: 'Studio pilates', cosa: 'Calendario delle lezioni, prima lezione di prova e area per le clienti.' },
+  { slug: 'officine', img: 'demo-officina', nome: 'Officina', cosa: 'Il cliente racconta il guasto anche di sera e prenota il tagliando. L’officina trova la richiesta pronta.' },
+  { slug: 'fisioterapisti', img: 'demo-fisioterapista', nome: 'Fisioterapista', cosa: 'Prima visita prenotata online, promemoria e area per i pazienti.' },
+  { slug: 'pilates', img: 'demo-pilates', nome: 'Studio pilates', cosa: 'Calendario delle lezioni, prima lezione di prova e area per le clienti.' },
 ];
 
 const SITO_WALRUS = 'https://walrus.walbox.app/walrus';
@@ -262,7 +270,7 @@ function lavoriFatti() {
         const foto = `<img src="/img/lavori/${l.img}-640.webp" srcset="/img/lavori/${l.img}-640.webp 640w, /img/lavori/${l.img}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 33vw" width="640" height="397" alt="${esc(l.nome)}: la pagina iniziale" loading="lazy">`;
         return `<article class="lavoro">
         ${l.link ? `<a class="lavoro__foto" href="${l.link}" target="_blank" rel="noopener">${foto}</a>` : `<div class="lavoro__foto">${foto}</div>`}
-        <p class="lavoro__stato${l.link ? ' lavoro__stato--online' : ''}">${esc(l.stato)}</p>
+        <p class="lavoro__stato${l.stato === 'Online' ? ' lavoro__stato--online' : ''}">${esc(l.stato)}</p>
         <h3>${l.link ? `<a href="${l.link}" target="_blank" rel="noopener">${esc(l.nome)}</a>` : esc(l.nome)}</h3>
         <p>${esc(l.cosa)}</p>
       </article>`;
@@ -280,7 +288,7 @@ function lavoriFatti() {
     </article>
     <h3 class="lavori__sotto">Demo già pronte, mestiere per mestiere</h3>
     <p class="lavori__intro">Sono siti veri che ho costruito, con nomi e foto di esempio. La tua sarà così, con il tuo nome.</p>
-    <div class="lavori">
+    <div class="lavori lavori--fila" tabindex="0" role="region" aria-label="Demo per mestiere">
       ${DEMO_MESTIERE.map((l) => `<article class="lavoro">
         <div class="lavoro__foto"><img src="/img/lavori/${l.img}-640.webp" srcset="/img/lavori/${l.img}-640.webp 640w, /img/lavori/${l.img}-1200.webp 1200w" sizes="(max-width: 760px) 100vw, 33vw" width="640" height="397" alt="Demo per ${esc(l.nome.toLowerCase())}: la pagina iniziale" loading="lazy"></div>
         <p class="lavoro__stato">Demo con nomi di esempio</p>
@@ -293,7 +301,70 @@ function lavoriFatti() {
 }
 
 // Un lavoro vero anche sulle pagine mestiere: il visitatore da Google non passa dalla home
-function lavoroVero() {
+// ---- Sezioni delle pagine mestiere: contenuti propri, non copiati dalla home ----
+const genteDi = (s) => (['fisioterapisti', 'studi-medici'].includes(s.slug) ? 'pazienti' : 'clienti');
+const problemiMestiere = (s) => `
+<section class="sezione sezione--chiara" id="problemi">
+  <div class="wrap">
+    <p class="occhiello">Ti suona familiare?</p>
+    <h2>Quello che oggi fa perdere ${genteDi(s)} a ${esc(s.chi)}</h2>
+    <div class="griglia3">
+      ${s.problemi.map(([t, d]) => `<article class="carta"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}
+    </div>
+  </div>
+</section>`;
+const giornata = (s) => `
+<section class="sezione" id="giornata">
+  <div class="wrap">
+    <h2>La tua giornata, prima e dopo</h2>
+    <div class="giornata">
+      ${s.giornata.map(([quando, prima, dopo]) => `<article class="momento"><h3>${esc(quando)}</h3><p><strong>Oggi</strong>${esc(prima)}</p><p class="momento__dopo"><strong>Con il dipendente digitale</strong>${esc(dopo)}</p></article>`).join('')}
+    </div>
+    <div class="richiamo">
+      <p class="richiamo__quando">Esempio di messaggio · ${esc(s.richiamo[0])}</p>
+      <p class="richiamo__msg">${esc(s.richiamo[1])}</p>
+    </div>
+  </div>
+</section>`;
+function demoMestiere(s) {
+  const d = DEMO_MESTIERE.find((x) => x.slug === s.slug);
+  if (!d) return '';
+  return `
+<section class="sezione sezione--chiara" id="esempio">
+  <div class="wrap">
+    <article class="caso caso--breve">
+      <div class="caso__foto">${fotoLavoro(d.img, `Demo per ${d.nome.toLowerCase()}: la pagina iniziale`)}</div>
+      <div>
+        <p class="occhiello">Demo con nomi di esempio</p>
+        <h2>Così può essere il tuo sito</h2>
+        <p>${esc(d.cosa)}</p>
+        <p><a class="link" href="#modulo-demo">Fammi vedere la mia →</a></p>
+      </div>
+    </article>
+  </div>
+</section>`;
+}
+const cosaFaBreve = (s) => `
+<section class="sezione" id="cosa-fa">
+  <div class="wrap">
+    <h2>Cosa fa per ${esc(s.chi)}</h2>
+    <p class="in-breve">${COSA_FA.map(([, t]) => esc(t)).join(' · ')}</p>
+    <p><a class="link" href="/#cosa-fa">Leggi cosa fa, punto per punto →</a></p>
+  </div>
+</section>`;
+const passiBrevi = () => `
+<section class="sezione sezione--chiara" id="come-funziona">
+  <div class="wrap chi" id="chi-sono">
+    <div class="chi__cornice"><img class="chi__foto" src="/img/eros.jpg" width="400" height="400" alt="Eros Allonato" loading="lazy"></div>
+    <div>
+      <h2>Lo preparo io, Eros</h2>
+      <p>Mi racconti come lavori in dieci minuti, ti preparo la demo con il tuo nome e la provi sul telefono. Se ti convince, in 7 giorni il sito è online. Se no, finisce lì.</p>
+      <p><a class="link" href="/#chi-sono">Chi sono e come lavoro →</a></p>
+    </div>
+  </div>
+</section>`;
+
+function lavoroVero(s) {
   return `
 <section class="sezione" id="lavoro-vero">
   <div class="wrap">
@@ -302,7 +373,7 @@ function lavoroVero() {
       <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-sito-640.webp" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
       <div>
         <h2>The Walrus Pub, Melegnano</h2>
-        <p>Ho fatto il sito del locale e curo la sua scheda Google. C’è anche <a href="/applicazioni/">l’applicazione per ordinare dal telefono</a>, in uso da settembre 2026.</p>
+        <p>${s.slug === 'ristoranti' ? 'Un locale come il tuo. Ho fatto il sito, curo la scheda Google e ho costruito <a href="/applicazioni/">l’applicazione con cui i clienti ordinano e pagano dal telefono</a>, in uso da settembre 2026.' : 'Ho fatto il sito del locale e curo la sua scheda Google. C’è anche <a href="/applicazioni/">l’applicazione per ordinare dal telefono</a>, in uso da settembre 2026.'}</p>
         <ul class="caso__numeri">
           <li><strong>+62%</strong><span>visualizzazioni settimanali della scheda Google in un mese</span></li>
           <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano” (30 novembre)</span></li>
@@ -375,12 +446,13 @@ function sezioniComuni(s) {
 </section>`;
 }
 
-function faq(extra = []) {
-  const tutte = [...extra, ...FAQ];
+function faq(extra = [], brevi = false) {
+  const tutte = [...extra, ...(brevi ? FAQ_BREVI : FAQ)];
   return `<section class="sezione sezione--chiara" id="domande">
   <div class="wrap wrap--stretto">
-    <h2>Le domande che mi fanno tutti</h2>
+    <h2>${brevi ? 'Le tue domande' : 'Le domande che mi fanno tutti'}</h2>
     ${tutte.map(([q, r]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}
+    ${brevi ? '<p><a class="link" href="/#domande">Tutte le altre domande →</a></p>' : ''}
     <div class="ultimo">
       <p><strong>Ancora un dubbio?</strong> Chiedimelo, non costa niente.</p>
       <p class="ultimo__azioni"><a class="btn" href="#modulo-demo">Preparami la demo gratis</a> <a class="btn btn--wa" href="${wa('Ciao Eros, ho una domanda sul Dipendente Digitale')}" rel="noopener">WhatsApp</a></p>
@@ -428,6 +500,7 @@ function modulo(attivo) {
         <input name="sito_web" tabindex="-1" autocomplete="off">
       </label>
       <p class="modulo__errore" role="alert" hidden></p>
+      <p class="modulo__ok" role="status" hidden></p>
       <button class="btn btn--grande" type="submit">Preparami la demo gratis</button>
       <noscript><p class="modulo__nojs">Il modulo ha bisogno di JavaScript. <a href="${wa('Ciao Eros, vorrei la demo gratis del Dipendente Digitale')}">Scrivimi direttamente su WhatsApp</a>.</p></noscript>
       <p class="modulo__privacy">La richiesta mi arriva anche se poi non invii il WhatsApp. Uso i tuoi dati solo per risponderti. <a href="/privacy/">Privacy</a></p>
@@ -499,7 +572,7 @@ function film() {
     </article>
     ${CAPITOLI.map((c) => `<article class="film__cap"><h2>${esc(c.h)}</h2><p>${esc(c.p)}</p></article>`).join('')}
     <article class="film__cap film__cap--fine">
-      <h2>Domattina trovi l’agenda piena.</h2>
+      <h2>Domattina trovi gli appuntamenti già segnati.</h2>
       <p>Te lo preparo io, con il nome della tua attività. Gratis, e paghi solo se ti piace.</p>
       <p class="film__azioni"><a class="btn btn--grande" href="#modulo-demo">Preparami la demo gratis</a> <a class="btn btn--vetro" href="#prova">Provalo adesso</a></p>
     </article>
@@ -531,14 +604,14 @@ function paginaSettore(s) {
     ogTitolo: `Il Dipendente Digitale per ${s.chi}`,
     descrizione: s.seoDesc,
     path: `/${s.slug}/`,
-    grafo: [ATTIVITA, EROS, servizioLd(s), briciole(s), faqLd([...s.obiezioni, ...FAQ])],
+    grafo: [ATTIVITA, EROS, servizioLd(s), briciole(s), faqLd([...s.obiezioni, ...FAQ_BREVI])],
   }) + hero({
     occhiello: `Per ${s.chi}`,
     titolo: s.titolo,
     sottotitolo: s.sottotitolo,
     attivo: s.slug,
     conChips: false,
-  }) + sezioniComuni({ ...s, inPagina: true, gente: ['fisioterapisti', 'studi-medici'].includes(s.slug) ? 'pazienti' : 'clienti' }) + lavoroVero() + modulo(s.slug) + faq(s.obiezioni) + altriMestieri(s.slug) + piede();
+  }) + problemiMestiere(s) + giornata(s) + demoMestiere(s) + cosaFaBreve(s) + lavoroVero(s) + passiBrevi() + modulo(s.slug) + faq(s.obiezioni, true) + altriMestieri(s.slug) + piede();
 }
 
 // Le applicazioni: qui non c'è la demo gratis pronta, si parte da una chiacchierata
@@ -640,7 +713,7 @@ function paginaPrivacy() {
     <h2>Per quanto</h2>
     <p>Le richieste del modulo si cancellano da sole dopo 12 mesi. Se non diventi cliente, cancello anche la conversazione entro 12 mesi dall’ultimo messaggio. Se diventi cliente, i dati restano per la durata del lavoro e per gli obblighi fiscali.</p>
     <h2>Cookie</h2>
-    <p>Questo sito non usa cookie di profilazione né statistiche, per questo non trovi il banner.</p>
+    <p>Questo sito non usa cookie di profilazione, per questo non trovi il banner. Conto le visite con Vercel Web Analytics, che non usa cookie: vedo solo numeri d’insieme (pagine viste, provenienza, tipo di dispositivo), non chi sei.</p>
     <h2>I tuoi diritti</h2>
     <p>Puoi chiedermi di vedere, correggere o cancellare i tuoi dati, o di non usarli più, scrivendomi su WhatsApp${EMAIL ? ' o via email' : ''}. Puoi anche fare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).</p>
     <p class="nota-data">Aggiornata il 30 dicembre 2026.</p>

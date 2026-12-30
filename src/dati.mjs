@@ -8,7 +8,7 @@
 export const PIVA = '14907350962';
 
 // Email di lavoro. Esempio: 'eros@ildominio.it'
-export const EMAIL = 'erosallonato@gmail.com';
+export const EMAIL = 'info@ildipendentedigitale.com';
 
 // Link completo al profilo LinkedIn. Esempio: 'https://www.linkedin.com/in/nome-cognome'
 export const LINKEDIN = '';

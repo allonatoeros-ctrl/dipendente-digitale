@@ -86,7 +86,7 @@ a, button, summary, input, select { -webkit-tap-highlight-color: transparent; to
 .film__cap { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; width: min(1180px, 100% - 40px); margin-inline: auto; padding: 96px 0 64px; }
 .film__cap > * { max-width: 36rem; }
 .film__cap h1, .film__cap h2 { text-shadow: 0 2px 30px rgba(0,0,0,.4); }
-.film__cap h1 { font-size: clamp(2.4rem, 5.8vw, 4.8rem); max-width: 14ch; }
+.film__cap h1 { font-size: clamp(2.4rem, 5.8vw, 4.8rem); max-width: 19ch; }
 .film__cap h2 { font-size: clamp(2.1rem, 4.8vw, 3.8rem); max-width: 13ch; }
 .film__cap p { font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: #dbe2f0; line-height: 1.5; }
 .film__sotto { margin-top: 8px; }
@@ -484,3 +484,32 @@ html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display
   .piede__zona { margin-top: 16px; }
 }
 @media (max-width: 360px) { .marchio__nome small { display: none; } .film__cap h1 { font-size: 1.85rem; } }
+
+/* Le quattro cose che offre (home): listino largo, a destra la prova */
+.offro { margin-top: 44px; }
+.offro__voce { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr) minmax(0, 17rem); gap: 8px 48px; align-items: start; padding: 30px 0; border-top: 1px solid var(--riga); }
+.offro__voce:last-child { border-bottom: 1px solid var(--riga); }
+.offro__voce h3 { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.12; }
+.offro__voce p { margin: 0; font-size: 1.08rem; }
+.offro__voce .offro__prova { font-size: .95rem; color: var(--tenue); }
+.offro__prova .link { display: block; width: fit-content; padding-bottom: 0; }
+.offro__altro { margin: 32px 0 0; max-width: 62ch; color: var(--tenue); }
+.offro__altro strong { color: #fff; }
+
+/* Dal Walrus alla tua attività */
+.uguale { margin-top: 28px; border-bottom: 1px solid var(--riga); }
+.uguale__riga { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr) minmax(0, 1fr); gap: 8px 40px; padding: 24px 0; border-top: 1px solid var(--riga); }
+.uguale__riga h4 { font-family: var(--titoli); font-stretch: 105%; font-size: 1.25rem; line-height: 1.2; color: #fff; margin: 0; }
+.uguale__riga p { margin: 0; color: var(--tenue); }
+.uguale__riga strong { display: block; font-size: .9rem; font-weight: 600; }
+.uguale__riga .uguale__te { color: var(--testo); }
+.uguale__te strong { color: var(--corallo); }
+@media (max-width: 860px) {
+  .offro__voce, .uguale__riga { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .offro, .uguale { margin-top: 24px; }
+  .offro__voce, .uguale__riga { padding: 20px 0; }
+  .offro__voce p { font-size: 1rem; }
+  .offro__altro { margin-top: 24px; }
+}

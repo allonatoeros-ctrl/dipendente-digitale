@@ -88,7 +88,8 @@ const ld = (graph) => `<script type="application/ld+json">${JSON.stringify({ '@c
 
 function head({ titolo, descrizione, path, ogTitolo, grafo = [], noindex = NOINDEX }) {
   // home e pagine mestiere hanno tutte le sezioni: le ancore restano sulla pagina
-  const ancora = (id) => (path === '/404.html' ? `/#${id}` : `#${id}`);
+  const conSezioni = path === '/' || SETTORI.some((x) => path === `/${x.slug}/`);
+  const ancora = (id) => (conSezioni ? `#${id}` : `/#${id}`);
   return `<!DOCTYPE html>
 <html lang="it">
 <head>

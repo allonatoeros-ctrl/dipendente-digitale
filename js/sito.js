@@ -271,6 +271,9 @@
         'Città: ' + form.elements.citta.value.trim() + '\n' +
         'WhatsApp: ' + form.elements.telefono.value.trim() +
         (form.elements.link.value.trim() ? '\nLink: ' + form.elements.link.value.trim() : '');
+      if (form.dataset.invio) return; // doppio clic: una richiesta sola
+      form.dataset.invio = '1';
+      setTimeout(function () { delete form.dataset.invio; }, 4000);
       var vai = function () { window.location.href = 'https://wa.me/' + window.WA + '?text=' + encodeURIComponent(t); };
       salva({
         p_attivita: form.elements.attivita.value.trim(),

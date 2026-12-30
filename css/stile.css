@@ -61,8 +61,7 @@ section[id] { scroll-margin-top: 72px; }
 .testata--scura { background: rgba(8, 14, 30, .55); border-bottom-color: transparent; }
 .testata__in { display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 16px; }
 .marchio { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
-.marchio__segno { width: 34px; height: 34px; border-radius: 7px; background: #fff; color: var(--inchiostro); display: grid; place-items: center; font-family: var(--titoli); font-stretch: 120%; font-weight: 900; font-size: 1.1rem; position: relative; flex: none; }
-.marchio__segno::after { content: ""; position: absolute; right: -3px; top: -3px; width: 10px; height: 10px; border-radius: 50%; background: var(--corallo); border: 2px solid var(--notte); }
+.marchio__segno { width: auto; height: 42px; flex: none; }
 .marchio__nome { font-family: var(--titoli); font-stretch: 110%; font-weight: 800; line-height: 1.1; font-size: 1.02rem; }
 .marchio__nome small { display: block; font-family: var(--corpo); font-weight: 500; color: var(--tenue); font-size: .82rem; margin-top: 2px; }
 .marchio:hover { color: #fff; }

@@ -30,7 +30,7 @@ if (!NOINDEX && SITE.endsWith('.vercel.app')) {
   process.exit(1);
 }
 if (!NOINDEX && (!PIVA || !EMAIL)) console.warn('Attenzione: il sito va su Google ma in fondo mancano ancora P.IVA o email (src/dati.mjs).');
-const V = '13'; // cambia per svuotare la cache di css/js
+const V = '14'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 // Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
 // La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.
@@ -89,7 +89,7 @@ const ZONA = [
 const DESCRIZIONE = 'Siti con prenotazioni online e assistenti automatici per piccole attività e professionisti: rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Milano e tutta Italia.';
 const ATTIVITA = {
   '@type': 'ProfessionalService', '@id': `${SITE}/#attivita`, name: 'Il Dipendente Digitale',
-  description: DESCRIZIONE, url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=2`, logo: `${SITE}/img/icona-512.png`, telephone: TELEFONO,
+  description: DESCRIZIONE, url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=2`, logo: `${SITE}/img/icona-512.png?v=2`, telephone: TELEFONO,
   address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: ZONA, knowsLanguage: 'it', founder: { '@id': `${SITE}/#eros` },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: TELEFONO, url: `https://wa.me/${WHATSAPP}`, availableLanguage: 'Italian', areaServed: 'IT' },
@@ -146,9 +146,9 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="twitter:description" content="${esc(descrizione)}">
 <meta name="twitter:image" content="${SITE}/img/og.jpg?v=2">
 <meta name="theme-color" content="#0d1320">
-<link rel="icon" href="/img/icona.svg" type="image/svg+xml">
-<link rel="icon" href="/img/icona-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="/img/icona-48.png?v=2" type="image/png" sizes="48x48">
+<link rel="icon" href="/img/icona-192.png?v=2" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/css/stile.css?v=${V}">
@@ -160,7 +160,7 @@ ${grafo.length ? ld(grafo) : ''}
 <header class="testata">
   <div class="wrap testata__in">
     <a class="marchio" href="/">
-      <span class="marchio__segno" aria-hidden="true">D</span>
+      <img class="marchio__segno" src="/img/logo.webp" width="190" height="150" alt="">
       <span class="marchio__nome">Il Dipendente Digitale<small>di Eros · Milano e tutta Italia</small></span>
     </a>
     <details class="menu-tel">

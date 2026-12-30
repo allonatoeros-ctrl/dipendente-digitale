@@ -30,8 +30,11 @@
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
 <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/stile.css?v=17">
-<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="/css/stile.css?v=18">
+<script>(function(d,w){d.classList.add('js');
+/* Dentro Instagram, Facebook e simili la pagina cambia altezza mentre si scorre: misuro l'apertura una volta sola */
+if(/Instagram|Barcelona|FBAN|FBAV|FB_IAB|TikTok|musical_ly|BytedanceWebview|LinkedInApp/.test(navigator.userAgent))d.classList.add('in-app');
+var l=0;function m(){if(w.innerWidth!==l&&w.innerHeight>300){l=w.innerWidth;d.style.setProperty('--alto',w.innerHeight+'px')}}m();w.addEventListener('resize',m)})(document.documentElement,window)</script>
 
 </head>
 <body>
@@ -91,7 +94,7 @@
   <a class="barra__demo" href="/#modulo-demo">Preparami la demo</a>
 </nav>
 
-<script src="/js/sito.js?v=17" defer></script>
+<script src="/js/sito.js?v=18" defer></script>
 
 </body>
 </html>

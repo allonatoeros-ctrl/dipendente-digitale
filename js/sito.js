@@ -166,10 +166,21 @@
   // (apertura, demo da provare, modulo). Poche zone grandi: così non va e viene.
   var barra = document.querySelector('.barra');
   if (barra && 'IntersectionObserver' in window) {
-    var dentro = new Set();
+    var dentro = new Set(), inMoto = false, altezza = window.innerHeight, massima = altezza, larghezza = window.innerWidth, attesa;
+    var mostraBarra = function () { barra.classList.toggle('su', !dentro.size && !inMoto); };
+    // Dentro Instagram e simili le barre dell'app entrano ed escono cambiando altezza alla pagina, e la nostra
+    // resterebbe a mezz'aria. Quindi: via subito quando l'altezza cambia, e torna solo a schermo pieno.
+    if (document.documentElement.classList.contains('in-app')) window.addEventListener('resize', function () {
+      if (window.innerWidth !== larghezza) { larghezza = window.innerWidth; massima = 0; }
+      if (window.innerHeight === altezza && massima) return;
+      altezza = window.innerHeight; massima = Math.max(massima, altezza);
+      inMoto = true; mostraBarra();
+      clearTimeout(attesa);
+      if (altezza >= massima - 20) attesa = setTimeout(function () { inMoto = false; mostraBarra(); }, 350);
+    });
     var ossBarra = new IntersectionObserver(function (v) {
       v.forEach(function (e) { if (e.isIntersecting) dentro.add(e.target); else dentro.delete(e.target); });
-      barra.classList.toggle('su', !dentro.size);
+      mostraBarra();
     }, { rootMargin: '0px 0px -25% 0px' });
     var zone = document.querySelectorAll('.film, .eroe, #demo');
     zone.forEach(function (el) { ossBarra.observe(el); });

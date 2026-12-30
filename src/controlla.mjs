@@ -18,6 +18,7 @@ const indicizza = !leggi('robots.txt').includes('Sitemap:') ? false : true;
 const pagine = [
   ['index.html', '/', true],
   ...SETTORI.map((s) => [`${s.slug}/index.html`, `/${s.slug}/`, true]),
+  ['applicazioni/index.html', '/applicazioni/', true],
   ['privacy/index.html', '/privacy/', true],
   ['visita/index.html', '/visita/', false],
   ['404.html', '/404.html', false],

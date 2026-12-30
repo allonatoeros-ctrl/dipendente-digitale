@@ -1,1 +1,12 @@
-{"name": "dipendente-digitale", "private": true, "type": "module", "scripts": {"build": "node src/build.mjs", "controlla": "node src/controlla.mjs"}}
+{
+  "name": "dipendente-digitale",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "controlla": "node src/controlla.mjs"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  }
+}

@@ -1,0 +1,15 @@
+# Il database gratuito di Supabase si mette in pausa dopo 7 giorni senza attività.
+# Ogni 3 giorni lo "sveglia" con una chiamata che non legge né scrive dati.
+name: Sveglia database richieste
+on:
+  schedule:
+    - cron: '0 6 */3 * *'
+  workflow_dispatch:
+jobs:
+  sveglia:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl -fsS -X POST 'https://cfopunsfxxjwoqxiodil.supabase.co/rest/v1/rpc/sveglia' \
+            -H 'apikey: sb_publishable_CP1lzyOz3PyjfX4dPKM1tg_rei-oNbz' \
+            -H 'Content-Type: application/json' -d '{}'

@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale-nine.vercel.app';
-const V = '10'; // cambia per svuotare la cache di css/js
+const V = '11'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 // Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
 // La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.

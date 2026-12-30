@@ -18,4 +18,4 @@ export const LINKEDIN = '';
 export const DOMINIO = 'https://ildipendentedigitale.com';
 
 // true = Google può mostrare il sito. Serve il DOMINIO vero; le anteprime restano nascoste.
-export const GOOGLE = false;
+export const GOOGLE = true;

@@ -253,7 +253,7 @@ function lavoriFatti() {
     <p class="occhiello">Lavori veri, non esempi</p>
     <h2>Siti che ho già fatto</h2>
     <article class="caso">
-      <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-sito-640.webp" srcset="/img/lavori/walrus-sito-640.webp 640w, /img/lavori/walrus-sito-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
+      <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-pub-640.webp" srcset="/img/lavori/walrus-pub-640.webp 640w, /img/lavori/walrus-pub-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
       <div>
         <p class="lavoro__stato lavoro__stato--online">Online</p>
         <h3><a href="${SITO_WALRUS}" target="_blank" rel="noopener">The Walrus Pub, Melegnano</a></h3>
@@ -370,7 +370,7 @@ function lavoroVero(s) {
   <div class="wrap">
     <p class="occhiello">Un lavoro vero, non un esempio</p>
     <article class="caso caso--breve">
-      <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-sito-640.webp" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
+      <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-pub-640.webp" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
       <div>
         <h2>The Walrus Pub, Melegnano</h2>
         <p>${s.slug === 'ristoranti' ? 'Un locale come il tuo. Ho fatto il sito, curo la scheda Google e ho costruito <a href="/applicazioni/">l’applicazione con cui i clienti ordinano e pagano dal telefono</a>, in uso da settembre 2026.' : 'Ho fatto il sito del locale e curo la sua scheda Google. C’è anche <a href="/applicazioni/">l’applicazione per ordinare dal telefono</a>, in uso da settembre 2026.'}</p>

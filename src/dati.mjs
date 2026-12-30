@@ -15,7 +15,7 @@ export const LINKEDIN = '';
 
 // Dominio vero del sito, con https:// e senza / finale. Esempio: 'https://ildominio.it'
 // Vuoto = si usa l'indirizzo provvisorio di Vercel. Il QR di /visita/ si rifà da solo.
-export const DOMINIO = '';
+export const DOMINIO = 'https://ildipendentedigitale.com';
 
 // true = Google può mostrare il sito. Serve il DOMINIO vero; le anteprime restano nascoste.
-export const GOOGLE = false;
+export const GOOGLE = true;

@@ -62,7 +62,7 @@ const COSA_FA = [
 
 const FAQ = [
   ['Quanto costa?', 'Si paga ogni mese. La cifra dipende da cosa ti serve: scrivimi e te la dico dopo la demo, senza sorprese. La demo intanto è gratis.'],
-  ['Quanto ci vuole?', 'La demo con il tuo nome te la preparo prima, gratis. Se mi dici di sì, il sito è pronto in 7 giorni.'],
+  ['Quanto ci vuole?', 'La demo con il tuo nome te la preparo prima, gratis. Se mi dici di sì, il sito è pronto in 7 giorni. I promemoria e i messaggi automatici li prepariamo insieme subito dopo, sul tuo modo di lavorare.'],
   ['Risponde anche alle telefonate?', 'No. Il dipendente digitale lavora per scritto: sul sito e sui messaggi, per esempio WhatsApp. Chi preferisce chiamare continua a chiamare te, e chi trova occupato può prenotare da solo.'],
   ['E se risponde male a un cliente?', 'Risponde solo con le informazioni che mi dai tu: orari, servizi, come lavori. Si presenta sempre come assistente automatico, così il cliente sa che non sta parlando con te. Se gli chiedono una cosa che non sa, non se la inventa: dice che richiami tu. E prima di partire le risposte le controlli tu, una per una.'],
   ['Dove finiscono i dati dei miei clienti?', 'Restano tuoi e stanno su server in Europa. Servono solo per i tuoi appuntamenti: non li vendo e non li uso per altro.'],
@@ -420,7 +420,7 @@ function sezioniComuni(s) {
       <li><strong>Mi racconti il tuo lavoro</strong><span>Dieci minuti, al telefono, in videochiamata o, se sei a Milano o in Lombardia, di persona.</span></li>
       <li><strong>Ti preparo la tua demo</strong><span>Con il tuo nome, i tuoi servizi e i tuoi orari. Gratis.</span></li>
       <li><strong>La provi sul telefono</strong><span>Prenoti, scrivi, guardi cosa ti arriva. Se ti convince parliamo del prezzo, se no finisce lì.</span></li>
-      <li><strong>In 7 giorni è online</strong><span>Dopo il tuo sì preparo il sito vero. Prima di partire le risposte le controlli tu.</span></li>
+      <li><strong>In 7 giorni è online</strong><span>Dopo il tuo sì preparo il sito vero. Prima di partire le risposte le controlli tu. Subito dopo attiviamo promemoria e messaggi automatici.</span></li>
     </ol>
     <p class="cta-riga"><a class="btn btn--grande" href="#modulo-demo">Preparami la demo gratis</a></p>
   </div>

@@ -3,6 +3,8 @@
   var SETTORI = window.SETTORI || [];
   var trova = function (slug) { for (var i = 0; i < SETTORI.length; i++) if (SETTORI[i].slug === slug) return SETTORI[i]; return SETTORI[0]; };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  // Uguale alla regola nel CSS (cerca "TOCCO")
+  var TOCCO = '(max-width: 760px), (max-width: 1200px) and (orientation: portrait), (hover: none) and (pointer: coarse)';
   var lento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var chat = document.querySelector('.chat');
@@ -35,6 +37,7 @@
     return el;
   }
   function bottoni(lista) {
+    scelte.classList.remove('attesa');
     scelte.innerHTML = '';
     lista.forEach(function (b) {
       var el = document.createElement(b.href ? 'a' : 'button');
@@ -49,7 +52,9 @@
   // L'assistente "scrive" un attimo e poi risponde
   function risponde(htmls, poi) {
     var mio = giro;
-    bottoni([]);
+    // i bottoni restano al loro posto, spenti: se sparissero il telefono cambierebbe forma a ogni tocco
+    scelte.querySelectorAll('button').forEach(function (b) { b.disabled = true; });
+    scelte.classList.add('attesa');
     var i = 0;
     (function prossimo() {
       if (mio !== giro) return;
@@ -105,8 +110,8 @@
     if (!chat) return;
     if (bizEl) bizEl.textContent = s.biz;
     var saluto = 'Ciao! Sono l’assistente automatico di <b>' + esc(s.biz) + '</b>. Come posso aiutarti?';
+    if (subito) { menu(); return; } // il saluto è già nella pagina: non lo ridisegno
     chat.innerHTML = '';
-    if (subito) { msg('lui', saluto); menu(); return; }
     risponde([saluto], menu);
   }
 
@@ -157,33 +162,38 @@
     } else avvia(true);
   }
 
-  // Barra in basso (telefono): compare solo quando i bottoni in alto non si vedono
-  // più, e sparisce sul modulo, dove coprirebbe il bottone di invio.
+  // Barra in basso (telefono): c'è sempre, tranne dove i suoi bottoni ci sono già
+  // (apertura, demo da provare, modulo). Poche zone grandi: così non va e viene.
   var barra = document.querySelector('.barra');
-  var azioni = document.querySelector('.eroe__azioni');
-  var demoSez = document.getElementById('demo');
   if (barra && 'IntersectionObserver' in window) {
-    var vedoAzioni = !!azioni, vedoDemo = false, vedoFilm = false, vedoAltro = 0;
-    var filmSez = document.getElementById('film'), testata = document.querySelector('.testata');
-    var aggiorna = function () {
-      barra.classList.toggle('su', !vedoAzioni && !vedoDemo && !vedoFilm && !vedoAltro);
-      if (testata) testata.classList.toggle('testata--scura', vedoFilm);
-    };
-    if (filmSez) new IntersectionObserver(function (v) { vedoFilm = v[0].isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -88% 0px' }).observe(filmSez);
-    if (azioni) new IntersectionObserver(function (v) { vedoAzioni = v[0].isIntersecting; aggiorna(); }).observe(azioni);
-    if (demoSez) new IntersectionObserver(function (v) { vedoDemo = v[0].isIntersecting; aggiorna(); }, { rootMargin: '0px 0px -30% 0px' }).observe(demoSez);
-    // Si toglie anche quando coprirebbe i bottoni della demo nel telefono
-    // o quando sullo schermo ci sono già gli stessi bottoni (fine film, ultime domande)
     var dentro = new Set();
-    var ossAltro = new IntersectionObserver(function (v) {
+    var ossBarra = new IntersectionObserver(function (v) {
       v.forEach(function (e) { if (e.isIntersecting) dentro.add(e.target); else dentro.delete(e.target); });
-      vedoAltro = dentro.size; aggiorna();
-    });
-    document.querySelectorAll('.chat__scelte, .film__azioni, .ultimo__azioni').forEach(function (el) { ossAltro.observe(el); });
-    aggiorna();
+      barra.classList.toggle('su', !dentro.size);
+    }, { rootMargin: '0px 0px -25% 0px' });
+    var zone = document.querySelectorAll('.film, .eroe, #demo');
+    zone.forEach(function (el) { ossBarra.observe(el); });
+    if (!zone.length) barra.classList.add('su');
   } else if (barra) barra.classList.add('su');
 
-  // ---- Film a scorrimento: lo scroll decide il punto del video ----
+  // iPhone: senza un ascoltatore di tocco i bottoni non mostrano di essere premuti
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
+  // Sul telefono alcune parti lunghe si aprono con un tocco
+  document.querySelectorAll('.apri').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var el = document.getElementById(b.getAttribute('aria-controls'));
+      el.classList.add('aperto');
+      b.hidden = true;
+      var primo = el.querySelector('summary') || el;
+      if (primo === el) el.tabIndex = -1;
+      primo.focus({ preventScroll: true });
+    });
+  });
+
+  // ---- Film della home. Col mouse lo scorrimento decide il punto del video.
+  // Su telefoni e tablet no: iPhone non riesce a cercare i fotogrammi mentre scorri e l'immagine scatta.
+  // Lì il film parte da solo, una volta, e si ferma sull'agenda piena.
   (function () {
     var sez = document.getElementById('film');
     if (!sez) return;
@@ -193,12 +203,30 @@
       caps.forEach(function (c) { oc.observe(c); });
     } else caps.forEach(function (c) { c.classList.add('dentro'); });
     var video = sez.querySelector('.film__video');
+    var tocco = window.matchMedia(TOCCO).matches;
+    var testata = document.querySelector('.testata');
+    if (testata && !tocco && 'IntersectionObserver' in window) new IntersectionObserver(function (v) { testata.classList.toggle('testata--scura', v[0].isIntersecting); }, { rootMargin: '0px 0px -88% 0px' }).observe(sez);
     var mobile = window.matchMedia('(max-width: 760px), (max-width: 1200px) and (orientation: portrait)').matches;
     if (lento) return; // con "riduci movimento" resta il fermo immagine
     // Rete lenta o "risparmio dati": resta il fermo immagine, il sito va veloce lo stesso
     var rete = navigator.connection || {};
     if (rete.saveData || /(^|-)(2g|3g)$/.test(rete.effectiveType || '')) return;
     var src = mobile ? video.dataset.srcMobile : video.dataset.src;
+    if (tocco) {
+      // Si vede solo quando sta girando davvero: col risparmio energetico iPhone lo blocca e resta la foto
+      video.addEventListener('playing', function () { video.classList.add('pronto'); }, { once: true });
+      var parti = function () {
+        video.src = src;
+        var p = video.play(); if (p && p.catch) p.catch(function () {});
+        // fuori dallo schermo non consuma batteria
+        if ('IntersectionObserver' in window) new IntersectionObserver(function (v) {
+          if (!v[0].isIntersecting) video.pause();
+          else if (!video.ended && video.paused) { var q = video.play(); if (q && q.catch) q.catch(function () {}); }
+        }).observe(video);
+      };
+      if (document.readyState === 'complete') parti(); else window.addEventListener('load', parti, { once: true });
+      return;
+    }
     var pronto = false, voluto = 0, inCorso = false;
     var mostra = function () { pronto = true; video.classList.add('pronto'); segui(); };
     // Scarico tutto il video in memoria (così avanti e indietro è fluido),
@@ -212,8 +240,6 @@
     }
     if (document.readyState === 'complete') setTimeout(scarica, 100);
     else window.addEventListener('load', function () { setTimeout(scarica, 100); }, { once: true });
-    // iPhone: il primo tocco "sblocca" il video
-    window.addEventListener('touchstart', function () { var p = video.play(); if (p && p.then) p.then(function () { video.pause(); }).catch(function () {}); }, { once: true, passive: true });
     function avanzamento() {
       var r = sez.getBoundingClientRect();
       var corsa = sez.offsetHeight - window.innerHeight;

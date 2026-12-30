@@ -30,7 +30,7 @@ if (!NOINDEX && SITE.endsWith('.vercel.app')) {
   process.exit(1);
 }
 if (!NOINDEX && (!PIVA || !EMAIL)) console.warn('Attenzione: il sito va su Google ma in fondo mancano ancora P.IVA o email (src/dati.mjs).');
-const V = '14'; // cambia per svuotare la cache di css/js
+const V = '15'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 // Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
 // La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.
@@ -146,6 +146,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="twitter:description" content="${esc(descrizione)}">
 <meta name="twitter:image" content="${SITE}/img/og.jpg?v=2">
 <meta name="theme-color" content="#0d1320">
+<meta name="color-scheme" content="dark">
+<style>html{background:#0d1320}</style>
 <link rel="icon" href="/img/icona-48.png?v=2" type="image/png" sizes="48x48">
 <link rel="icon" href="/img/icona-192.png?v=2" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png?v=2">
@@ -434,12 +436,13 @@ function sezioniComuni(s) {
       <h2>Ciao, sono Eros Allonato</h2>
       <p>Per più di dieci anni ho lavorato dentro le aziende, non davanti a un computer: magazzini, consegne, squadre da coordinare, clienti da seguire, problemi da risolvere entro sera.</p>
       <p>Oggi uso la tecnologia per sistemare proprio quei problemi nelle piccole attività: le richieste perse, gli appuntamenti dimenticati, i clienti che non tornano. Prima capisco come lavori, poi costruisco.</p>
-      <ul class="chi__percorso">
+      <ul class="chi__percorso ripiega" id="percorso">
         <li><strong>Logistica</strong><span>DHL, Amazon, Sielte: ordini, consegne, pianificazione</span></li>
         <li><strong>Gestione</strong><span>Manager di deposito da Mondo Convenienza, poi responsabile di commessa in Coopservice: persone, clienti, cantieri</span></li>
         <li><strong>Assistenza</strong><span>In Expedia ho aiutato hotel e strutture a usare prenotazioni e programmi</span></li>
         <li><strong>Oggi</strong><span>Siti, prenotazioni e Google per attività e professionisti, da Milano in tutta Italia</span></li>
       </ul>
+      <button class="apri" type="button" aria-controls="percorso" aria-expanded="false">Dove ho lavorato prima</button>
       <p>Dietro non c’è un’agenzia: il numero è il mio, e se hai un dubbio ti rispondo io. Ti faccio vedere tutto in videochiamata e, se sei a Milano o in Lombardia, passo da te.</p>
       <p class="chi__contatti"><a class="btn btn--wa" href="${wa('Ciao Eros, vorrei parlarti del mio lavoro')}" rel="noopener">Scrivimi su WhatsApp</a> <a class="link" href="tel:+${WHATSAPP}">o chiama ${TELEFONO}</a></p>
     </div>
@@ -449,10 +452,14 @@ function sezioniComuni(s) {
 
 function faq(extra = [], brevi = false) {
   const tutte = [...extra, ...(brevi ? FAQ_BREVI : FAQ)];
+  const PRIME = 6; // sul telefono le altre si aprono con un tocco
+  const voce = ([q, r]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`;
   return `<section class="sezione sezione--chiara" id="domande">
   <div class="wrap wrap--stretto">
     <h2>${brevi ? 'Le tue domande' : 'Le domande che mi fanno tutti'}</h2>
-    ${tutte.map(([q, r]) => `<details class="faq"><summary>${esc(q)}</summary><p>${esc(r)}</p></details>`).join('')}
+    ${tutte.slice(0, PRIME).map(voce).join('')}
+    ${tutte.length > PRIME + 2 ? `<div class="ripiega" id="altre-domande">${tutte.slice(PRIME).map(voce).join('')}</div>
+    <button class="apri" type="button" aria-controls="altre-domande" aria-expanded="false">Altre ${tutte.length - PRIME} domande</button>` : tutte.slice(PRIME).map(voce).join('')}
     ${brevi ? '<p><a class="link" href="/#domande">Tutte le altre domande →</a></p>' : ''}
     <div class="ultimo">
       <p><strong>Ancora un dubbio?</strong> Chiedimelo, non costa niente.</p>
@@ -512,7 +519,7 @@ function modulo(attivo) {
 
 function hero({ titolo, sottotitolo, attivo, occhiello, conChips, livello = 'h1' }) {
   const s = SETTORI.find((x) => x.slug === attivo) || SETTORI[0];
-  return `<section class="eroe">
+  return `<section class="eroe${livello === 'h2' ? ' eroe--prova' : ''}">
   <div class="wrap eroe__in">
     <div class="eroe__testo">
       <p class="occhiello">${esc(occhiello)}</p>
@@ -558,9 +565,9 @@ const CAPITOLI = [
 function film() {
   return `<section class="film" id="film" aria-label="Come lavora mentre sei chiuso">
   <div class="film__palco" aria-hidden="true">
-    <picture class="film__poster"><source media="(max-width: 760px), (max-width: 1200px) and (orientation: portrait)" srcset="/video/film-mobile-poster.jpg"><img src="/video/film-poster.jpg" alt="" fetchpriority="high" decoding="async"></picture>
-    <video class="film__video" muted playsinline preload="none"
-      data-src="/video/film.mp4?v=2" data-src-mobile="/video/film-mobile.mp4?v=2"></video>
+    <picture class="film__poster"><source media="(max-width: 760px), (max-width: 1200px) and (orientation: portrait)" srcset="/video/film-mobile-poster.jpg?v=3"><img src="/video/film-poster.jpg" alt="" fetchpriority="high" decoding="async"></picture>
+    <video class="film__video" muted playsinline disablepictureinpicture preload="none" tabindex="-1"
+      data-src="/video/film.mp4?v=2" data-src-mobile="/video/film-mobile.mp4?v=3"></video>
     <div class="film__velo"></div>
   </div>
   <div class="film__capitoli">

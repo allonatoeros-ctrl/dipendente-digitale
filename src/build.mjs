@@ -263,6 +263,7 @@ function lavoriFatti() {
           <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano” (rilevato il 30 novembre)</span></li>
         </ul>
         <p class="caso__nota">Numeri dalla scheda Google del locale. Non sono tutti merito mio, ma si vede la direzione.</p>
+        <p><a class="link" href="/walrus/">Guarda tutto il lavoro →</a></p>
       </div>
     </article>
     <div class="lavori lavori--due">
@@ -378,7 +379,7 @@ function lavoroVero(s) {
           <li><strong>+62%</strong><span>visualizzazioni settimanali della scheda Google in un mese</span></li>
           <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano” (30 novembre)</span></li>
         </ul>
-        <p><a class="link" href="/#lavori">Guarda tutti i lavori →</a></p>
+        <p><a class="link" href="/walrus/">Guarda tutto il lavoro →</a></p>
       </div>
     </article>
   </div>
@@ -682,6 +683,78 @@ function paginaApplicazioni() {
 </section>` + piede({ settori: false });
 }
 
+// Il caso del Walrus per intero: solo numeri e fatti già verificati, nessuna frase attribuita al cliente
+const CASO = { slug: 'walrus', chip: 'The Walrus Pub', chi: 'ristoranti e pub', seoTitolo: 'The Walrus Pub: sito, scheda Google e ordini' };
+function paginaWalrus() {
+  const scrivimi = wa('Ciao Eros, ho visto il lavoro del Walrus e vorrei parlarti della mia attività');
+  return head({
+    titolo: CASO.seoTitolo,
+    ogTitolo: 'The Walrus Pub · Un lavoro del Dipendente Digitale',
+    descrizione: 'Cosa ho fatto per The Walrus Pub di Melegnano: il sito, la scheda Google e Walbox per ordinare dal telefono. Con i numeri, e cosa vogliono dire.',
+    path: `/${CASO.slug}/`,
+    grafo: [ATTIVITA, EROS, briciole(CASO)],
+  }) + `
+<section class="eroe">
+  <div class="wrap eroe__in">
+    <div class="eroe__testo">
+      <p class="occhiello">Un lavoro vero, dall’inizio alla fine</p>
+      <h1>The Walrus Pub, Melegnano</h1>
+      <p class="eroe__sotto">Un pub con cucina e cocktail bar. Ho fatto il sito, curo la scheda Google e ho costruito l’applicazione per ordinare dal telefono.</p>
+      <div class="eroe__azioni">
+        <a class="btn btn--grande" href="#numeri">Guarda i numeri</a>
+        <a class="btn btn--vetro" href="${SITO_WALRUS}" target="_blank" rel="noopener">Apri il sito ↗</a>
+      </div>
+    </div>
+    <div class="caso__foto">${fotoLavoro('walrus-pub', 'The Walrus Pub: la pagina iniziale del sito', '')}</div>
+  </div>
+</section>
+
+<section class="sezione sezione--chiara" id="numeri">
+  <div class="wrap">
+    <p class="occhiello">La scheda Google</p>
+    <h2>Più persone vedono il locale</h2>
+    <div class="caso">
+      <ul class="caso__numeri">
+        <li><strong>+62%</strong><span>visualizzazioni settimanali della scheda Google in un mese: da 464 a 754</span></li>
+        <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano”, rilevato il 30 novembre</span></li>
+      </ul>
+      <div>
+        <h3>Cosa curo</h3>
+        <p>Foto, orari, post e descrizione. Sono le cose che uno guarda prima di decidere dove andare la sera.</p>
+        <p class="caso__nota">I numeri vengono dalla scheda Google del locale. Non sono tutti merito mio, e la posizione su Maps cambia nel tempo e da dove cerchi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sezione" id="lavoro">
+  <div class="wrap">
+    <h2>Cosa ho costruito</h2>
+    <article class="caso">
+      <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener">${fotoLavoro('walrus-pub', 'Il sito del Walrus')}</a>
+      <div>
+        <h3>Il sito</h3>
+        <p>Cocktail bar, aperitivo e cucina, tutto in una pagina. Il tavolo si prenota su WhatsApp.</p>
+        <p><a class="link" href="${SITO_WALRUS}" target="_blank" rel="noopener">Apri il sito del Walrus ↗</a></p>
+      </div>
+    </article>
+    <article class="caso caso--app">
+      <div>
+        <h3>Walbox, gli ordini dal telefono</h3>
+        <p>Il cliente ordina e paga dal telefono, la cucina riceve le comande su uno schermo. È in uso ogni giorno da settembre 2026.</p>
+        <p class="caso__nota">Nella foto gli ordini e i nomi sono di esempio.</p>
+        <p><a class="link" href="/applicazioni/">Guarda come funziona Walbox →</a></p>
+      </div>
+      <a class="caso__foto" href="/applicazioni/">${fotoLavoro('walbox-cucina', 'Walbox: lo schermo della cucina con gli ordini')}</a>
+    </article>
+    <div class="ultimo">
+      <p><strong>Hai un locale o un’attività?</strong> Raccontami come lavori. Ti rispondo io, in giornata.</p>
+      <p class="ultimo__azioni"><a class="btn btn--wa" href="${scrivimi}" rel="noopener">Scrivimi su WhatsApp</a> <a class="btn btn--vetro" href="/#demo">Preparami la demo gratis</a></p>
+    </div>
+  </div>
+</section>` + piede({ settori: false });
+}
+
 function pagina404() {
   return head({ titolo: 'Pagina non trovata · Il Dipendente Digitale', descrizione: 'Questa pagina non esiste.', path: '/404.html', noindex: true }) + `
 <section class="sezione">
@@ -750,12 +823,13 @@ scrivi('img/qr-sito.svg', await QRCode.toString(`${SITE}/`, { type: 'svg', error
 scrivi('index.html', home());
 for (const s of SETTORI) scrivi(`${s.slug}/index.html`, paginaSettore(s));
 scrivi(`${APP.slug}/index.html`, paginaApplicazioni());
+scrivi(`${CASO.slug}/index.html`, paginaWalrus());
 scrivi('404.html', pagina404());
 scrivi('privacy/index.html', paginaPrivacy());
 scrivi('visita/index.html', paginaVisita());
 // robots: Google deve poter leggere le pagine per vedere il noindex
 scrivi('robots.txt', NOINDEX ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-scrivi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...SETTORI.map((s) => `/${s.slug}/`), `/${APP.slug}/`, '/privacy/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${OGGI}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+scrivi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...SETTORI.map((s) => `/${s.slug}/`), `/${APP.slug}/`, `/${CASO.slug}/`, '/privacy/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${OGGI}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 const intestazioni = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },

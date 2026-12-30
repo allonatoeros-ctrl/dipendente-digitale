@@ -8,6 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import QRCode from 'qrcode';
 import { SETTORI, WHATSAPP, TELEFONO } from './settori.mjs';
+import { MESTIERI } from './mestieri.mjs';
 import { PIVA, EMAIL, LINKEDIN, DOMINIO, GOOGLE } from './dati.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -77,8 +78,8 @@ const FAQ = [
   ['E se poi non mi piace?', 'Non paghi. La demo è gratis e senza impegno.'],
 ];
 
-// Sulle pagine mestiere bastano queste: le altre domande sono del mestiere
-const FAQ_BREVI = FAQ.filter(([q]) => ['Quanto costa?', 'E se risponde male a un cliente?', 'E se un giorno smetto?'].includes(q));
+// Sulle pagine mestiere basta questa: le altre domande sono del mestiere
+const FAQ_BREVI = FAQ.filter(([q]) => ['Quanto costa?'].includes(q));
 
 // ---- Dati strutturati per Google ----
 // Zona come sul sito: "Milano e tutta Italia". Solo la città, nessun indirizzo.
@@ -89,7 +90,7 @@ const ZONA = [
 const DESCRIZIONE = 'Siti con prenotazioni online e assistenti automatici per piccole attività e professionisti: rispondono ai clienti, prendono gli appuntamenti e mandano i promemoria. Milano e tutta Italia.';
 const ATTIVITA = {
   '@type': 'ProfessionalService', '@id': `${SITE}/#attivita`, name: 'Il Dipendente Digitale',
-  description: DESCRIZIONE, url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=2`, logo: `${SITE}/img/icona-512.png?v=2`, telephone: TELEFONO,
+  description: DESCRIZIONE, url: `${SITE}/`, image: `${SITE}/img/og.jpg?v=3`, logo: `${SITE}/img/icona-512.png?v=2`, telephone: TELEFONO,
   address: { '@type': 'PostalAddress', addressLocality: 'Milano', addressRegion: 'MI', addressCountry: 'IT' },
   areaServed: ZONA, knowsLanguage: 'it', founder: { '@id': `${SITE}/#eros` },
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: TELEFONO, url: `https://wa.me/${WHATSAPP}`, availableLanguage: 'Italian', areaServed: 'IT' },
@@ -136,7 +137,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}${path}">
 <meta property="og:locale" content="it_IT">
-<meta property="og:image" content="${SITE}/img/og.jpg?v=2">
+<meta property="og:image" content="${SITE}/img/og.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/jpeg">
@@ -144,7 +145,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(ogTitolo || titolo)}">
 <meta name="twitter:description" content="${esc(descrizione)}">
-<meta name="twitter:image" content="${SITE}/img/og.jpg?v=2">
+<meta name="twitter:image" content="${SITE}/img/og.jpg?v=3">
 <meta name="theme-color" content="#0d1320">
 <link rel="icon" href="/img/icona-48.png?v=2" type="image/png" sizes="48x48">
 <link rel="icon" href="/img/icona-192.png?v=2" type="image/png" sizes="192x192">
@@ -349,17 +350,19 @@ const cosaFaBreve = (s) => `
 <section class="sezione" id="cosa-fa">
   <div class="wrap">
     <h2>Cosa fa per ${esc(s.chi)}</h2>
-    <p class="in-breve">${COSA_FA.map(([, t]) => esc(t)).join(' · ')}</p>
-    <p><a class="link" href="/#cosa-fa">Leggi cosa fa, punto per punto →</a></p>
+    <div class="griglia3 griglia3--servizi">
+      ${MESTIERI[s.slug].fa.map(([t, d]) => `<article class="servizio"><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}
+    </div>
   </div>
 </section>`;
-const passiBrevi = () => `
+const passiBrevi = (s) => `
 <section class="sezione sezione--chiara" id="come-funziona">
   <div class="wrap chi" id="chi-sono">
     <div class="chi__cornice"><img class="chi__foto" src="/img/eros.jpg" width="400" height="400" alt="Eros Allonato" loading="lazy"></div>
     <div>
       <h2>Lo preparo io, Eros</h2>
-      <p>Mi racconti come lavori in dieci minuti, ti preparo la demo con il tuo nome e la provi sul telefono. Se ti convince, in 7 giorni il sito è online. Se no, finisce lì.</p>
+      <p>${esc(MESTIERI[s.slug].prepara)}</p>
+      <p>Se ti convince, in 7 giorni il sito è online.</p>
       <p><a class="link" href="/#chi-sono">Chi sono e come lavoro →</a></p>
     </div>
   </div>
@@ -374,7 +377,7 @@ function lavoroVero(s) {
       <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-pub-640.webp" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
       <div>
         <h2>The Walrus Pub, Melegnano</h2>
-        <p>${s.slug === 'ristoranti' ? 'Un locale come il tuo. Ho fatto il sito, curo la scheda Google e ho costruito <a href="/applicazioni/">l’applicazione con cui i clienti ordinano e pagano dal telefono</a>, in uso da settembre 2026.' : 'Ho fatto il sito del locale e curo la sua scheda Google. C’è anche <a href="/applicazioni/">l’applicazione per ordinare dal telefono</a>, in uso da settembre 2026.'}</p>
+        <p>${MESTIERI[s.slug].walrus}</p>
         <ul class="caso__numeri">
           <li><strong>+62%</strong><span>visualizzazioni settimanali della scheda Google in un mese</span></li>
           <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano” (30 novembre)</span></li>
@@ -462,13 +465,13 @@ function faq(extra = [], brevi = false) {
 </section>`;
 }
 
-function modulo(attivo) {
+function modulo(attivo, titolo = 'Ti preparo la demo con il nome della tua attività', testo = 'Rispondi a quattro domande: la richiesta mi arriva subito e si apre WhatsApp con il messaggio già pronto. Ti rispondo io, in giornata.') {
   return `<section class="sezione demo" id="demo">
   <div class="wrap demo__in">
     <div>
       <p class="occhiello">Demo gratis</p>
-      <h2>Ti preparo la demo con il nome della tua attività</h2>
-      <p>Rispondi a quattro domande: la richiesta mi arriva subito e si apre WhatsApp con il messaggio già pronto. Ti rispondo io, in giornata.</p>
+      <h2>${esc(titolo)}</h2>
+      <p>${esc(testo)}</p>
       <ul class="garanzie">
         <li><strong>Demo gratis</strong>Se non ti serve, finisce lì e non paghi niente.</li>
         <li><strong>Tutto resta tuo</strong>Il sito e i contatti dei tuoi clienti sono tuoi.</li>
@@ -535,7 +538,8 @@ function hero({ titolo, sottotitolo, attivo, occhiello, conChips, livello = 'h1'
 }
 
 function altriMestieri(escludi) {
-  const altri = SETTORI.filter((x) => x.slug !== escludi);
+  // Sulle pagine mestiere solo i tre più vicini: gli altri sono nel piede
+  const altri = escludi ? MESTIERI[escludi].affini.map((a) => SETTORI.find((x) => x.slug === a)) : SETTORI;
   return `<section class="sezione" id="mestieri">
   <div class="wrap">
     <p class="occhiello">${escludi ? 'Lo preparo anche per' : 'Per ogni mestiere'}</p>
@@ -612,7 +616,7 @@ function paginaSettore(s) {
     sottotitolo: s.sottotitolo,
     attivo: s.slug,
     conChips: false,
-  }) + problemiMestiere(s) + giornata(s) + demoMestiere(s) + cosaFaBreve(s) + lavoroVero(s) + passiBrevi() + modulo(s.slug) + faq(s.obiezioni, true) + altriMestieri(s.slug) + piede();
+  }) + problemiMestiere(s) + giornata(s) + demoMestiere(s) + cosaFaBreve(s) + lavoroVero(s) + passiBrevi(s) + modulo(s.slug, MESTIERI[s.slug].modTitolo, MESTIERI[s.slug].modTesto) + faq(s.obiezioni, true) + altriMestieri(s.slug) + piede();
 }
 
 // Le applicazioni: qui non c'è la demo gratis pronta, si parte da una chiacchierata

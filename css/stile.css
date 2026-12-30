@@ -350,3 +350,9 @@ html:not(.js) .modulo label, html:not(.js) .modulo button[type=submit] { display
 .visita__mestieri { display: grid; gap: 10px; margin: 20px 0 40px; }
 .visita__qr { display: block; width: 220px; height: 220px; border-radius: 12px; margin: 16px 0 24px; }
 .visita__azioni .btn { width: 100%; }
+
+/* 30/12: applicazioni. Testo a sinistra e foto a destra; sul telefono la foto resta sotto */
+.caso--app { margin-top: 72px; }
+.caso h3 a { color: #fff; text-decoration: none; }
+.caso h3 a[target]::after { content: " ↗"; color: var(--corallo); font-size: .8em; }
+.caso .occhiello { color: var(--corallo); }

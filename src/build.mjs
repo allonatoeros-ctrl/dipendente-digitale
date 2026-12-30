@@ -13,7 +13,7 @@ if (!NOINDEX && !process.env.SITE_URL) {
   process.exit(1);
 }
 const SITE = process.env.SITE_URL || 'https://dipendente-digitale-nine.vercel.app';
-const V = '11'; // cambia per svuotare la cache di css/js
+const V = '12'; // cambia per svuotare la cache di css/js
 const OGGI = new Date().toISOString().slice(0, 10);
 // Dove si salvano le richieste del modulo: database Supabase a Francoforte (UE).
 // La chiave "publishable" è fatta per stare nel sito: permette solo di aggiungere una richiesta, non di leggerle.
@@ -130,6 +130,7 @@ ${grafo.length ? ld(grafo) : ''}
     </a>
     <nav class="menu" aria-label="Menu">
       <a href="/#lavori">Lavori</a>
+      <a href="/applicazioni/">Applicazioni</a>
       <a href="${ancora('cosa-fa')}">Cosa fa</a>
       <a href="${ancora('come-funziona')}">Come funziona</a>
       <a href="${ancora('chi-sono')}">Chi sono</a>
@@ -156,6 +157,7 @@ function piede({ settori = true } = {}) {
     </div>
     <nav class="piede__mestieri" aria-label="Per mestiere">
       ${SETTORI.map((s) => `<a href="/${s.slug}/">${esc(s.chip)}</a>`).join('')}
+      <a href="/applicazioni/">Applicazioni su misura</a>
     </nav>
   </div>
   <div class="wrap piede__zona">Lavoro con attività in tutta Italia, in videochiamata. Se sei a Milano o in Lombardia passo anche da te: basta un messaggio.</div>
@@ -204,6 +206,10 @@ const DEMO_MESTIERE = [
   { img: 'demo-pilates', nome: 'Studio pilates', cosa: 'Calendario delle lezioni, prima lezione di prova e area per le clienti.' },
 ];
 
+const SITO_WALRUS = 'https://walrus.walbox.app/walrus';
+const WALBOX = 'https://walrus.walbox.app';
+const fotoLavoro = (img, alt, altro = ' loading="lazy"') => `<img src="/img/lavori/${img}-640.webp" srcset="/img/lavori/${img}-640.webp 640w, /img/lavori/${img}-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="640" height="397" alt="${esc(alt)}"${altro}>`;
+
 function lavoriFatti() {
   return `
 <section class="sezione" id="lavori">
@@ -211,11 +217,11 @@ function lavoriFatti() {
     <p class="occhiello">Lavori veri, non esempi</p>
     <h2>Siti che ho già fatto</h2>
     <article class="caso">
-      <a class="caso__foto" href="https://walrus.walbox.app" target="_blank" rel="noopener"><img src="/img/lavori/walrus-640.webp" srcset="/img/lavori/walrus-640.webp 640w, /img/lavori/walrus-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="640" height="397" alt="The Walrus Pub: il menu per ordinare dal telefono" loading="lazy"></a>
+      <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-sito-640.webp" srcset="/img/lavori/walrus-sito-640.webp 640w, /img/lavori/walrus-sito-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 50vw" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
       <div>
-        <p class="lavoro__stato lavoro__stato--online">In uso ogni giorno da settembre 2026</p>
-        <h3>The Walrus Pub, Melegnano</h3>
-        <p>I clienti ordinano e pagano dal telefono, la cucina riceve le comande su uno schermo. Poi il sito del locale, il menu digitale, il negozio di Natale e la cura della scheda Google: foto, orari, post, descrizione.</p>
+        <p class="lavoro__stato lavoro__stato--online">Online</p>
+        <h3><a href="${SITO_WALRUS}" target="_blank" rel="noopener">The Walrus Pub, Melegnano</a></h3>
+        <p>Il sito del locale: cocktail bar, aperitivo, cucina e il tavolo che si prenota su WhatsApp. In più curo la scheda Google: foto, orari, post, descrizione.</p>
         <ul class="caso__numeri">
           <li><strong>+62%</strong><span>visualizzazioni settimanali della scheda Google in un mese (da 464 a 754)</span></li>
           <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano” (rilevato il 30 novembre)</span></li>
@@ -234,6 +240,16 @@ function lavoriFatti() {
       </article>`;
       }).join('')}
     </div>
+    <article class="caso caso--app">
+      <div>
+        <p class="occhiello">Non solo siti</p>
+        <h3>Faccio anche applicazioni</h3>
+        <p>Per il Walrus ho costruito anche Walbox: i clienti ordinano e pagano dal telefono, la cucina riceve le comande su uno schermo. È in uso ogni giorno da settembre 2026.</p>
+        <p class="caso__nota">Nella foto gli ordini e i nomi sono di esempio.</p>
+        <p><a class="link" href="/applicazioni/">Guarda come funziona →</a></p>
+      </div>
+      <a class="caso__foto" href="/applicazioni/">${fotoLavoro('walbox-cucina', 'Walbox: lo schermo della cucina con gli ordini')}</a>
+    </article>
     <h3 class="lavori__sotto">Demo già pronte, mestiere per mestiere</h3>
     <p class="lavori__intro">Sono siti veri che ho costruito, con nomi e foto di esempio. La tua sarà così, con il tuo nome.</p>
     <div class="lavori">
@@ -255,10 +271,10 @@ function lavoroVero() {
   <div class="wrap">
     <p class="occhiello">Un lavoro vero, non un esempio</p>
     <article class="caso caso--breve">
-      <a class="caso__foto" href="https://walrus.walbox.app" target="_blank" rel="noopener"><img src="/img/lavori/walrus-640.webp" width="640" height="397" alt="The Walrus Pub: il menu per ordinare dal telefono" loading="lazy"></a>
+      <a class="caso__foto" href="${SITO_WALRUS}" target="_blank" rel="noopener"><img src="/img/lavori/walrus-sito-640.webp" width="640" height="397" alt="The Walrus Pub: la pagina iniziale del sito" loading="lazy"></a>
       <div>
         <h2>The Walrus Pub, Melegnano</h2>
-        <p>Da settembre 2026 i clienti ordinano e pagano dal telefono, e curo io la scheda Google del locale.</p>
+        <p>Ho fatto il sito del locale e curo la sua scheda Google. C’è anche <a href="/applicazioni/">l’applicazione per ordinare dal telefono</a>, in uso da settembre 2026.</p>
         <ul class="caso__numeri">
           <li><strong>+62%</strong><span>visualizzazioni settimanali della scheda Google in un mese</span></li>
           <li><strong>1°</strong><span>su Google Maps cercando “pub Melegnano” (30 novembre)</span></li>
@@ -497,6 +513,74 @@ function paginaSettore(s) {
   }) + sezioniComuni({ ...s, inPagina: true, gente: ['fisioterapisti', 'studi-medici'].includes(s.slug) ? 'pazienti' : 'clienti' }) + lavoroVero() + modulo(s.slug) + faq(s.obiezioni) + altriMestieri(s.slug) + piede();
 }
 
+// Le applicazioni: qui non c'è la demo gratis pronta, si parte da una chiacchierata
+const APP = { slug: 'applicazioni', chip: 'Applicazioni', chi: 'attività e locali', seoTitolo: 'Applicazioni su misura per attività e locali' };
+function paginaApplicazioni() {
+  const scrivimi = wa('Ciao Eros, vorrei parlarti di un’applicazione per la mia attività');
+  return head({
+    titolo: APP.seoTitolo,
+    ogTitolo: 'Il Dipendente Digitale · Applicazioni su misura',
+    descrizione: 'Applicazioni che si aprono dal telefono, senza scaricare niente: ordini, pagamenti, schermo per la cucina. Guarda Walbox, in uso al Walrus Pub.',
+    path: `/${APP.slug}/`,
+    grafo: [ATTIVITA, EROS, { ...servizioLd(APP), serviceType: 'Applicazione web su misura' }, briciole(APP)],
+  }) + `
+<section class="eroe">
+  <div class="wrap eroe__in">
+    <div class="eroe__testo">
+      <p class="occhiello">Applicazioni su misura</p>
+      <h1>Quando un sito non basta, costruisco l’applicazione.</h1>
+      <p class="eroe__sotto">Uno strumento fatto sul tuo modo di lavorare. Si apre dal telefono, dal tablet o dal computer, senza scaricare niente.</p>
+      <div class="eroe__azioni">
+        <a class="btn btn--grande" href="${scrivimi}" rel="noopener">Raccontami cosa ti serve</a>
+        <a class="btn btn--vetro" href="#walbox">Guarda un esempio vero</a>
+      </div>
+    </div>
+    <div class="caso__foto">${fotoLavoro('walbox-cucina', 'Walbox: lo schermo della cucina con gli ordini da preparare', '')}</div>
+  </div>
+</section>
+
+<section class="sezione sezione--chiara" id="walbox">
+  <div class="wrap">
+    <p class="occhiello">Un’applicazione vera, in uso ogni giorno</p>
+    <h2>Walbox, per The Walrus Pub</h2>
+    <p class="in-breve">Il pub di Melegnano la usa da settembre 2026 per prendere gli ordini della cucina. Dal cliente al bancone, tutto passa da qui.</p>
+    <article class="caso">
+      <a class="caso__foto" href="${WALBOX}" target="_blank" rel="noopener">${fotoLavoro('walbox-menu', 'Walbox: il menu del Walrus sul telefono')}</a>
+      <div>
+        <p class="lavoro__stato lavoro__stato--online">Quello che vede il cliente</p>
+        <h3>Ordina e paga dal telefono</h3>
+        <p>Apre il menu, sceglie, scrive le note per la cucina e paga online o al banco. Poi segue l’ordine e sa quando è pronto.</p>
+        <p><a class="link" href="${WALBOX}" target="_blank" rel="noopener">Apri Walbox ↗</a></p>
+      </div>
+    </article>
+    <article class="caso caso--app">
+      <div>
+        <p class="lavoro__stato lavoro__stato--online">Quello che vede chi lavora</p>
+        <h3>La cucina ha tutto su uno schermo</h3>
+        <p>Ordini in fila, tempi, note e allergeni in evidenza. Chi è al banco vede cosa c’è da incassare e cosa è pronto da consegnare.</p>
+        <p class="caso__nota">Nella foto gli ordini e i nomi sono di esempio.</p>
+      </div>
+      <div class="caso__foto">${fotoLavoro('walbox-cucina', 'Walbox: la coda degli ordini, con note e allergeni')}</div>
+    </article>
+  </div>
+</section>
+
+<section class="sezione" id="quando-serve">
+  <div class="wrap">
+    <h2>Sito o applicazione?</h2>
+    <div class="griglia3 griglia3--servizi">
+      <article class="servizio"><h3>Basta un sito</h3><p>Se vuoi farti trovare, rispondere ai clienti e prendere appuntamenti. È il caso più comune, e lo vedi nella <a href="/">pagina principale</a>.</p></article>
+      <article class="servizio"><h3>Serve un’applicazione</h3><p>Se clienti e collaboratori devono lavorare sulla stessa cosa nello stesso momento: ordini, comande, pagamenti, magazzino, turni.</p></article>
+      <article class="servizio"><h3>Non lo sai</h3><p>Raccontami come lavori oggi. Se ti basta un sito, te lo dico.</p></article>
+    </div>
+    <div class="ultimo">
+      <p><strong>Hai in mente qualcosa?</strong> Scrivimi due righe, anche confuse. Ti rispondo io, in giornata.</p>
+      <p class="ultimo__azioni"><a class="btn btn--wa" href="${scrivimi}" rel="noopener">Scrivimi su WhatsApp</a> <a class="btn btn--vetro" href="/#lavori">Guarda tutti i lavori</a></p>
+    </div>
+  </div>
+</section>` + piede({ settori: false });
+}
+
 function pagina404() {
   return head({ titolo: 'Pagina non trovata · Il Dipendente Digitale', descrizione: 'Questa pagina non esiste.', path: '/404.html', noindex: true }) + `
 <section class="sezione">
@@ -561,12 +645,13 @@ function scrivi(rel, html) {
 
 scrivi('index.html', home());
 for (const s of SETTORI) scrivi(`${s.slug}/index.html`, paginaSettore(s));
+scrivi(`${APP.slug}/index.html`, paginaApplicazioni());
 scrivi('404.html', pagina404());
 scrivi('privacy/index.html', paginaPrivacy());
 scrivi('visita/index.html', paginaVisita());
 // robots: Google deve poter leggere le pagine per vedere il noindex
 scrivi('robots.txt', NOINDEX ? 'User-agent: *\nAllow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
-scrivi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...SETTORI.map((s) => `/${s.slug}/`), '/privacy/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${OGGI}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+scrivi('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', ...SETTORI.map((s) => `/${s.slug}/`), `/${APP.slug}/`, '/privacy/'].map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${OGGI}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 const intestazioni = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
